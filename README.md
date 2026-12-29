@@ -16,8 +16,9 @@ installs them and keeps them up to date:
   Life living together in one world,
   lichen and coral growth models, a floating space crab, artificial-life cell creatures, creatures
   that evolve bodies and brains, and an AI that teaches itself to play NES games.
-- **Apps and services:** a screensaver scheduler, an Audiobookshelf audiobook player, and a slime
-  mould music visualisation.
+- **Apps and services:** a screensaver scheduler, an Audiobookshelf audiobook player, an
+  OmniSearch unified semantic media hub & Hermes AI assistant, and a slime mould music
+  visualisation.
 
 Most add-ons are pure Python and run on any Kodi 19 (Matrix) or later device. The OpenGL add-ons
 are native, GPU-drawn add-ons built for macOS (Intel and Apple Silicon) and Android, with
@@ -106,6 +107,7 @@ installed version in **Add-ons → My add-ons**.
 |---|---|---|---|
 | [Screensaver Switcher](#screensaver-switcher) | `service.screensaver.switcher` | 0.2.0 | Different screensavers at different times of day (Kodi 19+) |
 | [Audioshelf](#audioshelf) | `plugin.audio.audioshelf` | 1.1.0 | Audiobooks from an Audiobookshelf server (Kodi 19+) |
+| [OmniSearch](script.omnisearch/README.md) | `script.omnisearch` | 1.0.0 | Unified semantic search and Hermes AI recommendations/downloads across Audiobookshelf, Jellyfin and Navidrome (Kodi 20+) |
 | [Sheetcards](#sheetcards) | `script.sheetcards` | 1.0.0 | The flashcard study app (Kodi 20+) |
 | [RSS Live Tiles](#rss-live-tiles) | `script.rsslivetiles` | 1.0.0 | The live-tile news reader (Kodi 20+) |
 | [OpenTrivia](#opentrivia) | `script.opentrivia` | 1.0.0 | The trivia quiz you play with the remote (Kodi 20+) |
@@ -121,7 +123,7 @@ installed version in **Add-ons → My add-ons**.
 | RSS Live Tiles library | `script.module.rsslivetiles` | 1.0.0 | Shared code for the RSS Live Tiles app and screensaver |
 | OpenTrivia library | `script.module.opentrivia` | 1.0.0 | The questions database, shared window and skin for the OpenTrivia add-ons |
 | Vintage Radar library | `script.module.vintageradar` | 1.0.1 | The scope's model, feeds, window, text renderer and textures, shared by the Vintage Radar app and screensaver |
-| P-Hoep Add-ons | `repository.phoep` | 1.0.18 | The Kodi repository that installs and updates everything |
+| P-Hoep Add-ons | `repository.phoep` | 1.0.19 | The Kodi repository that installs and updates everything |
 
 The library modules are installed automatically as dependencies; there is nothing to configure.
 

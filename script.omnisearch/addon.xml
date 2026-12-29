@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
+<addon id="script.omnisearch" name="OmniSearch" version="1.0.0" provider-name="P-Hoep">
+  <requires>
+    <import addon="xbmc.python" version="3.0.1"/>
+    <import addon="script.module.certifi" version="2019.0.0"/>
+  </requires>
+  <extension point="xbmc.python.script" library="default.py">
+    <provides>executable</provides>
+  </extension>
+  <extension point="xbmc.addon.metadata">
+    <summary lang="en_GB">Unified semantic search and Hermes AI assistant across Audiobookshelf, Jellyfin and Navidrome</summary>
+    <description lang="en_GB">Connect to your OmniSearch hub from the couch: run federated semantic searches across Audiobookshelf, Jellyfin (Movies &amp; TV) and Navidrome (Music), browse discovery shelves by vibe and genre, inspect full metadata with cross-library More Like This similarity, save items to a cross-media queue, and ask Hermes AI for library-verified recommendations and background downloads. Enter your OmniSearch URL and credentials in add-on settings.</description>
+    <disclaimer lang="en_GB">Requires a running OmniSearch server. Your server address, username and password are stored only in Kodi's local add-on settings on this device.</disclaimer>
+    <platform>all</platform>
+    <license>MIT</license>
+    <source>https://github.com/P-Hoep/kodi</source>
+    <assets>
+      <icon>icon.png</icon>
+      <fanart>fanart.jpg</fanart>
+    </assets>
+  </extension>
+</addon>
