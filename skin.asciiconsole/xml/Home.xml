@@ -98,10 +98,10 @@
         <height>650</height>
         <onup>9005</onup>
         <ondown>9000</ondown>
-        <onright condition="String.IsEqual(Container(9000).ListItem.Property(cat),movies)">9110</onright>
-        <onright condition="String.IsEqual(Container(9000).ListItem.Property(cat),tvshows)">9120</onright>
-        <onright condition="String.IsEqual(Container(9000).ListItem.Property(cat),addons)">9130</onright>
-        <onright condition="String.IsEqual(Container(9000).ListItem.Property(cat),music)">9140</onright>
+        <onright condition="String.IsEqual(Container(9000).ListItem.Property(cat),movies)">9111</onright>
+        <onright condition="String.IsEqual(Container(9000).ListItem.Property(cat),tvshows)">9121</onright>
+        <onright condition="String.IsEqual(Container(9000).ListItem.Property(cat),addons)">9131</onright>
+        <onright condition="String.IsEqual(Container(9000).ListItem.Property(cat),music)">9141</onright>
         <onright condition="String.IsEqual(Container(9000).ListItem.Property(cat),favourites)">9151</onright>
         <onright condition="String.IsEqual(Container(9000).ListItem.Property(cat),programs)">9161</onright>
         <onright condition="String.IsEqual(Container(9000).ListItem.Property(cat),omnisearch)">9171</onright>
@@ -361,23 +361,26 @@
       </include>
 
       <!-- ========== CATEGORY 1: MOVIES ========== -->
-      <control type="grouplist" id="9110">
+      <control type="group" id="9110">
         <left>24</left>
         <top>18</top>
         <width>1392</width>
         <height>804</height>
-        <itemgap>14</itemgap>
-        <onleft>9000</onleft>
-        <onup>9005</onup>
         <visible>String.IsEqual(Container(9000).ListItem.Property(cat),movies)</visible>
 
         <!-- Quick Movie Actions Strip -->
         <control type="grouplist" id="9111">
+          <left>0</left>
+          <top>0</top>
           <width>1392</width>
-          <height>48</height>
+          <height>52</height>
           <orientation>horizontal</orientation>
           <itemgap>14</itemgap>
           <onleft>9000</onleft>
+          <onup>9005</onup>
+          <ondown condition="Integer.IsGreater(Container(9112).NumItems,0)">9112</ondown>
+          <ondown condition="!Integer.IsGreater(Container(9112).NumItems,0) + Integer.IsGreater(Container(9113).NumItems,0)">9113</ondown>
+          <ondown condition="!Integer.IsGreater(Container(9112).NumItems,0) + !Integer.IsGreater(Container(9113).NumItems,0)">9114</ondown>
           <control type="button" id="91111">
             <width>260</width>
             <height>46</height>
@@ -414,103 +417,126 @@
 
         <!-- Shelf: Recently Added Movies -->
         <control type="group">
+          <left>0</left>
+          <top>64</top>
           <width>1392</width>
-          <height>392</height>
+          <height>34</height>
           <visible>Integer.IsGreater(Container(9112).NumItems,0)</visible>
           <include content="AsciiSectionHeader">
             <param name="width" value="1392" />
             <param name="title" value="MOVIES // RECENTLY ADDED" />
           </include>
-          <control type="list" id="9112">
-            <left>0</left>
-            <top>40</top>
-            <width>1392</width>
-            <height>350</height>
-            <orientation>horizontal</orientation>
-            <onleft>9000</onleft>
-            <scrolltime tween="cubic" easing="out">180</scrolltime>
-            <itemlayout width="222" height="350">
-              <include>AsciiPosterCardItem</include>
-            </itemlayout>
-            <focusedlayout width="222" height="350">
-              <include>AsciiPosterCardFocus</include>
-            </focusedlayout>
-            <content target="videos" limit="18">videodb://recentlyaddedmovies/</content>
-          </control>
+        </control>
+        <control type="list" id="9112">
+          <left>0</left>
+          <top>102</top>
+          <width>1392</width>
+          <height>354</height>
+          <orientation>horizontal</orientation>
+          <onleft>9000</onleft>
+          <onup>9111</onup>
+          <ondown condition="Integer.IsGreater(Container(9113).NumItems,0)">9113</ondown>
+          <scrolltime tween="cubic" easing="out">180</scrolltime>
+          <visible>Integer.IsGreater(Container(9112).NumItems,0) | Container(9112).IsUpdating</visible>
+          <itemlayout width="222" height="350">
+            <include>AsciiPosterCardItem</include>
+          </itemlayout>
+          <focusedlayout width="222" height="350">
+            <include content="AsciiPosterCardFocus">
+              <param name="list_id" value="9112" />
+            </include>
+          </focusedlayout>
+          <content target="videos" limit="18">videodb://recentlyaddedmovies/</content>
         </control>
 
         <!-- Shelf: In Progress Movies -->
         <control type="group">
+          <left>0</left>
+          <top>470</top>
           <width>1392</width>
-          <height>320</height>
+          <height>34</height>
           <visible>Integer.IsGreater(Container(9113).NumItems,0)</visible>
           <include content="AsciiSectionHeader">
             <param name="width" value="1392" />
             <param name="title" value="MOVIES // IN PROGRESS" />
           </include>
-          <control type="list" id="9113">
-            <left>0</left>
-            <top>40</top>
-            <width>1392</width>
-            <height>264</height>
-            <orientation>horizontal</orientation>
-            <onleft>9000</onleft>
-            <scrolltime tween="cubic" easing="out">180</scrolltime>
-            <itemlayout width="332" height="258">
-              <include>AsciiWideCardItem</include>
-            </itemlayout>
-            <focusedlayout width="332" height="258">
-              <include>AsciiWideCardFocus</include>
-            </focusedlayout>
-            <content target="videos" limit="12">videodb://movies/titles/?xsp=%7b%22order%22%3a%7b%22direction%22%3a%22descending%22%2c%22method%22%3a%22lastplayed%22%7d%2c%22rules%22%3a%7b%22and%22%3a%5b%7b%22field%22%3a%22inprogress%22%2c%22operator%22%3a%22true%22%2c%22value%22%3a%5b%5d%7d%5d%7d%2c%22type%22%3a%22movies%22%7d</content>
-          </control>
+        </control>
+        <control type="list" id="9113">
+          <left>0</left>
+          <top>508</top>
+          <width>1392</width>
+          <height>264</height>
+          <orientation>horizontal</orientation>
+          <onleft>9000</onleft>
+          <onup condition="Integer.IsGreater(Container(9112).NumItems,0)">9112</onup>
+          <onup condition="!Integer.IsGreater(Container(9112).NumItems,0)">9111</onup>
+          <scrolltime tween="cubic" easing="out">180</scrolltime>
+          <visible>Integer.IsGreater(Container(9113).NumItems,0) | Container(9113).IsUpdating</visible>
+          <itemlayout width="332" height="258">
+            <include>AsciiWideCardItem</include>
+          </itemlayout>
+          <focusedlayout width="332" height="258">
+            <include content="AsciiWideCardFocus">
+              <param name="list_id" value="9113" />
+            </include>
+          </focusedlayout>
+          <content target="videos" limit="12">videodb://movies/titles/?xsp=%7b%22order%22%3a%7b%22direction%22%3a%22descending%22%2c%22method%22%3a%22lastplayed%22%7d%2c%22rules%22%3a%7b%22and%22%3a%5b%7b%22field%22%3a%22inprogress%22%2c%22operator%22%3a%22true%22%2c%22value%22%3a%5b%5d%7d%5d%7d%2c%22type%22%3a%22movies%22%7d</content>
         </control>
 
         <!-- Shelf Fallback: Video Add-ons when local Movie library is empty -->
         <control type="group">
+          <left>0</left>
+          <top>64</top>
           <width>1392</width>
-          <height>320</height>
+          <height>34</height>
           <visible>!Integer.IsGreater(Container(9112).NumItems,0)</visible>
           <include content="AsciiSectionHeader">
             <param name="width" value="1392" />
             <param name="title" value="VIDEO ADD-ONS // STREAMING SOURCES" />
           </include>
-          <control type="list" id="9114">
-            <left>0</left>
-            <top>40</top>
-            <width>1392</width>
-            <height>264</height>
-            <orientation>horizontal</orientation>
-            <onleft>9000</onleft>
-            <scrolltime tween="cubic" easing="out">180</scrolltime>
-            <itemlayout width="332" height="258">
-              <include>AsciiWideCardItem</include>
-            </itemlayout>
-            <focusedlayout width="332" height="258">
-              <include>AsciiWideCardFocus</include>
-            </focusedlayout>
-            <content target="videos">addons://sources/video/</content>
-          </control>
+        </control>
+        <control type="list" id="9114">
+          <left>0</left>
+          <top>102</top>
+          <width>1392</width>
+          <height>264</height>
+          <orientation>horizontal</orientation>
+          <onleft>9000</onleft>
+          <onup>9111</onup>
+          <scrolltime tween="cubic" easing="out">180</scrolltime>
+          <visible>!Integer.IsGreater(Container(9112).NumItems,0)</visible>
+          <itemlayout width="332" height="258">
+            <include>AsciiWideCardItem</include>
+          </itemlayout>
+          <focusedlayout width="332" height="258">
+            <include content="AsciiWideCardFocus">
+              <param name="list_id" value="9114" />
+            </include>
+          </focusedlayout>
+          <content target="videos">addons://sources/video/</content>
         </control>
       </control>
 
       <!-- ========== CATEGORY 2: TV SHOWS ========== -->
-      <control type="grouplist" id="9120">
+      <control type="group" id="9120">
         <left>24</left>
         <top>18</top>
         <width>1392</width>
         <height>804</height>
-        <itemgap>14</itemgap>
-        <onleft>9000</onleft>
-        <onup>9005</onup>
         <visible>String.IsEqual(Container(9000).ListItem.Property(cat),tvshows)</visible>
 
         <control type="grouplist" id="9121">
+          <left>0</left>
+          <top>0</top>
           <width>1392</width>
-          <height>48</height>
+          <height>52</height>
           <orientation>horizontal</orientation>
           <itemgap>14</itemgap>
           <onleft>9000</onleft>
+          <onup>9005</onup>
+          <ondown condition="Integer.IsGreater(Container(9122).NumItems,0)">9122</ondown>
+          <ondown condition="!Integer.IsGreater(Container(9122).NumItems,0) + Integer.IsGreater(Container(9123).NumItems,0)">9123</ondown>
+          <ondown condition="!Integer.IsGreater(Container(9122).NumItems,0) + !Integer.IsGreater(Container(9123).NumItems,0)">9124</ondown>
           <control type="button" id="91211">
             <width>260</width>
             <height>46</height>
@@ -538,98 +564,120 @@
         </control>
 
         <control type="group">
+          <left>0</left>
+          <top>64</top>
           <width>1392</width>
-          <height>392</height>
+          <height>34</height>
           <visible>Integer.IsGreater(Container(9122).NumItems,0)</visible>
           <include content="AsciiSectionHeader">
             <param name="width" value="1392" />
             <param name="title" value="TV SHOWS // IN PROGRESS" />
           </include>
-          <control type="list" id="9122">
-            <left>0</left>
-            <top>40</top>
-            <width>1392</width>
-            <height>350</height>
-            <orientation>horizontal</orientation>
-            <onleft>9000</onleft>
-            <itemlayout width="222" height="350">
-              <include>AsciiPosterCardItem</include>
-            </itemlayout>
-            <focusedlayout width="222" height="350">
-              <include>AsciiPosterCardFocus</include>
-            </focusedlayout>
-            <content target="videos" limit="18">videodb://inprogresstvshows/</content>
-          </control>
+        </control>
+        <control type="list" id="9122">
+          <left>0</left>
+          <top>102</top>
+          <width>1392</width>
+          <height>354</height>
+          <orientation>horizontal</orientation>
+          <onleft>9000</onleft>
+          <onup>9121</onup>
+          <ondown condition="Integer.IsGreater(Container(9123).NumItems,0)">9123</ondown>
+          <visible>Integer.IsGreater(Container(9122).NumItems,0) | Container(9122).IsUpdating</visible>
+          <itemlayout width="222" height="350">
+            <include>AsciiPosterCardItem</include>
+          </itemlayout>
+          <focusedlayout width="222" height="350">
+            <include content="AsciiPosterCardFocus">
+              <param name="list_id" value="9122" />
+            </include>
+          </focusedlayout>
+          <content target="videos" limit="18">videodb://inprogresstvshows/</content>
         </control>
 
         <control type="group">
+          <left>0</left>
+          <top>470</top>
           <width>1392</width>
-          <height>320</height>
+          <height>34</height>
           <visible>Integer.IsGreater(Container(9123).NumItems,0)</visible>
           <include content="AsciiSectionHeader">
             <param name="width" value="1392" />
             <param name="title" value="EPISODES // RECENTLY ADDED" />
           </include>
-          <control type="list" id="9123">
-            <left>0</left>
-            <top>40</top>
-            <width>1392</width>
-            <height>264</height>
-            <orientation>horizontal</orientation>
-            <onleft>9000</onleft>
-            <itemlayout width="332" height="258">
-              <include>AsciiWideCardItem</include>
-            </itemlayout>
-            <focusedlayout width="332" height="258">
-              <include>AsciiWideCardFocus</include>
-            </focusedlayout>
-            <content target="videos" limit="12">videodb://recentlyaddedepisodes/</content>
-          </control>
+        </control>
+        <control type="list" id="9123">
+          <left>0</left>
+          <top>508</top>
+          <width>1392</width>
+          <height>264</height>
+          <orientation>horizontal</orientation>
+          <onleft>9000</onleft>
+          <onup condition="Integer.IsGreater(Container(9122).NumItems,0)">9122</onup>
+          <onup condition="!Integer.IsGreater(Container(9122).NumItems,0)">9121</onup>
+          <visible>Integer.IsGreater(Container(9123).NumItems,0) | Container(9123).IsUpdating</visible>
+          <itemlayout width="332" height="258">
+            <include>AsciiWideCardItem</include>
+          </itemlayout>
+          <focusedlayout width="332" height="258">
+            <include content="AsciiWideCardFocus">
+              <param name="list_id" value="9123" />
+            </include>
+          </focusedlayout>
+          <content target="videos" limit="12">videodb://recentlyaddedepisodes/</content>
         </control>
 
         <control type="group">
+          <left>0</left>
+          <top>64</top>
           <width>1392</width>
-          <height>320</height>
+          <height>34</height>
           <visible>!Integer.IsGreater(Container(9122).NumItems,0) + !Integer.IsGreater(Container(9123).NumItems,0)</visible>
           <include content="AsciiSectionHeader">
             <param name="width" value="1392" />
             <param name="title" value="VIDEO ADD-ONS // TV &amp; SERIES" />
           </include>
-          <control type="list" id="9124">
-            <left>0</left>
-            <top>40</top>
-            <width>1392</width>
-            <height>264</height>
-            <orientation>horizontal</orientation>
-            <onleft>9000</onleft>
-            <itemlayout width="332" height="258">
-              <include>AsciiWideCardItem</include>
-            </itemlayout>
-            <focusedlayout width="332" height="258">
-              <include>AsciiWideCardFocus</include>
-            </focusedlayout>
-            <content target="videos">addons://sources/video/</content>
-          </control>
+        </control>
+        <control type="list" id="9124">
+          <left>0</left>
+          <top>102</top>
+          <width>1392</width>
+          <height>264</height>
+          <orientation>horizontal</orientation>
+          <onleft>9000</onleft>
+          <onup>9121</onup>
+          <visible>!Integer.IsGreater(Container(9122).NumItems,0) + !Integer.IsGreater(Container(9123).NumItems,0)</visible>
+          <itemlayout width="332" height="258">
+            <include>AsciiWideCardItem</include>
+          </itemlayout>
+          <focusedlayout width="332" height="258">
+            <include content="AsciiWideCardFocus">
+              <param name="list_id" value="9124" />
+            </include>
+          </focusedlayout>
+          <content target="videos">addons://sources/video/</content>
         </control>
       </control>
 
       <!-- ========== CATEGORY 3: ADD-ONS ========== -->
-      <control type="grouplist" id="9130">
+      <control type="group" id="9130">
         <left>24</left>
         <top>18</top>
         <width>1392</width>
         <height>804</height>
-        <itemgap>14</itemgap>
-        <onleft>9000</onleft>
-        <onup>9005</onup>
         <visible>String.IsEqual(Container(9000).ListItem.Property(cat),addons)</visible>
 
         <control type="grouplist" id="9131">
+          <left>0</left>
+          <top>0</top>
           <width>1392</width>
-          <height>48</height>
+          <height>52</height>
           <orientation>horizontal</orientation>
           <itemgap>14</itemgap>
           <onleft>9000</onleft>
+          <onup>9005</onup>
+          <ondown condition="Integer.IsGreater(Container(9132).NumItems,0)">9132</ondown>
+          <ondown condition="!Integer.IsGreater(Container(9132).NumItems,0)">9133</ondown>
           <control type="button" id="91311">
             <width>260</width>
             <height>46</height>
@@ -657,71 +705,87 @@
         </control>
 
         <control type="group">
+          <left>0</left>
+          <top>64</top>
           <width>1392</width>
-          <height>306</height>
+          <height>34</height>
           <include content="AsciiSectionHeader">
             <param name="width" value="1392" />
             <param name="title" value="VIDEO ADD-ONS" />
           </include>
-          <control type="list" id="9132">
-            <left>0</left>
-            <top>40</top>
-            <width>1392</width>
-            <height>264</height>
-            <orientation>horizontal</orientation>
-            <onleft>9000</onleft>
-            <itemlayout width="332" height="258">
-              <include>AsciiWideCardItem</include>
-            </itemlayout>
-            <focusedlayout width="332" height="258">
-              <include>AsciiWideCardFocus</include>
-            </focusedlayout>
-            <content target="videos">addons://sources/video/</content>
-          </control>
+        </control>
+        <control type="list" id="9132">
+          <left>0</left>
+          <top>102</top>
+          <width>1392</width>
+          <height>264</height>
+          <orientation>horizontal</orientation>
+          <onleft>9000</onleft>
+          <onup>9131</onup>
+          <ondown condition="Integer.IsGreater(Container(9133).NumItems,0)">9133</ondown>
+          <scrolltime tween="cubic" easing="out">180</scrolltime>
+          <itemlayout width="332" height="258">
+            <include>AsciiWideCardItem</include>
+          </itemlayout>
+          <focusedlayout width="332" height="258">
+            <include content="AsciiWideCardFocus">
+              <param name="list_id" value="9132" />
+            </include>
+          </focusedlayout>
+          <content target="videos">addons://sources/video/</content>
         </control>
 
         <control type="group">
+          <left>0</left>
+          <top>388</top>
           <width>1392</width>
-          <height>306</height>
+          <height>34</height>
           <include content="AsciiSectionHeader">
             <param name="width" value="1392" />
             <param name="title" value="PROGRAM &amp; UTILITY ADD-ONS" />
           </include>
-          <control type="list" id="9133">
-            <left>0</left>
-            <top>40</top>
-            <width>1392</width>
-            <height>264</height>
-            <orientation>horizontal</orientation>
-            <onleft>9000</onleft>
-            <itemlayout width="332" height="258">
-              <include>AsciiWideCardItem</include>
-            </itemlayout>
-            <focusedlayout width="332" height="258">
-              <include>AsciiWideCardFocus</include>
-            </focusedlayout>
-            <content target="programs">addons://sources/executable/</content>
-          </control>
+        </control>
+        <control type="list" id="9133">
+          <left>0</left>
+          <top>426</top>
+          <width>1392</width>
+          <height>264</height>
+          <orientation>horizontal</orientation>
+          <onleft>9000</onleft>
+          <onup condition="Integer.IsGreater(Container(9132).NumItems,0)">9132</onup>
+          <onup condition="!Integer.IsGreater(Container(9132).NumItems,0)">9131</onup>
+          <scrolltime tween="cubic" easing="out">180</scrolltime>
+          <itemlayout width="332" height="258">
+            <include>AsciiWideCardItem</include>
+          </itemlayout>
+          <focusedlayout width="332" height="258">
+            <include content="AsciiWideCardFocus">
+              <param name="list_id" value="9133" />
+            </include>
+          </focusedlayout>
+          <content target="programs">addons://sources/executable/</content>
         </control>
       </control>
 
       <!-- ========== CATEGORY 4: MUSIC ========== -->
-      <control type="grouplist" id="9140">
+      <control type="group" id="9140">
         <left>24</left>
         <top>18</top>
         <width>1392</width>
         <height>804</height>
-        <itemgap>14</itemgap>
-        <onleft>9000</onleft>
-        <onup>9005</onup>
         <visible>String.IsEqual(Container(9000).ListItem.Property(cat),music)</visible>
 
         <control type="grouplist" id="9141">
+          <left>0</left>
+          <top>0</top>
           <width>1392</width>
-          <height>48</height>
+          <height>52</height>
           <orientation>horizontal</orientation>
           <itemgap>14</itemgap>
           <onleft>9000</onleft>
+          <onup>9005</onup>
+          <ondown condition="Integer.IsGreater(Container(9142).NumItems,0)">9142</ondown>
+          <ondown condition="!Integer.IsGreater(Container(9142).NumItems,0)">9143</ondown>
           <control type="button" id="91411">
             <width>220</width>
             <height>46</height>
@@ -757,134 +821,139 @@
         </control>
 
         <control type="group">
+          <left>0</left>
+          <top>64</top>
           <width>1392</width>
-          <height>306</height>
+          <height>34</height>
           <include content="AsciiSectionHeader">
             <param name="width" value="1392" />
             <param name="title" value="MUSIC &amp; AUDIOBOOK ADD-ONS" />
           </include>
-          <control type="list" id="9142">
-            <left>0</left>
-            <top>40</top>
-            <width>1392</width>
-            <height>264</height>
-            <orientation>horizontal</orientation>
-            <onleft>9000</onleft>
-            <itemlayout width="332" height="258">
-              <include>AsciiWideCardItem</include>
-            </itemlayout>
-            <focusedlayout width="332" height="258">
-              <include>AsciiWideCardFocus</include>
-            </focusedlayout>
-            <content target="music">addons://sources/audio/</content>
-          </control>
+        </control>
+        <control type="list" id="9142">
+          <left>0</left>
+          <top>102</top>
+          <width>1392</width>
+          <height>264</height>
+          <orientation>horizontal</orientation>
+          <onleft>9000</onleft>
+          <onup>9141</onup>
+          <ondown condition="Integer.IsGreater(Container(9143).NumItems,0)">9143</ondown>
+          <scrolltime tween="cubic" easing="out">180</scrolltime>
+          <itemlayout width="332" height="258">
+            <include>AsciiWideCardItem</include>
+          </itemlayout>
+          <focusedlayout width="332" height="258">
+            <include content="AsciiWideCardFocus">
+              <param name="list_id" value="9142" />
+            </include>
+          </focusedlayout>
+          <content target="music">addons://sources/audio/</content>
         </control>
 
         <control type="group">
+          <left>0</left>
+          <top>388</top>
           <width>1392</width>
-          <height>392</height>
+          <height>34</height>
           <visible>Integer.IsGreater(Container(9143).NumItems,0)</visible>
           <include content="AsciiSectionHeader">
             <param name="width" value="1392" />
             <param name="title" value="RECENTLY ADDED ALBUMS" />
           </include>
-          <control type="list" id="9143">
-            <left>0</left>
-            <top>40</top>
-            <width>1392</width>
-            <height>350</height>
-            <orientation>horizontal</orientation>
-            <onleft>9000</onleft>
-            <itemlayout width="222" height="350">
-              <include>AsciiPosterCardItem</include>
-            </itemlayout>
-            <focusedlayout width="222" height="350">
-              <include>AsciiPosterCardFocus</include>
-            </focusedlayout>
-            <content target="music" limit="16">musicdb://recentlyaddedalbums/</content>
-          </control>
+        </control>
+        <control type="list" id="9143">
+          <left>0</left>
+          <top>426</top>
+          <width>1392</width>
+          <height>354</height>
+          <orientation>horizontal</orientation>
+          <onleft>9000</onleft>
+          <onup condition="Integer.IsGreater(Container(9142).NumItems,0)">9142</onup>
+          <onup condition="!Integer.IsGreater(Container(9142).NumItems,0)">9141</onup>
+          <scrolltime tween="cubic" easing="out">180</scrolltime>
+          <visible>Integer.IsGreater(Container(9143).NumItems,0) | Container(9143).IsUpdating</visible>
+          <itemlayout width="222" height="350">
+            <include>AsciiPosterCardItem</include>
+          </itemlayout>
+          <focusedlayout width="222" height="350">
+            <include content="AsciiPosterCardFocus">
+              <param name="list_id" value="9143" />
+            </include>
+          </focusedlayout>
+          <content target="music" limit="16">musicdb://recentlyaddedalbums/</content>
         </control>
       </control>
 
       <!-- ========== CATEGORY 5: FAVOURITES ========== -->
-      <control type="grouplist" id="9150">
+      <control type="group" id="9150">
         <left>24</left>
         <top>18</top>
         <width>1392</width>
         <height>804</height>
-        <itemgap>14</itemgap>
-        <onleft>9000</onleft>
-        <onup>9005</onup>
         <visible>String.IsEqual(Container(9000).ListItem.Property(cat),favourites)</visible>
-
-        <control type="group">
+        <include content="AsciiSectionHeader">
+          <param name="width" value="1392" />
+          <param name="title" value="FAVOURITES // PINNED ITEMS" />
+        </include>
+        <control type="panel" id="9151">
+          <left>0</left>
+          <top>44</top>
           <width>1392</width>
-          <height>660</height>
-          <include content="AsciiSectionHeader">
-            <param name="width" value="1392" />
-            <param name="title" value="FAVOURITES // PINNED ITEMS" />
-          </include>
-          <control type="panel" id="9151">
-            <left>0</left>
-            <top>44</top>
-            <width>1392</width>
-            <height>600</height>
-            <onleft>9000</onleft>
-            <orientation>vertical</orientation>
-            <itemlayout width="348" height="258">
-              <include>AsciiWideCardItem</include>
-            </itemlayout>
-            <focusedlayout width="348" height="258">
-              <include>AsciiWideCardFocus</include>
-            </focusedlayout>
-            <content>favourites://</content>
-          </control>
-          <control type="label">
-            <left>20</left>
-            <top>120</top>
-            <width>1352</width>
-            <height>48</height>
-            <font>font_md</font>
-            <textcolor>text_dim</textcolor>
-            <label>[ NO FAVOURITES PINNED YET — USE CONTEXT MENU ON ANY ITEM TO PIN ]</label>
-            <visible>!Integer.IsGreater(Container(9151).NumItems,0)</visible>
-          </control>
+          <height>740</height>
+          <onleft>9000</onleft>
+          <onup>9005</onup>
+          <orientation>vertical</orientation>
+          <itemlayout width="348" height="258">
+            <include>AsciiWideCardItem</include>
+          </itemlayout>
+          <focusedlayout width="348" height="258">
+            <include content="AsciiWideCardFocus">
+              <param name="list_id" value="9151" />
+            </include>
+          </focusedlayout>
+          <content>favourites://</content>
+        </control>
+        <control type="label">
+          <left>20</left>
+          <top>120</top>
+          <width>1352</width>
+          <height>48</height>
+          <font>font_md</font>
+          <textcolor>text_dim</textcolor>
+          <label>[ NO FAVOURITES PINNED YET — USE CONTEXT MENU ON ANY ITEM TO PIN ]</label>
+          <visible>!Integer.IsGreater(Container(9151).NumItems,0)</visible>
         </control>
       </control>
 
       <!-- ========== CATEGORY 6: PROGRAMS ========== -->
-      <control type="grouplist" id="9160">
+      <control type="group" id="9160">
         <left>24</left>
         <top>18</top>
         <width>1392</width>
         <height>804</height>
-        <itemgap>14</itemgap>
-        <onleft>9000</onleft>
-        <onup>9005</onup>
         <visible>String.IsEqual(Container(9000).ListItem.Property(cat),programs)</visible>
-
-        <control type="group">
+        <include content="AsciiSectionHeader">
+          <param name="width" value="1392" />
+          <param name="title" value="PROGRAM ADD-ONS" />
+        </include>
+        <control type="panel" id="9161">
+          <left>0</left>
+          <top>44</top>
           <width>1392</width>
-          <height>760</height>
-          <include content="AsciiSectionHeader">
-            <param name="width" value="1392" />
-            <param name="title" value="PROGRAM ADD-ONS" />
-          </include>
-          <control type="panel" id="9161">
-            <left>0</left>
-            <top>44</top>
-            <width>1392</width>
-            <height>710</height>
-            <onleft>9000</onleft>
-            <orientation>vertical</orientation>
-            <itemlayout width="348" height="258">
-              <include>AsciiWideCardItem</include>
-            </itemlayout>
-            <focusedlayout width="348" height="258">
-              <include>AsciiWideCardFocus</include>
-            </focusedlayout>
-            <content target="programs">addons://sources/executable/</content>
-          </control>
+          <height>740</height>
+          <onleft>9000</onleft>
+          <onup>9005</onup>
+          <orientation>vertical</orientation>
+          <itemlayout width="348" height="258">
+            <include>AsciiWideCardItem</include>
+          </itemlayout>
+          <focusedlayout width="348" height="258">
+            <include content="AsciiWideCardFocus">
+              <param name="list_id" value="9161" />
+            </include>
+          </focusedlayout>
+          <content target="programs">addons://sources/executable/</content>
         </control>
       </control>
 
@@ -946,37 +1015,33 @@
       </control>
 
       <!-- ========== CATEGORY 8: PICTURES ========== -->
-      <control type="grouplist" id="9180">
+      <control type="group" id="9180">
         <left>24</left>
         <top>18</top>
         <width>1392</width>
         <height>804</height>
-        <itemgap>14</itemgap>
-        <onleft>9000</onleft>
-        <onup>9005</onup>
         <visible>String.IsEqual(Container(9000).ListItem.Property(cat),pictures)</visible>
-        <control type="group">
+        <include content="AsciiSectionHeader">
+          <param name="width" value="1392" />
+          <param name="title" value="PICTURES // SOURCES" />
+        </include>
+        <control type="panel" id="9181">
+          <left>0</left>
+          <top>44</top>
           <width>1392</width>
-          <height>760</height>
-          <include content="AsciiSectionHeader">
-            <param name="width" value="1392" />
-            <param name="title" value="PICTURES // SOURCES" />
-          </include>
-          <control type="panel" id="9181">
-            <left>0</left>
-            <top>44</top>
-            <width>1392</width>
-            <height>700</height>
-            <onleft>9000</onleft>
-            <orientation>vertical</orientation>
-            <itemlayout width="348" height="258">
-              <include>AsciiWideCardItem</include>
-            </itemlayout>
-            <focusedlayout width="348" height="258">
-              <include>AsciiWideCardFocus</include>
-            </focusedlayout>
-            <content target="pictures">sources://pictures/</content>
-          </control>
+          <height>740</height>
+          <onleft>9000</onleft>
+          <onup>9005</onup>
+          <orientation>vertical</orientation>
+          <itemlayout width="348" height="258">
+            <include>AsciiWideCardItem</include>
+          </itemlayout>
+          <focusedlayout width="348" height="258">
+            <include content="AsciiWideCardFocus">
+              <param name="list_id" value="9181" />
+            </include>
+          </focusedlayout>
+          <content target="pictures">sources://pictures/</content>
         </control>
       </control>
 

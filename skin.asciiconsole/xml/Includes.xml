@@ -619,6 +619,8 @@
   </include>
 
   <include name="AsciiPosterCardFocus">
+    <param name="list_id" default="9100" />
+    <definition>
     <control type="group">
       <left>6</left>
       <top>6</top>
@@ -630,7 +632,7 @@
         <width>206</width>
         <height>338</height>
         <texture border="6" colordiffuse="panel">solid-rounded.png</texture>
-        <visible>!ControlGroup(9100).HasFocus()</visible>
+        <visible>!Control.HasFocus($PARAM[list_id])</visible>
       </control>
       <control type="image">
         <left>0</left>
@@ -638,7 +640,7 @@
         <width>206</width>
         <height>338</height>
         <texture border="6" colordiffuse="border">frame-border.png</texture>
-        <visible>!ControlGroup(9100).HasFocus()</visible>
+        <visible>!Control.HasFocus($PARAM[list_id])</visible>
       </control>
       <control type="image">
         <left>0</left>
@@ -646,16 +648,16 @@
         <width>206</width>
         <height>338</height>
         <texture border="6" colordiffuse="surface">solid-rounded.png</texture>
-        <visible>ControlGroup(9100).HasFocus()</visible>
+        <visible>Control.HasFocus($PARAM[list_id])</visible>
       </control>
-      <!-- Mini titlebar: dim when workspace unfocused, glowing inverted when focused -->
+      <!-- Mini titlebar: dim when this shelf is unfocused, glowing inverted when focused -->
       <control type="image">
         <left>2</left>
         <top>2</top>
         <width>202</width>
         <height>26</height>
         <texture colordiffuse="canvas">white.png</texture>
-        <visible>!ControlGroup(9100).HasFocus()</visible>
+        <visible>!Control.HasFocus($PARAM[list_id])</visible>
       </control>
       <control type="image">
         <left>2</left>
@@ -663,7 +665,7 @@
         <width>202</width>
         <height>28</height>
         <texture colordiffuse="primary">white.png</texture>
-        <visible>ControlGroup(9100).HasFocus()</visible>
+        <visible>Control.HasFocus($PARAM[list_id])</visible>
       </control>
       <control type="label">
         <left>8</left>
@@ -673,7 +675,7 @@
         <font>font_xs_bold</font>
         <textcolor>text_ink</textcolor>
         <label>▶ OPEN</label>
-        <visible>ControlGroup(9100).HasFocus()</visible>
+        <visible>Control.HasFocus($PARAM[list_id])</visible>
       </control>
       <control type="label">
         <left>8</left>
@@ -683,7 +685,7 @@
         <font>font_xs_bold</font>
         <textcolor>text_faint</textcolor>
         <label>·</label>
-        <visible>!ControlGroup(9100).HasFocus()</visible>
+        <visible>!Control.HasFocus($PARAM[list_id])</visible>
       </control>
       <control type="label">
         <right>8</right>
@@ -694,7 +696,7 @@
         <textcolor>text_ink</textcolor>
         <align>right</align>
         <label>$VAR[ItemBadgeVar]</label>
-        <visible>ControlGroup(9100).HasFocus()</visible>
+        <visible>Control.HasFocus($PARAM[list_id])</visible>
       </control>
       <control type="label">
         <right>8</right>
@@ -705,7 +707,7 @@
         <textcolor>secondary</textcolor>
         <align>right</align>
         <label>$VAR[ItemBadgeVar]</label>
-        <visible>!ControlGroup(9100).HasFocus()</visible>
+        <visible>!Control.HasFocus($PARAM[list_id])</visible>
       </control>
       <!-- Poster artwork -->
       <control type="image">
@@ -726,7 +728,7 @@
         <textcolor>primary</textcolor>
         <scroll>true</scroll>
         <label>$INFO[ListItem.Label]</label>
-        <visible>ControlGroup(9100).HasFocus()</visible>
+        <visible>Control.HasFocus($PARAM[list_id])</visible>
       </control>
       <control type="label">
         <left>8</left>
@@ -736,7 +738,7 @@
         <font>font_xs_bold</font>
         <textcolor>text</textcolor>
         <label>$INFO[ListItem.Label]</label>
-        <visible>!ControlGroup(9100).HasFocus()</visible>
+        <visible>!Control.HasFocus($PARAM[list_id])</visible>
       </control>
       <control type="label">
         <left>8</left>
@@ -746,7 +748,7 @@
         <font>font_xs</font>
         <textcolor>secondary</textcolor>
         <label>$VAR[ItemSubtitleVar]</label>
-        <visible>ControlGroup(9100).HasFocus()</visible>
+        <visible>Control.HasFocus($PARAM[list_id])</visible>
       </control>
       <control type="label">
         <left>8</left>
@@ -756,18 +758,19 @@
         <font>font_xs</font>
         <textcolor>text_dim</textcolor>
         <label>$VAR[ItemSubtitleVar]</label>
-        <visible>!ControlGroup(9100).HasFocus()</visible>
+        <visible>!Control.HasFocus($PARAM[list_id])</visible>
       </control>
-      <!-- Glowing phosphor border only when workspace focused -->
+      <!-- Glowing phosphor border only when this shelf is focused -->
       <control type="image">
         <left>-6</left>
         <top>-6</top>
         <width>218</width>
         <height>350</height>
         <texture border="12" colordiffuse="primary">frame-focus.png</texture>
-        <visible>ControlGroup(9100).HasFocus()</visible>
+        <visible>Control.HasFocus($PARAM[list_id])</visible>
       </control>
     </control>
+    </definition>
   </include>
 
   <include name="AsciiWideCardItem">
@@ -846,6 +849,8 @@
   </include>
 
   <include name="AsciiWideCardFocus">
+    <param name="list_id" default="9100" />
+    <definition>
     <control type="group">
       <left>6</left>
       <top>6</top>
@@ -857,7 +862,7 @@
         <width>316</width>
         <height>244</height>
         <texture border="6" colordiffuse="panel">solid-rounded.png</texture>
-        <visible>!ControlGroup(9100).HasFocus()</visible>
+        <visible>!Control.HasFocus($PARAM[list_id])</visible>
       </control>
       <control type="image">
         <left>0</left>
@@ -865,7 +870,7 @@
         <width>316</width>
         <height>244</height>
         <texture border="6" colordiffuse="border">frame-border.png</texture>
-        <visible>!ControlGroup(9100).HasFocus()</visible>
+        <visible>!Control.HasFocus($PARAM[list_id])</visible>
       </control>
       <control type="image">
         <left>0</left>
@@ -873,7 +878,7 @@
         <width>316</width>
         <height>244</height>
         <texture border="6" colordiffuse="surface">solid-rounded.png</texture>
-        <visible>ControlGroup(9100).HasFocus()</visible>
+        <visible>Control.HasFocus($PARAM[list_id])</visible>
       </control>
       <control type="image">
         <left>2</left>
@@ -881,7 +886,7 @@
         <width>312</width>
         <height>26</height>
         <texture colordiffuse="canvas">white.png</texture>
-        <visible>!ControlGroup(9100).HasFocus()</visible>
+        <visible>!Control.HasFocus($PARAM[list_id])</visible>
       </control>
       <control type="image">
         <left>2</left>
@@ -889,7 +894,7 @@
         <width>312</width>
         <height>28</height>
         <texture colordiffuse="primary">white.png</texture>
-        <visible>ControlGroup(9100).HasFocus()</visible>
+        <visible>Control.HasFocus($PARAM[list_id])</visible>
       </control>
       <control type="label">
         <left>10</left>
@@ -899,7 +904,7 @@
         <font>font_xs_bold</font>
         <textcolor>text_ink</textcolor>
         <label>▶ LAUNCH</label>
-        <visible>ControlGroup(9100).HasFocus()</visible>
+        <visible>Control.HasFocus($PARAM[list_id])</visible>
       </control>
       <control type="label">
         <left>10</left>
@@ -909,7 +914,7 @@
         <font>font_xs_bold</font>
         <textcolor>text_faint</textcolor>
         <label>·</label>
-        <visible>!ControlGroup(9100).HasFocus()</visible>
+        <visible>!Control.HasFocus($PARAM[list_id])</visible>
       </control>
       <control type="label">
         <right>10</right>
@@ -920,7 +925,7 @@
         <textcolor>text_ink</textcolor>
         <align>right</align>
         <label>$VAR[ItemBadgeVar]</label>
-        <visible>ControlGroup(9100).HasFocus()</visible>
+        <visible>Control.HasFocus($PARAM[list_id])</visible>
       </control>
       <control type="label">
         <right>10</right>
@@ -931,7 +936,7 @@
         <textcolor>secondary</textcolor>
         <align>right</align>
         <label>$VAR[ItemBadgeVar]</label>
-        <visible>!ControlGroup(9100).HasFocus()</visible>
+        <visible>!Control.HasFocus($PARAM[list_id])</visible>
       </control>
       <control type="image">
         <left>4</left>
@@ -950,7 +955,7 @@
         <textcolor>primary</textcolor>
         <scroll>true</scroll>
         <label>$INFO[ListItem.Label]</label>
-        <visible>ControlGroup(9100).HasFocus()</visible>
+        <visible>Control.HasFocus($PARAM[list_id])</visible>
       </control>
       <control type="label">
         <left>10</left>
@@ -960,7 +965,7 @@
         <font>font_xs_bold</font>
         <textcolor>text</textcolor>
         <label>$INFO[ListItem.Label]</label>
-        <visible>!ControlGroup(9100).HasFocus()</visible>
+        <visible>!Control.HasFocus($PARAM[list_id])</visible>
       </control>
       <control type="label">
         <left>10</left>
@@ -970,7 +975,7 @@
         <font>font_xs</font>
         <textcolor>secondary</textcolor>
         <label>$VAR[ItemSubtitleVar]</label>
-        <visible>ControlGroup(9100).HasFocus()</visible>
+        <visible>Control.HasFocus($PARAM[list_id])</visible>
       </control>
       <control type="label">
         <left>10</left>
@@ -980,7 +985,7 @@
         <font>font_xs</font>
         <textcolor>text_dim</textcolor>
         <label>$VAR[ItemSubtitleVar]</label>
-        <visible>!ControlGroup(9100).HasFocus()</visible>
+        <visible>!Control.HasFocus($PARAM[list_id])</visible>
       </control>
       <control type="image">
         <left>-6</left>
@@ -988,8 +993,9 @@
         <width>328</width>
         <height>256</height>
         <texture border="12" colordiffuse="primary">frame-focus.png</texture>
-        <visible>ControlGroup(9100).HasFocus()</visible>
+        <visible>Control.HasFocus($PARAM[list_id])</visible>
       </control>
     </control>
+    </definition>
   </include>
 </includes>

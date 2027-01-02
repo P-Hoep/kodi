@@ -108,7 +108,7 @@ installed version in **Add-ons → My add-ons**.
 | [Screensaver Switcher](#screensaver-switcher) | `service.screensaver.switcher` | 0.2.0 | Different screensavers at different times of day (Kodi 19+) |
 | [Audioshelf](#audioshelf) | `plugin.audio.audioshelf` | 1.1.0 | Audiobooks from an Audiobookshelf server (Kodi 19+) |
 | [OmniSearch](script.omnisearch/README.md) | `script.omnisearch` | 1.0.0 | Unified semantic search and Hermes AI recommendations/downloads across Audiobookshelf, Jellyfin and Navidrome (Kodi 20+) |
-| [AsciiFin Console](skin.asciiconsole/README.md) | `skin.asciiconsole` | 1.0.0 | CRT phosphor terminal console skin for Kodi 21 (Omega) with JetBrains Mono typography and 5 phosphor colour palettes |
+| [AsciiFin Console](skin.asciiconsole/README.md) | `skin.asciiconsole` | 1.0.1 | CRT phosphor terminal console skin for Kodi 21 (Omega) with JetBrains Mono typography and 5 phosphor colour palettes |
 | [Sheetcards](#sheetcards) | `script.sheetcards` | 1.0.0 | The flashcard study app (Kodi 20+) |
 | [RSS Live Tiles](#rss-live-tiles) | `script.rsslivetiles` | 1.0.0 | The live-tile news reader (Kodi 20+) |
 | [OpenTrivia](#opentrivia) | `script.opentrivia` | 1.0.0 | The trivia quiz you play with the remote (Kodi 20+) |
