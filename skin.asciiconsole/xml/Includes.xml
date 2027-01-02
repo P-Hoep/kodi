@@ -35,7 +35,7 @@
       <aspectratio>scale</aspectratio>
       <fadetime>350</fadetime>
       <texture background="true" colordiffuse="1FFFFFFF">$VAR[FanartVar]</texture>
-      <visible>!Skin.HasSetting(HideFanart) + !String.IsEmpty(ListItem.Art(fanart))</visible>
+      <visible>!Skin.HasSetting(HideFanart) + [!String.IsEmpty(ListItem.Art(fanart)) | !String.IsEmpty(ListItem.Art(tvshow.fanart)) | !String.IsEmpty(Player.Art(fanart))]</visible>
     </control>
     <!-- Subtle CRT glass vignette -->
     <control type="image">
@@ -307,8 +307,8 @@
       </control>
       <!-- Glowing phosphor border -->
       <control type="image">
-        <left>-6</left>
-        <top>-6</top>
+        <left>0</left>
+        <top>0</top>
         <width>$PARAM[width]</width>
         <height>$PARAM[height]</height>
         <bordersize>-6</bordersize>
@@ -318,7 +318,7 @@
       <control type="image">
         <left>2</left>
         <top>2</top>
-        <width>$PARAM[width]</width>
+        <right>2</right>
         <height>66</height>
         <texture colordiffuse="surface">white.png</texture>
       </control>
@@ -353,7 +353,7 @@
       <control type="label" id="$PARAM[header_id]">
         <left>56</left>
         <top>4</top>
-        <width>$PARAM[width]</width>
+        <right>24</right>
         <height>64</height>
         <font>font_md_bold</font>
         <textcolor>secondary</textcolor>
@@ -420,21 +420,24 @@
   <include name="AsciiMediaSidebar">
     <param name="content_id" default="50" />
     <definition>
-      <control type="group">
+      <!-- Dim rest of screen only while sidebar has focus -->
+      <control type="image">
         <left>0</left>
+        <top>0</top>
+        <width>1920</width>
+        <height>1080</height>
+        <texture colordiffuse="scrim">white.png</texture>
+        <visible>ControlGroup(9000).HasFocus()</visible>
+        <animation effect="fade" start="0" end="100" time="160">Visible</animation>
+        <animation effect="fade" start="100" end="0" time="130">Hidden</animation>
+      </control>
+      <!-- Always-focusable offscreen sidebar that glides in when 9000 gains focus -->
+      <control type="group">
+        <left>-410</left>
         <top>0</top>
         <width>400</width>
         <height>1080</height>
-        <animation effect="slide" start="-410,0" end="0,0" time="180" tween="cubic" easing="out" condition="ControlGroup(9000).HasFocus()">Conditional</animation>
-        <visible>ControlGroup(9000).HasFocus()</visible>
-        <!-- Dim rest of screen -->
-        <control type="image">
-          <left>400</left>
-          <top>0</top>
-          <width>1520</width>
-          <height>1080</height>
-          <texture colordiffuse="AA020503">white.png</texture>
-        </control>
+        <animation effect="slide" start="0,0" end="410,0" time="180" tween="cubic" easing="out" condition="ControlGroup(9000).HasFocus()">Conditional</animation>
         <!-- Sidebar surface -->
         <control type="image">
           <left>0</left>
@@ -472,7 +475,11 @@
           <width>344</width>
           <height>860</height>
           <itemgap>10</itemgap>
+          <onright condition="Control.IsVisible(51)">51</onright>
+          <onright condition="Control.IsVisible(52)">52</onright>
           <onright>$PARAM[content_id]</onright>
+          <onback condition="Control.IsVisible(51)">51</onback>
+          <onback condition="Control.IsVisible(52)">52</onback>
           <onback>$PARAM[content_id]</onback>
           <onup>9000</onup>
           <ondown>9000</ondown>
@@ -501,6 +508,7 @@
             <description>Search</description>
             <include>AsciiSidebarButton</include>
             <label>[ $LOCALIZE[137] ]</label>
+            <visible>Window.IsActive(videos) | Window.IsActive(music)</visible>
           </control>
           <control type="radiobutton" id="14">
             <description>Hide Watched</description>
@@ -513,6 +521,13 @@
             <include>AsciiSidebarButton</include>
             <label>[ $LOCALIZE[653] ]</label>
             <visible>Window.IsActive(videos) | Window.IsActive(music)</visible>
+          </control>
+          <control type="button" id="624">
+            <description>Add-on Settings</description>
+            <include>AsciiSidebarButton</include>
+            <label>[ $LOCALIZE[10140] ]</label>
+            <onclick>Addon.OpenSettings($INFO[Container.PluginName])</onclick>
+            <visible>!String.IsEmpty(Container.PluginName)</visible>
           </control>
           <control type="button" id="22">
             <description>Now Playing</description>

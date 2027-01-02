@@ -243,6 +243,7 @@
 
       <!-- DAY 0 -->
       <control type="group">
+        <visible>!String.IsEmpty(Window(Weather).Property(Day0.Title))</visible>
         <left>22</left>
         <top>392</top>
         <width>256</width>
@@ -365,6 +366,7 @@
 
       <!-- DAY 1 -->
       <control type="group">
+        <visible>!String.IsEmpty(Window(Weather).Property(Day0.Title))</visible>
         <left>292</left>
         <top>392</top>
         <width>256</width>
@@ -487,6 +489,7 @@
 
       <!-- DAY 2 -->
       <control type="group">
+        <visible>!String.IsEmpty(Window(Weather).Property(Day0.Title))</visible>
         <left>562</left>
         <top>392</top>
         <width>256</width>
@@ -609,6 +612,7 @@
 
       <!-- DAY 3 -->
       <control type="group">
+        <visible>!String.IsEmpty(Window(Weather).Property(Day0.Title))</visible>
         <left>832</left>
         <top>392</top>
         <width>256</width>
@@ -731,6 +735,7 @@
 
       <!-- DAY 4 -->
       <control type="group">
+        <visible>!String.IsEmpty(Window(Weather).Property(Day0.Title))</visible>
         <left>1102</left>
         <top>392</top>
         <width>256</width>
@@ -902,8 +907,6 @@
         <itemgap>10</itemgap>
         <onup>9000</onup>
         <ondown>9000</ondown>
-        <onleft>9000</onleft>
-        <onright>9000</onright>
 
         <control type="spincontrolex" id="3">
           <description>Weather location</description>

@@ -149,6 +149,15 @@
             <width>838</width>
             <height>52</height>
             <texture border="6" colordiffuse="primary">solid-rounded.png</texture>
+            <visible>Control.HasFocus(10)</visible>
+          </control>
+          <control type="image">
+            <left>0</left>
+            <top>56</top>
+            <width>838</width>
+            <height>1</height>
+            <texture colordiffuse="border">white.png</texture>
+            <visible>!Control.HasFocus(10)</visible>
           </control>
           <control type="label">
             <left>14</left>
@@ -160,6 +169,18 @@
             <aligny>center</aligny>
             <scroll>true</scroll>
             <label>▶ $INFO[ListItem.Label]</label>
+            <visible>Control.HasFocus(10)</visible>
+          </control>
+          <control type="label">
+            <left>14</left>
+            <top>0</top>
+            <width>810</width>
+            <height>56</height>
+            <font>font_body_bold</font>
+            <textcolor>primary</textcolor>
+            <aligny>center</aligny>
+            <label>$INFO[ListItem.Label]</label>
+            <visible>!Control.HasFocus(10)</visible>
           </control>
         </focusedlayout>
       </control>
@@ -188,7 +209,7 @@
         <ondown>12</ondown>
 
         <control type="button" id="11">
-          <description>Add button</description>
+          <description>Browse button</description>
           <width>244</width>
           <height>66</height>
           <font>font_sm_bold</font>
@@ -203,7 +224,7 @@
         </control>
 
         <control type="button" id="13">
-          <description>Browse button</description>
+          <description>Add button</description>
           <width>244</width>
           <height>66</height>
           <font>font_sm_bold</font>

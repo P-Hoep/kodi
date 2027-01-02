@@ -28,7 +28,7 @@
   <!-- Compact terminal status badge for media cards & rows -->
   <variable name="ItemBadgeVar">
     <value condition="ListItem.IsResumable">[$INFO[ListItem.PercentPlayed]%]</value>
-    <value condition="Integer.IsGreater(ListItem.Property(UnWatchedEpisodes),0)">[+$INFO[ListItem.Property(UnWatchedEpisodes)]]</value>
+    <value condition="!String.IsEmpty(ListItem.Property(UnWatchedEpisodes)) + Integer.IsGreater(ListItem.Property(UnWatchedEpisodes),0)">[+$INFO[ListItem.Property(UnWatchedEpisodes)]]</value>
     <value condition="String.IsEqual(ListItem.Overlay,OverlayWatched.png)">[DONE]</value>
     <value condition="!String.IsEmpty(ListItem.Episode) + !String.IsEmpty(ListItem.Season)">[S$INFO[ListItem.Season]E$INFO[ListItem.Episode]]</value>
     <value condition="!String.IsEmpty(ListItem.Year)">[$INFO[ListItem.Year]]</value>

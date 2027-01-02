@@ -112,6 +112,23 @@
             <width>1760</width>
             <height>108</height>
             <texture border="6" colordiffuse="primary">solid-rounded.png</texture>
+            <visible>Control.HasFocus(50)</visible>
+          </control>
+          <control type="image">
+            <left>0</left>
+            <top>2</top>
+            <width>1760</width>
+            <height>108</height>
+            <texture border="6" colordiffuse="surface">solid-rounded.png</texture>
+            <visible>!Control.HasFocus(50)</visible>
+          </control>
+          <control type="image">
+            <left>0</left>
+            <top>2</top>
+            <width>1760</width>
+            <height>108</height>
+            <texture border="6" colordiffuse="border">frame-border.png</texture>
+            <visible>!Control.HasFocus(50)</visible>
           </control>
           <control type="label">
             <left>18</left>
@@ -123,6 +140,18 @@
             <aligny>center</aligny>
             <scroll>true</scroll>
             <label>▶ $INFO[ListItem.Label]</label>
+            <visible>Control.HasFocus(50)</visible>
+          </control>
+          <control type="label">
+            <left>18</left>
+            <top>6</top>
+            <width>1296</width>
+            <height>32</height>
+            <font>font_body_bold</font>
+            <textcolor>primary</textcolor>
+            <aligny>center</aligny>
+            <label>* $INFO[ListItem.Label]</label>
+            <visible>!Control.HasFocus(50)</visible>
           </control>
           <control type="label">
             <right>18</right>
@@ -134,6 +163,19 @@
             <align>right</align>
             <aligny>center</aligny>
             <label>$INFO[ListItem.Label2]</label>
+            <visible>Control.HasFocus(50)</visible>
+          </control>
+          <control type="label">
+            <right>18</right>
+            <top>6</top>
+            <width>400</width>
+            <height>32</height>
+            <font>font_sm_bold</font>
+            <textcolor>secondary</textcolor>
+            <align>right</align>
+            <aligny>center</aligny>
+            <label>$INFO[ListItem.Label2]</label>
+            <visible>!Control.HasFocus(50)</visible>
           </control>
           <control type="textbox">
             <left>18</left>
@@ -144,6 +186,18 @@
             <textcolor>text_ink</textcolor>
             <scroll>false</scroll>
             <label>$INFO[ListItem.Property(Event.Description)]</label>
+            <visible>Control.HasFocus(50)</visible>
+          </control>
+          <control type="textbox">
+            <left>18</left>
+            <top>42</top>
+            <width>1722</width>
+            <height>62</height>
+            <font>font_sm</font>
+            <textcolor>text_dim</textcolor>
+            <scroll>false</scroll>
+            <label>$INFO[ListItem.Property(Event.Description)]</label>
+            <visible>!Control.HasFocus(50)</visible>
           </control>
         </focusedlayout>
       </control>
@@ -154,26 +208,28 @@
         <width>10</width>
         <height>766</height>
         <onleft>50</onleft>
-        <onright>50</onright>
+        <onright>9000</onright>
+        <onback>50</onback>
       </control>
     </control>
 
     <!-- ================= EVENT LOG SLIDE-OUT SIDEBAR ================= -->
-    <control type="group">
+    <control type="image">
       <left>0</left>
+      <top>0</top>
+      <width>1920</width>
+      <height>1080</height>
+      <texture colordiffuse="scrim">white.png</texture>
+      <visible>ControlGroup(9000).HasFocus()</visible>
+      <animation effect="fade" start="0" end="100" time="160">Visible</animation>
+      <animation effect="fade" start="100" end="0" time="130">Hidden</animation>
+    </control>
+    <control type="group">
+      <left>-410</left>
       <top>0</top>
       <width>400</width>
       <height>1080</height>
-      <animation effect="slide" start="-410,0" end="0,0" time="180" tween="cubic" easing="out" condition="ControlGroup(9000).HasFocus()">Conditional</animation>
-      <visible>ControlGroup(9000).HasFocus()</visible>
-      <!-- Dim rest of screen -->
-      <control type="image">
-        <left>400</left>
-        <top>0</top>
-        <width>1520</width>
-        <height>1080</height>
-        <texture colordiffuse="scrim">white.png</texture>
-      </control>
+      <animation effect="slide" start="0,0" end="410,0" time="180" tween="cubic" easing="out" condition="ControlGroup(9000).HasFocus()">Conditional</animation>
       <!-- Sidebar surface -->
       <control type="image">
         <left>0</left>
@@ -211,6 +267,7 @@
         <width>344</width>
         <height>860</height>
         <itemgap>10</itemgap>
+        <onleft>50</onleft>
         <onright>50</onright>
         <onback>50</onback>
         <onup>9000</onup>

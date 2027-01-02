@@ -8,7 +8,6 @@
       <param name="section" value="SKIN // SETTINGS" />
       <param name="subtitle" value="ASCIIFIN CONSOLE CONFIGURATION" />
     </include>
-    <include>AsciiOverlay</include>
 
     <!-- Left category rail -->
     <control type="group">
@@ -286,5 +285,6 @@
     <include content="AsciiFooter">
       <param name="hints" value="[▲▼] SELECT MODULE    [◄►] SWITCH PANE    [OK] TOGGLE / RUN    [BACK] RETURN" />
     </include>
+    <include>AsciiOverlay</include>
   </controls>
 </window>

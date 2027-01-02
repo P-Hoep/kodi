@@ -13,7 +13,7 @@
       <width>1920</width>
       <height>160</height>
       <texture>osd-fade-top.png</texture>
-      <visible>![Window.IsActive(fullscreeninfo)] + !Player.HasGame</visible>
+      <visible>![Window.IsActive(fullscreeninfo) | Window.IsVisible(videoosd) | Window.IsVisible(musicosd) | Window.IsVisible(playerprocessinfo) | Window.IsActive(visualisation)] + !Player.HasGame</visible>
     </control>
 
     <control type="group">
@@ -21,7 +21,7 @@
       <top>24</top>
       <width>480</width>
       <height>124</height>
-      <visible>![Window.IsActive(fullscreeninfo)] + !Skin.HasSetting(HideClock) + !Player.HasGame</visible>
+      <visible>![Window.IsActive(fullscreeninfo) | Window.IsVisible(videoosd) | Window.IsVisible(musicosd) | Window.IsVisible(playerprocessinfo) | Window.IsActive(visualisation)] + !Skin.HasSetting(HideClock) + !Player.HasGame</visible>
       <control type="label">
         <right>0</right>
         <top>0</top>
@@ -116,7 +116,7 @@
     <control type="group">
       <bottom>0</bottom>
       <height>240</height>
-      <visible>![Window.IsVisible(videoosd) | Window.IsVisible(musicosd) | Window.IsVisible(playerprocessinfo) | Window.IsVisible(fullscreeninfo)] + !Player.HasGame</visible>
+      <visible>![Window.IsVisible(videoosd) | Window.IsVisible(musicosd) | Window.IsVisible(playerprocessinfo) | Window.IsVisible(fullscreeninfo) | Window.IsActive(visualisation)] + !Player.HasGame</visible>
       <animation effect="slide" start="0,200" end="0,0" time="240" tween="cubic" easing="out">VisibleChange</animation>
       <animation effect="fade" time="180">VisibleChange</animation>
 

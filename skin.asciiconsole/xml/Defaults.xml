@@ -26,7 +26,6 @@
     <align>left</align>
     <font>font_body</font>
     <textcolor>text</textcolor>
-    <pagecontrol></pagecontrol>
   </default>
   <default type="button">
     <texturefocus border="6" colordiffuse="primary">solid-rounded.png</texturefocus>

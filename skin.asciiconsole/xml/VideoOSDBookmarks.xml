@@ -235,6 +235,15 @@
               <width>336</width>
               <height>328</height>
               <texture border="6" colordiffuse="surface">solid-rounded.png</texture>
+              <visible>Control.HasFocus(11)</visible>
+            </control>
+            <control type="image">
+              <left>0</left>
+              <top>0</top>
+              <width>336</width>
+              <height>328</height>
+              <texture border="6" colordiffuse="panel">solid-rounded.png</texture>
+              <visible>!Control.HasFocus(11)</visible>
             </control>
             <control type="image">
               <left>0</left>
@@ -242,6 +251,15 @@
               <width>336</width>
               <height>328</height>
               <texture border="6" colordiffuse="primary">frame-border.png</texture>
+              <visible>Control.HasFocus(11)</visible>
+            </control>
+            <control type="image">
+              <left>0</left>
+              <top>0</top>
+              <width>336</width>
+              <height>328</height>
+              <texture border="6" colordiffuse="border">frame-border.png</texture>
+              <visible>!Control.HasFocus(11)</visible>
             </control>
             <control type="image">
               <left>2</left>
@@ -249,6 +267,7 @@
               <width>332</width>
               <height>4</height>
               <texture colordiffuse="primary">white.png</texture>
+              <visible>Control.HasFocus(11)</visible>
             </control>
             <control type="image">
               <left>10</left>
@@ -267,6 +286,17 @@
               <textcolor>primary</textcolor>
               <scroll>true</scroll>
               <label>$INFO[ListItem.Label]</label>
+              <visible>Control.HasFocus(11)</visible>
+            </control>
+            <control type="label">
+              <left>12</left>
+              <top>212</top>
+              <width>312</width>
+              <height>34</height>
+              <font>font_sm_bold</font>
+              <textcolor>text</textcolor>
+              <label>$INFO[ListItem.Label]</label>
+              <visible>!Control.HasFocus(11)</visible>
             </control>
             <control type="label">
               <left>12</left>
@@ -285,6 +315,17 @@
               <font>font_xs_bold</font>
               <textcolor>accent</textcolor>
               <label>▶ JUMP TO MARKER</label>
+              <visible>Control.HasFocus(11)</visible>
+            </control>
+            <control type="label">
+              <left>12</left>
+              <top>282</top>
+              <width>312</width>
+              <height>26</height>
+              <font>font_xs_bold</font>
+              <textcolor>text_dim</textcolor>
+              <label>[ MARKER ]</label>
+              <visible>!Control.HasFocus(11)</visible>
             </control>
             <!-- Glowing phosphor focus border -->
             <control type="image">
@@ -293,6 +334,7 @@
               <width>348</width>
               <height>340</height>
               <texture border="12" colordiffuse="primary">frame-focus.png</texture>
+              <visible>Control.HasFocus(11)</visible>
             </control>
           </control>
         </focusedlayout>

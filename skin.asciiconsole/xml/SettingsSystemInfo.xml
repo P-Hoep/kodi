@@ -8,7 +8,6 @@
       <param name="section" value="SYSTEM // DIAGNOSTICS" />
       <param name="subtitle" value="NEOFETCH // HTOP LIVE TELEMETRY" />
     </include>
-    <include>AsciiOverlay</include>
 
     <!-- Left diagnostics tab rail -->
     <control type="group">
@@ -584,5 +583,6 @@
     <include content="AsciiFooter">
       <param name="hints" value="[▲▼] SELECT DIAGNOSTIC TAB    [◄►] SCROLL PRIVACY    [BACK] RETURN" />
     </include>
+    <include>AsciiOverlay</include>
   </controls>
 </window>

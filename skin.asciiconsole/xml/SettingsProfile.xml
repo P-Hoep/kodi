@@ -8,7 +8,6 @@
       <param name="section" value="PROFILES // ACCESS" />
       <param name="subtitle" value="USER PROFILES &amp; ACCESS CONTROL" />
     </include>
-    <include>AsciiOverlay</include>
 
     <!-- Left section rail -->
     <control type="group">
@@ -239,6 +238,7 @@
             <align>center</align>
             <aligny>center</aligny>
             <label>[ LOCK: $INFO[ListItem.Label2] ]</label>
+            <visible>!String.IsEmpty(ListItem.Label2)</visible>
           </control>
         </itemlayout>
 
@@ -249,6 +249,7 @@
             <width>440</width>
             <height>350</height>
             <texture border="12" colordiffuse="primary">frame-focus.png</texture>
+            <visible>Control.HasFocus(2)</visible>
           </control>
           <control type="image">
             <left>8</left>
@@ -256,6 +257,23 @@
             <width>424</width>
             <height>334</height>
             <texture border="6" colordiffuse="primary">solid-rounded.png</texture>
+            <visible>Control.HasFocus(2)</visible>
+          </control>
+          <control type="image">
+            <left>8</left>
+            <top>8</top>
+            <width>424</width>
+            <height>334</height>
+            <texture border="6" colordiffuse="panel">solid-rounded.png</texture>
+            <visible>!Control.HasFocus(2)</visible>
+          </control>
+          <control type="image">
+            <left>8</left>
+            <top>8</top>
+            <width>424</width>
+            <height>334</height>
+            <texture border="6" colordiffuse="border">frame-border.png</texture>
+            <visible>!Control.HasFocus(2)</visible>
           </control>
           <control type="image">
             <left>112</left>
@@ -270,6 +288,15 @@
             <width>200</width>
             <height>200</height>
             <texture border="6" colordiffuse="text_ink">frame-border.png</texture>
+            <visible>Control.HasFocus(2)</visible>
+          </control>
+          <control type="image">
+            <left>112</left>
+            <top>32</top>
+            <width>200</width>
+            <height>200</height>
+            <texture border="6" colordiffuse="border">frame-border.png</texture>
+            <visible>!Control.HasFocus(2)</visible>
           </control>
           <control type="image">
             <left>124</left>
@@ -290,6 +317,19 @@
             <aligny>center</aligny>
             <scroll>true</scroll>
             <label>▶ $INFO[ListItem.Label]</label>
+            <visible>Control.HasFocus(2)</visible>
+          </control>
+          <control type="label">
+            <left>20</left>
+            <top>246</top>
+            <width>384</width>
+            <height>42</height>
+            <font>font_md_bold</font>
+            <textcolor>primary</textcolor>
+            <align>center</align>
+            <aligny>center</aligny>
+            <label>$INFO[ListItem.Label]</label>
+            <visible>!Control.HasFocus(2)</visible>
           </control>
           <control type="label">
             <left>20</left>
@@ -301,6 +341,19 @@
             <align>center</align>
             <aligny>center</aligny>
             <label>[ LOCK: $INFO[ListItem.Label2] ]</label>
+            <visible>Control.HasFocus(2) + !String.IsEmpty(ListItem.Label2)</visible>
+          </control>
+          <control type="label">
+            <left>20</left>
+            <top>292</top>
+            <width>384</width>
+            <height>28</height>
+            <font>font_xs_bold</font>
+            <textcolor>accent</textcolor>
+            <align>center</align>
+            <aligny>center</aligny>
+            <label>[ LOCK: $INFO[ListItem.Label2] ]</label>
+            <visible>!Control.HasFocus(2) + !String.IsEmpty(ListItem.Label2)</visible>
           </control>
         </focusedlayout>
       </control>
@@ -335,5 +388,6 @@
     <include content="AsciiFooter">
       <param name="hints" value="[▲▼◄►] NAVIGATE    [OK] SELECT / TOGGLE    [BACK] RETURN" />
     </include>
+    <include>AsciiOverlay</include>
   </controls>
 </window>

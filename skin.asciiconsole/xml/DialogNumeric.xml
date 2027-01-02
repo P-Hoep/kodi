@@ -155,7 +155,7 @@
           <texturefocus border="6" colordiffuse="primary">solid-rounded.png</texturefocus>
           <texturenofocus border="6" colordiffuse="surface">solid-rounded.png</texturenofocus>
           <label>$LOCALIZE[12312]</label>
-          <onup>12</onup><ondown>15</ondown>
+          <onup>10</onup><ondown>15</ondown>
         </control>
         <control type="button" id="13">
           <width>150</width><height>84</height>
@@ -287,7 +287,7 @@
         <left>540</left>
         <top>278</top>
         <width>140</width>
-        <height>372</height>
+        <height>408</height>
         <orientation>vertical</orientation>
         <itemgap>24</itemgap>
         <align>left</align>
@@ -321,6 +321,8 @@
           <focusedcolor>text_ink</focusedcolor>
           <texturefocus border="6" colordiffuse="primary">solid-rounded.png</texturefocus>
           <texturenofocus border="6" colordiffuse="surface">solid-rounded.png</texturenofocus>
+          <onleft>19</onleft>
+          <onright>17</onright>
           <label>$LOCALIZE[20177]</label>
         </control>
       </control>

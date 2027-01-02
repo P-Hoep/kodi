@@ -489,7 +489,7 @@
           <top>64</top>
           <width>1392</width>
           <height>34</height>
-          <visible>!Integer.IsGreater(Container(9112).NumItems,0)</visible>
+          <visible>!Integer.IsGreater(Container(9112).NumItems,0) + !Container(9112).IsUpdating</visible>
           <include content="AsciiSectionHeader">
             <param name="width" value="1392" />
             <param name="title" value="VIDEO ADD-ONS // STREAMING SOURCES" />
@@ -504,7 +504,7 @@
           <onleft>9000</onleft>
           <onup>9111</onup>
           <scrolltime tween="cubic" easing="out">180</scrolltime>
-          <visible>!Integer.IsGreater(Container(9112).NumItems,0)</visible>
+          <visible>!Integer.IsGreater(Container(9112).NumItems,0) + !Container(9112).IsUpdating</visible>
           <itemlayout width="332" height="258">
             <include>AsciiWideCardItem</include>
           </itemlayout>
@@ -632,7 +632,7 @@
           <top>64</top>
           <width>1392</width>
           <height>34</height>
-          <visible>!Integer.IsGreater(Container(9122).NumItems,0) + !Integer.IsGreater(Container(9123).NumItems,0)</visible>
+          <visible>!Integer.IsGreater(Container(9122).NumItems,0) + !Integer.IsGreater(Container(9123).NumItems,0) + !Container(9122).IsUpdating + !Container(9123).IsUpdating</visible>
           <include content="AsciiSectionHeader">
             <param name="width" value="1392" />
             <param name="title" value="VIDEO ADD-ONS // TV &amp; SERIES" />
@@ -646,7 +646,7 @@
           <orientation>horizontal</orientation>
           <onleft>9000</onleft>
           <onup>9121</onup>
-          <visible>!Integer.IsGreater(Container(9122).NumItems,0) + !Integer.IsGreater(Container(9123).NumItems,0)</visible>
+          <visible>!Integer.IsGreater(Container(9122).NumItems,0) + !Integer.IsGreater(Container(9123).NumItems,0) + !Container(9122).IsUpdating + !Container(9123).IsUpdating</visible>
           <itemlayout width="332" height="258">
             <include>AsciiWideCardItem</include>
           </itemlayout>
@@ -922,7 +922,7 @@
           <font>font_md</font>
           <textcolor>text_dim</textcolor>
           <label>[ NO FAVOURITES PINNED YET — USE CONTEXT MENU ON ANY ITEM TO PIN ]</label>
-          <visible>!Integer.IsGreater(Container(9151).NumItems,0)</visible>
+          <visible>!Integer.IsGreater(Container(9151).NumItems,0) + !Container(9151).IsUpdating</visible>
         </control>
       </control>
 
@@ -1008,6 +1008,7 @@
           <font>font_md_bold</font>
           <align>center</align>
           <onleft>9000</onleft>
+          <onback>9000</onback>
           <onup>9005</onup>
           <label>[ ▶ $LOCALIZE[31034] ]</label>
           <onclick>RunScript(script.omnisearch)</onclick>
@@ -1105,7 +1106,24 @@
                 <top>0</top>
                 <width>444</width>
                 <height>100</height>
+                <texture border="6" colordiffuse="panel">solid-rounded.png</texture>
+                <visible>!Control.HasFocus(9191)</visible>
+              </control>
+              <control type="image">
+                <left>0</left>
+                <top>0</top>
+                <width>444</width>
+                <height>100</height>
+                <texture border="6" colordiffuse="border">frame-border.png</texture>
+                <visible>!Control.HasFocus(9191)</visible>
+              </control>
+              <control type="image">
+                <left>0</left>
+                <top>0</top>
+                <width>444</width>
+                <height>100</height>
                 <texture border="6" colordiffuse="primary">solid-rounded.png</texture>
+                <visible>Control.HasFocus(9191)</visible>
               </control>
               <control type="label">
                 <left>24</left>
@@ -1115,6 +1133,17 @@
                 <font>font_md_bold</font>
                 <textcolor>text_ink</textcolor>
                 <label>▶ $INFO[ListItem.Label]</label>
+                <visible>Control.HasFocus(9191)</visible>
+              </control>
+              <control type="label">
+                <left>24</left>
+                <top>16</top>
+                <width>396</width>
+                <height>36</height>
+                <font>font_md_bold</font>
+                <textcolor>primary</textcolor>
+                <label>[ $INFO[ListItem.Label] ]</label>
+                <visible>!Control.HasFocus(9191)</visible>
               </control>
               <control type="label">
                 <left>24</left>
@@ -1124,6 +1153,17 @@
                 <font>font_xs_bold</font>
                 <textcolor>text_ink</textcolor>
                 <label>$INFO[ListItem.Label2]</label>
+                <visible>Control.HasFocus(9191)</visible>
+              </control>
+              <control type="label">
+                <left>24</left>
+                <top>56</top>
+                <width>396</width>
+                <height>28</height>
+                <font>font_xs</font>
+                <textcolor>text_dim</textcolor>
+                <label>$INFO[ListItem.Label2]</label>
+                <visible>!Control.HasFocus(9191)</visible>
               </control>
             </control>
           </focusedlayout>
@@ -1222,7 +1262,24 @@
                 <top>0</top>
                 <width>444</width>
                 <height>98</height>
+                <texture border="6" colordiffuse="panel">solid-rounded.png</texture>
+                <visible>!Control.HasFocus(9201)</visible>
+              </control>
+              <control type="image">
+                <left>0</left>
+                <top>0</top>
+                <width>444</width>
+                <height>98</height>
+                <texture border="6" colordiffuse="border">frame-border.png</texture>
+                <visible>!Control.HasFocus(9201)</visible>
+              </control>
+              <control type="image">
+                <left>0</left>
+                <top>0</top>
+                <width>444</width>
+                <height>98</height>
                 <texture border="6" colordiffuse="primary">solid-rounded.png</texture>
+                <visible>Control.HasFocus(9201)</visible>
               </control>
               <control type="label">
                 <left>24</left>
@@ -1232,6 +1289,17 @@
                 <font>font_md_bold</font>
                 <textcolor>text_ink</textcolor>
                 <label>▶ $INFO[ListItem.Label]</label>
+                <visible>Control.HasFocus(9201)</visible>
+              </control>
+              <control type="label">
+                <left>24</left>
+                <top>14</top>
+                <width>396</width>
+                <height>34</height>
+                <font>font_md_bold</font>
+                <textcolor>primary</textcolor>
+                <label>[ $INFO[ListItem.Label] ]</label>
+                <visible>!Control.HasFocus(9201)</visible>
               </control>
               <control type="label">
                 <left>24</left>
@@ -1241,6 +1309,17 @@
                 <font>font_xs_bold</font>
                 <textcolor>text_ink</textcolor>
                 <label>$INFO[ListItem.Label2]</label>
+                <visible>Control.HasFocus(9201)</visible>
+              </control>
+              <control type="label">
+                <left>24</left>
+                <top>54</top>
+                <width>396</width>
+                <height>26</height>
+                <font>font_xs</font>
+                <textcolor>text_dim</textcolor>
+                <label>$INFO[ListItem.Label2]</label>
+                <visible>!Control.HasFocus(9201)</visible>
               </control>
             </control>
           </focusedlayout>
@@ -1354,7 +1433,24 @@
                 <top>0</top>
                 <width>444</width>
                 <height>100</height>
+                <texture border="6" colordiffuse="panel">solid-rounded.png</texture>
+                <visible>!Control.HasFocus(9211)</visible>
+              </control>
+              <control type="image">
+                <left>0</left>
+                <top>0</top>
+                <width>444</width>
+                <height>100</height>
+                <texture border="6" colordiffuse="border">frame-border.png</texture>
+                <visible>!Control.HasFocus(9211)</visible>
+              </control>
+              <control type="image">
+                <left>0</left>
+                <top>0</top>
+                <width>444</width>
+                <height>100</height>
                 <texture border="6" colordiffuse="primary">solid-rounded.png</texture>
+                <visible>Control.HasFocus(9211)</visible>
               </control>
               <control type="label">
                 <left>24</left>
@@ -1364,6 +1460,17 @@
                 <font>font_md_bold</font>
                 <textcolor>text_ink</textcolor>
                 <label>▶ $INFO[ListItem.Label]</label>
+                <visible>Control.HasFocus(9211)</visible>
+              </control>
+              <control type="label">
+                <left>24</left>
+                <top>16</top>
+                <width>396</width>
+                <height>34</height>
+                <font>font_md_bold</font>
+                <textcolor>primary</textcolor>
+                <label>[ $INFO[ListItem.Label] ]</label>
+                <visible>!Control.HasFocus(9211)</visible>
               </control>
               <control type="label">
                 <left>24</left>
@@ -1373,6 +1480,17 @@
                 <font>font_xs_bold</font>
                 <textcolor>text_ink</textcolor>
                 <label>$INFO[ListItem.Label2]</label>
+                <visible>Control.HasFocus(9211)</visible>
+              </control>
+              <control type="label">
+                <left>24</left>
+                <top>56</top>
+                <width>396</width>
+                <height>26</height>
+                <font>font_xs</font>
+                <textcolor>text_dim</textcolor>
+                <label>$INFO[ListItem.Label2]</label>
+                <visible>!Control.HasFocus(9211)</visible>
               </control>
             </control>
           </focusedlayout>

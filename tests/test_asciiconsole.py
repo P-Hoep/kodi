@@ -221,6 +221,85 @@ class AsciiConsoleSkinTest(unittest.TestCase):
                     missing.append(f'{fn}: $LOCALIZE[{code}]')
         self.assertEqual(missing, [], f'Undefined skin strings: {missing}')
 
+    def test_no_sidebar_self_hiding_visible_trap(self):
+        traps = []
+        for fn in sorted(os.listdir(XML_DIR)):
+            if not fn.endswith('.xml'):
+                continue
+            root = ET.parse(os.path.join(XML_DIR, fn)).getroot()
+            for el in root.iter('control'):
+                if el.attrib.get('type') != 'group':
+                    continue
+                direct_vis = [
+                    (v.text or '').strip()
+                    for v in el.findall('visible')
+                ]
+                if not any('ControlGroup(9000).HasFocus()' in v for v in direct_vis):
+                    continue
+                has_9000 = any(
+                    c.attrib.get('id') == '9000'
+                    for c in el.iter('control')
+                )
+                if has_9000:
+                    traps.append(f'{fn}: outer <group> hides focusable control 9000 with ControlGroup(9000).HasFocus()')
+        self.assertEqual(traps, [], 'Sidebar focus-trap regressions:\n' + '\n'.join(traps))
+
+    def test_no_unguarded_focusedlayout_in_multicontrol_windows(self):
+        # Single-container windows where the container always owns window focus
+        single_container_whitelist = {
+            ('Settings.xml', '9000'),
+            ('DialogButtonMenu.xml', '9000'),
+        }
+        unguarded = []
+        for fn in sorted(os.listdir(XML_DIR)):
+            if not fn.endswith('.xml'):
+                continue
+            root = ET.parse(os.path.join(XML_DIR, fn)).getroot()
+            for ctrl in root.iter('control'):
+                ctype = ctrl.attrib.get('type', '')
+                if ctype not in ('list', 'panel', 'fixedlist', 'wraplist'):
+                    continue
+                cid = ctrl.attrib.get('id', '')
+                if (fn, cid) in single_container_whitelist:
+                    continue
+                fl = ctrl.find('focusedlayout')
+                if fl is None:
+                    continue
+                # Includes AsciiPosterCardFocus / AsciiWideCardFocus handle HasFocus internally
+                inc_names = {
+                    inc.attrib.get('content', '') or (inc.text or '').strip()
+                    for inc in fl.iter('include')
+                }
+                if inc_names & {'AsciiPosterCardFocus', 'AsciiWideCardFocus'}:
+                    continue
+                has_focus_guard = any(
+                    'HasFocus' in (v.text or '')
+                    for v in fl.iter('visible')
+                )
+                if not has_focus_guard:
+                    unguarded.append(f'{fn}: {ctype} id="{cid}" focusedlayout lacks HasFocus visibility guard')
+        self.assertEqual(unguarded, [], 'Double-focus regressions:\n' + '\n'.join(unguarded))
+
+    def test_no_container_nested_inside_grouplist(self):
+        nested = []
+        for fn in sorted(os.listdir(XML_DIR)):
+            if not fn.endswith('.xml'):
+                continue
+            root = ET.parse(os.path.join(XML_DIR, fn)).getroot()
+            for gl in root.iter('control'):
+                if gl.attrib.get('type') != 'grouplist':
+                    continue
+                gl_id = gl.attrib.get('id', '')
+                for child in gl.iter('control'):
+                    if child is gl:
+                        continue
+                    if child.attrib.get('type') in ('list', 'panel', 'fixedlist', 'wraplist'):
+                        nested.append(
+                            f'{fn}: {child.attrib.get("type")} id="{child.attrib.get("id", "")}" '
+                            f'nested inside grouplist id="{gl_id}"'
+                        )
+        self.assertEqual(nested, [], 'Nested container inside grouplist regressions:\n' + '\n'.join(nested))
+
 
 if __name__ == '__main__':
     unittest.main()

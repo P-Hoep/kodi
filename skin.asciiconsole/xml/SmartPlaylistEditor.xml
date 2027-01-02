@@ -110,7 +110,7 @@
         <orientation>vertical</orientation>
         <pagecontrol>60</pagecontrol>
         <onleft>500</onleft>
-        <onright>9001</onright>
+        <onright>60</onright>
         <onup>10</onup>
         <ondown>10</ondown>
         <scrolltime tween="cubic" easing="out">160</scrolltime>
@@ -142,6 +142,15 @@
             <width>528</width>
             <height>52</height>
             <texture border="6" colordiffuse="primary">solid-rounded.png</texture>
+            <visible>Control.HasFocus(10)</visible>
+          </control>
+          <control type="image">
+            <left>0</left>
+            <top>54</top>
+            <width>528</width>
+            <height>1</height>
+            <texture colordiffuse="border">white.png</texture>
+            <visible>!Control.HasFocus(10)</visible>
           </control>
           <control type="label">
             <left>10</left>
@@ -153,6 +162,18 @@
             <aligny>center</aligny>
             <scroll>true</scroll>
             <label>▶ $INFO[ListItem.Label]</label>
+            <visible>Control.HasFocus(10)</visible>
+          </control>
+          <control type="label">
+            <left>10</left>
+            <top>0</top>
+            <width>508</width>
+            <height>54</height>
+            <font>font_body_bold</font>
+            <textcolor>primary</textcolor>
+            <aligny>center</aligny>
+            <label>$INFO[ListItem.Label]</label>
+            <visible>!Control.HasFocus(10)</visible>
           </control>
         </focusedlayout>
       </control>

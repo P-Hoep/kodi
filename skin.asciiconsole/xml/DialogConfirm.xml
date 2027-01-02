@@ -42,7 +42,7 @@
       <control type="progress" id="20">
         <left>56</left>
         <top>254</top>
-        <width>752</width>
+        <width>744</width>
         <height>20</height>
         <info>System.Progressbar</info>
         <texturebg border="2" colordiffuse="border">progress-track.png</texturebg>

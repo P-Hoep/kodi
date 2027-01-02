@@ -17,21 +17,22 @@
     <include>View_52_WideBanner</include>
 
     <!-- ================= MEDIA SLIDE-OUT SIDEBAR (ADD-ONS) ================= -->
-    <control type="group">
+    <control type="image">
       <left>0</left>
+      <top>0</top>
+      <width>1920</width>
+      <height>1080</height>
+      <texture colordiffuse="scrim">white.png</texture>
+      <visible>ControlGroup(9000).HasFocus()</visible>
+      <animation effect="fade" start="0" end="100" time="160">Visible</animation>
+      <animation effect="fade" start="100" end="0" time="130">Hidden</animation>
+    </control>
+    <control type="group">
+      <left>-410</left>
       <top>0</top>
       <width>400</width>
       <height>1080</height>
-      <animation effect="slide" start="-410,0" end="0,0" time="180" tween="cubic" easing="out" condition="ControlGroup(9000).HasFocus()">Conditional</animation>
-      <visible>ControlGroup(9000).HasFocus()</visible>
-      <!-- Dim rest of screen -->
-      <control type="image">
-        <left>400</left>
-        <top>0</top>
-        <width>1520</width>
-        <height>1080</height>
-        <texture colordiffuse="scrim">white.png</texture>
-      </control>
+      <animation effect="slide" start="0,0" end="410,0" time="180" tween="cubic" easing="out" condition="ControlGroup(9000).HasFocus()">Conditional</animation>
       <!-- Sidebar surface -->
       <control type="image">
         <left>0</left>
@@ -69,7 +70,11 @@
         <width>344</width>
         <height>860</height>
         <itemgap>10</itemgap>
+        <onright condition="Control.IsVisible(51)">51</onright>
+        <onright condition="Control.IsVisible(52)">52</onright>
         <onright>50</onright>
+        <onback condition="Control.IsVisible(51)">51</onback>
+        <onback condition="Control.IsVisible(52)">52</onback>
         <onback>50</onback>
         <onup>9000</onup>
         <ondown>9000</ondown>

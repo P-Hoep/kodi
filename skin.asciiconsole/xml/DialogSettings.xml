@@ -5,6 +5,7 @@
   <controls>
     <include>AsciiDialogScrim</include>
     <control type="group">
+      <visible>!Window.IsVisible(sliderdialog)</visible>
       <top>64</top>
       <centerleft>50%</centerleft>
       <width>1520</width>

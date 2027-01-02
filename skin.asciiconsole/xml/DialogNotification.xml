@@ -4,10 +4,10 @@
   <animation effect="slide" start="580,0" end="0,0" time="180" tween="cubic" easing="out">WindowOpen</animation>
   <animation effect="fade" start="100" end="0" time="120">WindowClose</animation>
   <controls>
-    <!-- Glowing CRT toast notification (top-right, below header clock) -->
+    <!-- Glowing CRT toast notification (top-right, staggered below volume/progress toasts) -->
     <control type="group">
       <right>32</right>
-      <top>136</top>
+      <top>256</top>
       <width>540</width>
       <height>156</height>
 
@@ -84,7 +84,7 @@
         <left>140</left>
         <top>66</top>
         <width>378</width>
-        <height>70</height>
+        <height>56</height>
         <font>font_sm</font>
         <textcolor>text</textcolor>
         <aligny>center</aligny>

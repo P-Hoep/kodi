@@ -99,6 +99,23 @@
             <width>824</width>
             <height>46</height>
             <texture border="6" colordiffuse="primary">solid-rounded.png</texture>
+            <visible>Control.HasFocus(20)</visible>
+          </control>
+          <control type="image">
+            <left>0</left>
+            <top>2</top>
+            <width>824</width>
+            <height>46</height>
+            <texture border="6" colordiffuse="surface">solid-rounded.png</texture>
+            <visible>!Control.HasFocus(20)</visible>
+          </control>
+          <control type="image">
+            <left>0</left>
+            <top>2</top>
+            <width>824</width>
+            <height>46</height>
+            <texture border="6" colordiffuse="border">frame-border.png</texture>
+            <visible>!Control.HasFocus(20)</visible>
           </control>
           <control type="label">
             <left>14</left>
@@ -110,6 +127,18 @@
             <aligny>center</aligny>
             <scroll>true</scroll>
             <label>▶ $INFO[ListItem.Label]</label>
+            <visible>Control.HasFocus(20)</visible>
+          </control>
+          <control type="label">
+            <left>14</left>
+            <top>2</top>
+            <width>640</width>
+            <height>46</height>
+            <font>font_body</font>
+            <textcolor>primary</textcolor>
+            <aligny>center</aligny>
+            <label>* $INFO[ListItem.Label]</label>
+            <visible>!Control.HasFocus(20)</visible>
           </control>
           <control type="label">
             <right>14</right>
@@ -121,6 +150,19 @@
             <align>right</align>
             <aligny>center</aligny>
             <label>$INFO[ListItem.Label2]</label>
+            <visible>Control.HasFocus(20)</visible>
+          </control>
+          <control type="label">
+            <right>14</right>
+            <top>2</top>
+            <width>150</width>
+            <height>46</height>
+            <font>font_xs</font>
+            <textcolor>text_dim</textcolor>
+            <align>right</align>
+            <aligny>center</aligny>
+            <label>$INFO[ListItem.Label2]</label>
+            <visible>!Control.HasFocus(20)</visible>
           </control>
         </focusedlayout>
       </control>
@@ -241,6 +283,23 @@
             <width>824</width>
             <height>46</height>
             <texture border="6" colordiffuse="primary">solid-rounded.png</texture>
+            <visible>Control.HasFocus(21)</visible>
+          </control>
+          <control type="image">
+            <left>0</left>
+            <top>2</top>
+            <width>824</width>
+            <height>46</height>
+            <texture border="6" colordiffuse="surface">solid-rounded.png</texture>
+            <visible>!Control.HasFocus(21)</visible>
+          </control>
+          <control type="image">
+            <left>0</left>
+            <top>2</top>
+            <width>824</width>
+            <height>46</height>
+            <texture border="6" colordiffuse="border">frame-border.png</texture>
+            <visible>!Control.HasFocus(21)</visible>
           </control>
           <control type="label">
             <left>14</left>
@@ -252,6 +311,18 @@
             <aligny>center</aligny>
             <scroll>true</scroll>
             <label>▶ $INFO[ListItem.Label]</label>
+            <visible>Control.HasFocus(21)</visible>
+          </control>
+          <control type="label">
+            <left>14</left>
+            <top>2</top>
+            <width>640</width>
+            <height>46</height>
+            <font>font_body</font>
+            <textcolor>primary</textcolor>
+            <aligny>center</aligny>
+            <label>* $INFO[ListItem.Label]</label>
+            <visible>!Control.HasFocus(21)</visible>
           </control>
           <control type="label">
             <right>14</right>
@@ -263,6 +334,19 @@
             <align>right</align>
             <aligny>center</aligny>
             <label>$INFO[ListItem.Label2]</label>
+            <visible>Control.HasFocus(21)</visible>
+          </control>
+          <control type="label">
+            <right>14</right>
+            <top>2</top>
+            <width>150</width>
+            <height>46</height>
+            <font>font_xs</font>
+            <textcolor>text_dim</textcolor>
+            <align>right</align>
+            <aligny>center</aligny>
+            <label>$INFO[ListItem.Label2]</label>
+            <visible>!Control.HasFocus(21)</visible>
           </control>
         </focusedlayout>
       </control>

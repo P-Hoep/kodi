@@ -183,7 +183,7 @@
         <width>1468</width>
         <height>584</height>
         <orientation>vertical</orientation>
-        <itemgap>6</itemgap>
+        <itemgap>2</itemgap>
         <align>left</align>
         <visible>String.IsEqual(Window(Home).Property(PlayerInfoDialogFocus),5551)</visible>
         <control type="label">
@@ -202,77 +202,77 @@
         </control>
         <control type="label">
           <width>1468</width>
-          <height>44</height>
+          <height>40</height>
           <font>font_body</font>
           <textcolor>text</textcolor>
           <label>[COLOR primary]$LOCALIZE[19099]:[/COLOR] $INFO[PVR.ActStreamServiceName]</label>
         </control>
         <control type="label">
           <width>1468</width>
-          <height>44</height>
+          <height>40</height>
           <font>font_body</font>
           <textcolor>text</textcolor>
           <label>[COLOR primary]$LOCALIZE[19101]:[/COLOR] $INFO[PVR.ActStreamProviderName]</label>
         </control>
         <control type="label">
           <width>1468</width>
-          <height>44</height>
+          <height>40</height>
           <font>font_body</font>
           <textcolor>text</textcolor>
           <label>[COLOR primary]$LOCALIZE[19012]:[/COLOR] $INFO[PVR.ActStreamClient]</label>
         </control>
         <control type="label">
           <width>1468</width>
-          <height>44</height>
+          <height>40</height>
           <font>font_body</font>
           <textcolor>text</textcolor>
           <label>[COLOR primary]$LOCALIZE[19006]:[/COLOR] $INFO[PVR.ActStreamDevice]</label>
         </control>
         <control type="label">
           <width>1468</width>
-          <height>44</height>
+          <height>40</height>
           <font>font_body</font>
           <textcolor>text</textcolor>
           <label>[COLOR primary]$LOCALIZE[19007]:[/COLOR] $INFO[PVR.ActStreamStatus]</label>
         </control>
         <control type="label">
           <width>1468</width>
-          <height>44</height>
+          <height>40</height>
           <font>font_body</font>
           <textcolor>text</textcolor>
           <label>[COLOR primary]$LOCALIZE[19015]:[/COLOR] $INFO[PVR.ActStreamEncryptionName]</label>
         </control>
         <control type="label">
           <width>1468</width>
-          <height>44</height>
+          <height>40</height>
           <font>font_body</font>
           <textcolor>text</textcolor>
           <label>[COLOR primary]$LOCALIZE[19010]:[/COLOR] $INFO[PVR.ActStreamBer]</label>
         </control>
         <control type="label">
           <width>1468</width>
-          <height>44</height>
+          <height>40</height>
           <font>font_body</font>
           <textcolor>text</textcolor>
           <label>[COLOR primary]$LOCALIZE[19011]:[/COLOR] $INFO[PVR.ActStreamUnc]</label>
         </control>
         <control type="label">
           <width>1468</width>
-          <height>44</height>
+          <height>40</height>
           <font>font_body</font>
           <textcolor>text</textcolor>
           <label>[COLOR primary]$LOCALIZE[19100]:[/COLOR] $INFO[PVR.ActStreamMux]</label>
         </control>
         <control type="label">
           <width>1468</width>
-          <height>44</height>
+          <height>40</height>
           <font>font_body</font>
           <textcolor>text</textcolor>
           <label>[COLOR primary]$LOCALIZE[19008]:[/COLOR] $INFO[PVR.ActStreamSignal]</label>
         </control>
         <control type="label">
           <width>1468</width>
-          <height>44</height>
+          <height>40</height>
           <font>font_body</font>
           <textcolor>text</textcolor>
           <label>[COLOR primary]$LOCALIZE[19009]:[/COLOR] $INFO[PVR.ActStreamSNR]</label>

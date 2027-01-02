@@ -4,7 +4,6 @@
   <backgroundcolor>canvas</backgroundcolor>
   <controls>
     <include>AsciiCanvas</include>
-    <include>AsciiOverlay</include>
 
     <!-- Terminal boot header -->
     <control type="label">
@@ -127,6 +126,7 @@
           <width>408</width>
           <height>400</height>
           <texture border="12" colordiffuse="primary">frame-focus.png</texture>
+          <visible>Control.HasFocus(52)</visible>
         </control>
         <control type="image">
           <left>14</left>
@@ -134,6 +134,23 @@
           <width>392</width>
           <height>380</height>
           <texture border="6" colordiffuse="primary">solid-rounded.png</texture>
+          <visible>Control.HasFocus(52)</visible>
+        </control>
+        <control type="image">
+          <left>14</left>
+          <top>10</top>
+          <width>392</width>
+          <height>380</height>
+          <texture border="6" colordiffuse="panel">solid-rounded.png</texture>
+          <visible>!Control.HasFocus(52)</visible>
+        </control>
+        <control type="image">
+          <left>14</left>
+          <top>10</top>
+          <width>392</width>
+          <height>380</height>
+          <texture border="6" colordiffuse="border">frame-border.png</texture>
+          <visible>!Control.HasFocus(52)</visible>
         </control>
         <control type="image">
           <left>110</left>
@@ -148,6 +165,15 @@
           <width>200</width>
           <height>200</height>
           <texture border="6" colordiffuse="text_ink">frame-border.png</texture>
+          <visible>Control.HasFocus(52)</visible>
+        </control>
+        <control type="image">
+          <left>110</left>
+          <top>38</top>
+          <width>200</width>
+          <height>200</height>
+          <texture border="6" colordiffuse="border">frame-border.png</texture>
+          <visible>!Control.HasFocus(52)</visible>
         </control>
         <control type="image">
           <left>122</left>
@@ -168,6 +194,19 @@
           <aligny>center</aligny>
           <scroll>true</scroll>
           <label>▶ $INFO[ListItem.Label]</label>
+          <visible>Control.HasFocus(52)</visible>
+        </control>
+        <control type="label">
+          <left>24</left>
+          <top>254</top>
+          <width>372</width>
+          <height>46</height>
+          <font>font_md_bold</font>
+          <textcolor>primary</textcolor>
+          <align>center</align>
+          <aligny>center</aligny>
+          <label>$INFO[ListItem.Label]</label>
+          <visible>!Control.HasFocus(52)</visible>
         </control>
         <control type="label">
           <left>24</left>
@@ -179,6 +218,19 @@
           <align>center</align>
           <aligny>center</aligny>
           <label>$INFO[ListItem.Label2]</label>
+          <visible>Control.HasFocus(52)</visible>
+        </control>
+        <control type="label">
+          <left>24</left>
+          <top>306</top>
+          <width>372</width>
+          <height>28</height>
+          <font>font_xs_bold</font>
+          <textcolor>text_dim</textcolor>
+          <align>center</align>
+          <aligny>center</aligny>
+          <label>$INFO[ListItem.Label2]</label>
+          <visible>!Control.HasFocus(52)</visible>
         </control>
       </focusedlayout>
     </control>
@@ -223,5 +275,6 @@
     <include content="AsciiFooter">
       <param name="hints" value="[◄►] SELECT PROFILE    [OK] LOGIN    [BACK] POWER OPTIONS" />
     </include>
+    <include>AsciiOverlay</include>
   </controls>
 </window>

@@ -65,7 +65,7 @@
         <description>Header title</description>
         <left>56</left>
         <top>4</top>
-        <width>1120</width>
+        <width>1080</width>
         <height>64</height>
         <font>font_md_bold</font>
         <textcolor>secondary</textcolor>
@@ -102,7 +102,7 @@
         <left>24</left>
         <top>126</top>
         <width>340</width>
-        <height>480</height>
+        <height>448</height>
         <onleft>160</onleft>
         <onright>120</onright>
         <onup>150</onup>
@@ -128,6 +128,15 @@
             <width>340</width>
             <height>58</height>
             <texture border="6" colordiffuse="primary">solid-rounded.png</texture>
+            <visible>Control.HasFocus(150)</visible>
+          </control>
+          <control type="image">
+            <left>0</left>
+            <top>0</top>
+            <width>340</width>
+            <height>58</height>
+            <texture border="6" colordiffuse="border">frame-border.png</texture>
+            <visible>!Control.HasFocus(150)</visible>
           </control>
           <control type="label">
             <left>0</left>
@@ -140,6 +149,19 @@
             <aligny>center</aligny>
             <scroll>true</scroll>
             <label>[ $INFO[ListItem.Label] ]</label>
+            <visible>Control.HasFocus(150)</visible>
+          </control>
+          <control type="label">
+            <left>0</left>
+            <top>0</top>
+            <width>340</width>
+            <height>58</height>
+            <font>font_body_bold</font>
+            <textcolor>primary</textcolor>
+            <align>center</align>
+            <aligny>center</aligny>
+            <label>[ $INFO[ListItem.Label] ]</label>
+            <visible>!Control.HasFocus(150)</visible>
           </control>
         </focusedlayout>
       </control>
@@ -186,7 +208,7 @@
         <left>400</left>
         <top>132</top>
         <width>920</width>
-        <height>564</height>
+        <height>552</height>
         <onleft>150</onleft>
         <onright>73</onright>
         <onup>120</onup>
@@ -208,7 +230,7 @@
           <control type="textbox">
             <left>160</left>
             <top>12</top>
-            <width>520</width>
+            <width>480</width>
             <height>68</height>
             <font>font_body</font>
             <textcolor>text</textcolor>
@@ -216,9 +238,9 @@
             <label>$INFO[ListItem.Label2]</label>
           </control>
           <control type="label">
-            <left>688</left>
+            <left>648</left>
             <top>34</top>
-            <width>60</width>
+            <width>48</width>
             <height>24</height>
             <font>font_xs_bold</font>
             <textcolor>primary</textcolor>
@@ -228,9 +250,9 @@
             <visible>ListItem.property(hearing_imp)</visible>
           </control>
           <control type="label">
-            <left>748</left>
+            <left>700</left>
             <top>34</top>
-            <width>70</width>
+            <width>66</width>
             <height>24</height>
             <font>font_xs_bold</font>
             <textcolor>secondary</textcolor>
@@ -242,7 +264,7 @@
           <control type="label">
             <right>16</right>
             <top>22</top>
-            <width>110</width>
+            <width>130</width>
             <height>48</height>
             <font>font_sm_bold</font>
             <textcolor>accent</textcolor>
@@ -258,6 +280,7 @@
             <width>920</width>
             <height>88</height>
             <texture border="6" colordiffuse="surface">solid-rounded.png</texture>
+            <visible>Control.HasFocus(120)</visible>
           </control>
           <control type="image">
             <left>0</left>
@@ -265,6 +288,7 @@
             <width>920</width>
             <height>88</height>
             <texture border="6" colordiffuse="primary">frame-border.png</texture>
+            <visible>Control.HasFocus(120)</visible>
           </control>
           <control type="image">
             <left>2</left>
@@ -272,6 +296,15 @@
             <width>4</width>
             <height>84</height>
             <texture colordiffuse="primary">white.png</texture>
+            <visible>Control.HasFocus(120)</visible>
+          </control>
+          <control type="image">
+            <left>0</left>
+            <top>0</top>
+            <width>920</width>
+            <height>88</height>
+            <texture border="6" colordiffuse="border">frame-border.png</texture>
+            <visible>!Control.HasFocus(120)</visible>
           </control>
           <control type="label">
             <left>16</left>
@@ -283,11 +316,24 @@
             <align>center</align>
             <aligny>center</aligny>
             <label>$INFO[ListItem.Label]</label>
+            <visible>Control.HasFocus(120)</visible>
+          </control>
+          <control type="label">
+            <left>16</left>
+            <top>22</top>
+            <width>130</width>
+            <height>48</height>
+            <font>font_body_bold</font>
+            <textcolor>secondary</textcolor>
+            <align>center</align>
+            <aligny>center</aligny>
+            <label>$INFO[ListItem.Label]</label>
+            <visible>!Control.HasFocus(120)</visible>
           </control>
           <control type="textbox">
             <left>160</left>
             <top>12</top>
-            <width>520</width>
+            <width>480</width>
             <height>68</height>
             <font>font_body</font>
             <textcolor>text</textcolor>
@@ -295,9 +341,9 @@
             <label>$INFO[ListItem.Label2]</label>
           </control>
           <control type="label">
-            <left>688</left>
+            <left>648</left>
             <top>34</top>
-            <width>60</width>
+            <width>48</width>
             <height>24</height>
             <font>font_xs_bold</font>
             <textcolor>primary</textcolor>
@@ -307,9 +353,9 @@
             <visible>ListItem.property(hearing_imp)</visible>
           </control>
           <control type="label">
-            <left>748</left>
+            <left>700</left>
             <top>34</top>
-            <width>70</width>
+            <width>66</width>
             <height>24</height>
             <font>font_xs_bold</font>
             <textcolor>secondary</textcolor>
@@ -321,7 +367,7 @@
           <control type="label">
             <right>16</right>
             <top>22</top>
-            <width>110</width>
+            <width>130</width>
             <height>48</height>
             <font>font_sm_bold</font>
             <textcolor>accent</textcolor>
@@ -337,7 +383,7 @@
         <left>1344</left>
         <top>132</top>
         <width>16</width>
-        <height>564</height>
+        <height>552</height>
         <onleft>120</onleft>
         <onright>160</onright>
         <onup>73</onup>

@@ -4,7 +4,8 @@
   <controls>
     <include>AsciiCanvas</include>
     <control type="button" id="10">
-      <onfocus>ReplaceWindow($INFO[System.StartupWindow])</onfocus>
+      <onfocus condition="!String.IsEmpty(System.StartupWindow)">ReplaceWindow($INFO[System.StartupWindow])</onfocus>
+      <onfocus condition="String.IsEmpty(System.StartupWindow)">ReplaceWindow(Home)</onfocus>
       <texturenofocus />
       <texturefocus />
     </control>

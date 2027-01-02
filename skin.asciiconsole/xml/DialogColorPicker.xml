@@ -136,6 +136,7 @@
             <width>138</width>
             <height>76</height>
             <texture border="6" colordiffuse="surface">solid-rounded.png</texture>
+            <visible>Control.HasFocus(6)</visible>
           </control>
           <control type="image">
             <left>12</left>
@@ -151,6 +152,15 @@
             <width>146</width>
             <height>84</height>
             <texture border="12" colordiffuse="primary">frame-focus.png</texture>
+            <visible>Control.HasFocus(6)</visible>
+          </control>
+          <control type="image">
+            <left>4</left>
+            <top>2</top>
+            <width>138</width>
+            <height>76</height>
+            <texture border="6" colordiffuse="border">frame-border.png</texture>
+            <visible>!Control.HasFocus(6)</visible>
           </control>
           <control type="label">
             <left>12</left>
@@ -162,6 +172,7 @@
             <align>right</align>
             <aligny>center</aligny>
             <label>▶</label>
+            <visible>Control.HasFocus(6)</visible>
           </control>
         </focusedlayout>
       </control>

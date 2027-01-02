@@ -71,6 +71,23 @@
               <width>1042</width>
               <height>52</height>
               <texture border="6" colordiffuse="primary">solid-rounded.png</texture>
+              <visible>Control.HasFocus(50)</visible>
+            </control>
+            <control type="image">
+              <left>0</left>
+              <top>2</top>
+              <width>1042</width>
+              <height>52</height>
+              <texture border="6" colordiffuse="surface">solid-rounded.png</texture>
+              <visible>!Control.HasFocus(50)</visible>
+            </control>
+            <control type="image">
+              <left>0</left>
+              <top>2</top>
+              <width>1042</width>
+              <height>52</height>
+              <texture border="6" colordiffuse="border">frame-border.png</texture>
+              <visible>!Control.HasFocus(50)</visible>
             </control>
             <control type="label">
               <left>14</left>
@@ -82,6 +99,18 @@
               <aligny>center</aligny>
               <scroll>true</scroll>
               <label>▶ $INFO[ListItem.Label]</label>
+              <visible>Control.HasFocus(50)</visible>
+            </control>
+            <control type="label">
+              <left>14</left>
+              <top>2</top>
+              <width>820</width>
+              <height>52</height>
+              <font>font_body_bold</font>
+              <textcolor>primary</textcolor>
+              <aligny>center</aligny>
+              <label>* $INFO[ListItem.Label]</label>
+              <visible>!Control.HasFocus(50)</visible>
             </control>
             <control type="label">
               <right>14</right>
@@ -93,6 +122,19 @@
               <align>right</align>
               <aligny>center</aligny>
               <label>$VAR[ItemBadgeVar]</label>
+              <visible>Control.HasFocus(50)</visible>
+            </control>
+            <control type="label">
+              <right>14</right>
+              <top>2</top>
+              <width>190</width>
+              <height>52</height>
+              <font>font_sm_bold</font>
+              <textcolor>secondary</textcolor>
+              <align>right</align>
+              <aligny>center</aligny>
+              <label>$VAR[ItemBadgeVar]</label>
+              <visible>!Control.HasFocus(50)</visible>
             </control>
           </focusedlayout>
         </control>
@@ -103,6 +145,7 @@
           <height>826</height>
           <onleft>50</onleft>
           <onright>50</onright>
+          <onback>50</onback>
         </control>
       </control>
 
@@ -215,7 +258,7 @@
           <font>font_sm</font>
           <textcolor>text</textcolor>
           <autoscroll delay="5000" time="3500" repeat="8000">true</autoscroll>
-          <label>$INFO[ListItem.Plot]$INFO[ListItem.AddonDescription]$INFO[ListItem.Comment]</label>
+          <label>$INFO[ListItem.Plot,,[CR][CR]]$INFO[ListItem.AddonDescription,,[CR][CR]]$INFO[ListItem.Comment]</label>
         </control>
       </control>
     </control>
@@ -330,7 +373,32 @@
               <top>0</top>
               <width>282</width>
               <height>340</height>
+              <texture border="6" colordiffuse="panel">solid-rounded.png</texture>
+              <visible>!Control.HasFocus(51)</visible>
+            </control>
+            <control type="image">
+              <left>0</left>
+              <top>0</top>
+              <width>282</width>
+              <height>340</height>
+              <texture border="6" colordiffuse="border">frame-border.png</texture>
+              <visible>!Control.HasFocus(51)</visible>
+            </control>
+            <control type="image">
+              <left>0</left>
+              <top>0</top>
+              <width>282</width>
+              <height>340</height>
               <texture border="6" colordiffuse="surface">solid-rounded.png</texture>
+              <visible>Control.HasFocus(51)</visible>
+            </control>
+            <control type="image">
+              <left>2</left>
+              <top>2</top>
+              <width>278</width>
+              <height>26</height>
+              <texture colordiffuse="canvas">white.png</texture>
+              <visible>!Control.HasFocus(51)</visible>
             </control>
             <control type="image">
               <left>2</left>
@@ -338,6 +406,7 @@
               <width>278</width>
               <height>28</height>
               <texture colordiffuse="primary">white.png</texture>
+              <visible>Control.HasFocus(51)</visible>
             </control>
             <control type="label">
               <left>10</left>
@@ -347,6 +416,17 @@
               <font>font_xs_bold</font>
               <textcolor>text_ink</textcolor>
               <label>▶ SELECT</label>
+              <visible>Control.HasFocus(51)</visible>
+            </control>
+            <control type="label">
+              <left>10</left>
+              <top>2</top>
+              <width>90</width>
+              <height>26</height>
+              <font>font_xs_bold</font>
+              <textcolor>text_faint</textcolor>
+              <label>·</label>
+              <visible>!Control.HasFocus(51)</visible>
             </control>
             <control type="label">
               <right>10</right>
@@ -357,6 +437,18 @@
               <textcolor>text_ink</textcolor>
               <align>right</align>
               <label>$VAR[ItemBadgeVar]</label>
+              <visible>Control.HasFocus(51)</visible>
+            </control>
+            <control type="label">
+              <right>10</right>
+              <top>2</top>
+              <width>170</width>
+              <height>26</height>
+              <font>font_xs_bold</font>
+              <textcolor>secondary</textcolor>
+              <align>right</align>
+              <label>$VAR[ItemBadgeVar]</label>
+              <visible>!Control.HasFocus(51)</visible>
             </control>
             <control type="image">
               <left>4</left>
@@ -375,6 +467,17 @@
               <textcolor>primary</textcolor>
               <scroll>true</scroll>
               <label>$INFO[ListItem.Label]</label>
+              <visible>Control.HasFocus(51)</visible>
+            </control>
+            <control type="label">
+              <left>10</left>
+              <top>280</top>
+              <width>262</width>
+              <height>28</height>
+              <font>font_xs_bold</font>
+              <textcolor>text</textcolor>
+              <label>$INFO[ListItem.Label]</label>
+              <visible>!Control.HasFocus(51)</visible>
             </control>
             <control type="label">
               <left>10</left>
@@ -384,6 +487,17 @@
               <font>font_xs</font>
               <textcolor>secondary</textcolor>
               <label>$VAR[ItemSubtitleVar]</label>
+              <visible>Control.HasFocus(51)</visible>
+            </control>
+            <control type="label">
+              <left>10</left>
+              <top>308</top>
+              <width>262</width>
+              <height>24</height>
+              <font>font_xs</font>
+              <textcolor>text_dim</textcolor>
+              <label>$VAR[ItemSubtitleVar]</label>
+              <visible>!Control.HasFocus(51)</visible>
             </control>
             <control type="image">
               <left>-6</left>
@@ -391,6 +505,7 @@
               <width>294</width>
               <height>352</height>
               <texture border="12" colordiffuse="primary">frame-focus.png</texture>
+              <visible>Control.HasFocus(51)</visible>
             </control>
           </control>
         </focusedlayout>
@@ -403,6 +518,7 @@
         <height>700</height>
         <onleft>51</onleft>
         <onright>51</onright>
+        <onback>51</onback>
       </control>
 
       <!-- Bottom readout strip -->
@@ -540,7 +656,24 @@
               <top>0</top>
               <width>432</width>
               <height>224</height>
+              <texture border="6" colordiffuse="panel">solid-rounded.png</texture>
+              <visible>!Control.HasFocus(52)</visible>
+            </control>
+            <control type="image">
+              <left>0</left>
+              <top>0</top>
+              <width>432</width>
+              <height>224</height>
+              <texture border="6" colordiffuse="border">frame-border.png</texture>
+              <visible>!Control.HasFocus(52)</visible>
+            </control>
+            <control type="image">
+              <left>0</left>
+              <top>0</top>
+              <width>432</width>
+              <height>224</height>
               <texture border="6" colordiffuse="surface">solid-rounded.png</texture>
+              <visible>Control.HasFocus(52)</visible>
             </control>
             <control type="image">
               <left>4</left>
@@ -556,6 +689,7 @@
               <width>428</width>
               <height>60</height>
               <texture colordiffuse="primary">white.png</texture>
+              <visible>Control.HasFocus(52)</visible>
             </control>
             <control type="label">
               <left>12</left>
@@ -566,6 +700,17 @@
               <textcolor>text_ink</textcolor>
               <scroll>true</scroll>
               <label>▶ $INFO[ListItem.Label]</label>
+              <visible>Control.HasFocus(52)</visible>
+            </control>
+            <control type="label">
+              <left>12</left>
+              <top>164</top>
+              <width>300</width>
+              <height>28</height>
+              <font>font_sm_bold</font>
+              <textcolor>text</textcolor>
+              <label>$INFO[ListItem.Label]</label>
+              <visible>!Control.HasFocus(52)</visible>
             </control>
             <control type="label">
               <right>12</right>
@@ -576,6 +721,18 @@
               <textcolor>text_ink</textcolor>
               <align>right</align>
               <label>$VAR[ItemBadgeVar]</label>
+              <visible>Control.HasFocus(52)</visible>
+            </control>
+            <control type="label">
+              <right>12</right>
+              <top>164</top>
+              <width>110</width>
+              <height>28</height>
+              <font>font_xs_bold</font>
+              <textcolor>secondary</textcolor>
+              <align>right</align>
+              <label>$VAR[ItemBadgeVar]</label>
+              <visible>!Control.HasFocus(52)</visible>
             </control>
             <control type="label">
               <left>12</left>
@@ -585,6 +742,17 @@
               <font>font_xs_bold</font>
               <textcolor>text_ink</textcolor>
               <label>$VAR[ItemSubtitleVar]</label>
+              <visible>Control.HasFocus(52)</visible>
+            </control>
+            <control type="label">
+              <left>12</left>
+              <top>192</top>
+              <width>408</width>
+              <height>24</height>
+              <font>font_xs</font>
+              <textcolor>text_dim</textcolor>
+              <label>$VAR[ItemSubtitleVar]</label>
+              <visible>!Control.HasFocus(52)</visible>
             </control>
             <control type="image">
               <left>-6</left>
@@ -592,6 +760,7 @@
               <width>444</width>
               <height>236</height>
               <texture border="12" colordiffuse="primary">frame-focus.png</texture>
+              <visible>Control.HasFocus(52)</visible>
             </control>
           </control>
         </focusedlayout>
@@ -604,6 +773,7 @@
         <height>704</height>
         <onleft>52</onleft>
         <onright>52</onright>
+        <onback>52</onback>
       </control>
 
       <!-- Bottom readout strip -->

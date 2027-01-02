@@ -8,7 +8,6 @@
       <param name="section" value="SETTINGS // CATEGORY" />
       <param name="subtitle" value="CONFIGURE KODI SYSTEM MODULES" />
     </include>
-    <include>AsciiOverlay</include>
 
     <!-- Hidden breadcrumb label (read by Kodi) -->
     <control type="label" id="2">
@@ -196,5 +195,6 @@
     <include content="AsciiFooter">
       <param name="hints" value="[▲▼◄►] NAVIGATE    [OK] TOGGLE / EDIT    [SETTINGS] LEVEL    [BACK] RETURN" />
     </include>
+    <include>AsciiOverlay</include>
   </controls>
 </window>

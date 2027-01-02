@@ -364,6 +364,8 @@
           <height>130</height>
           <onleft>50</onleft>
           <onright>50</onright>
+          <onup>61</onup>
+          <ondown>50</ondown>
           <orientation>vertical</orientation>
         </control>
       </control>
@@ -396,7 +398,7 @@
           <top>42</top>
           <width>1328</width>
           <height>190</height>
-          <onup>50</onup>
+          <onup>61</onup>
           <ondown>9000</ondown>
           <onleft>50</onleft>
           <onright>50</onright>
@@ -433,6 +435,15 @@
               <width>310</width>
               <height>170</height>
               <texture border="6" colordiffuse="surface">solid-rounded.png</texture>
+              <visible>Control.HasFocus(50)</visible>
+            </control>
+            <control type="image">
+              <left>4</left>
+              <top>4</top>
+              <width>310</width>
+              <height>170</height>
+              <texture border="6" colordiffuse="canvas">solid-rounded.png</texture>
+              <visible>!Control.HasFocus(50)</visible>
             </control>
             <control type="image">
               <left>12</left>
@@ -448,6 +459,15 @@
               <width>318</width>
               <height>178</height>
               <texture border="12" colordiffuse="primary">frame-focus.png</texture>
+              <visible>Control.HasFocus(50)</visible>
+            </control>
+            <control type="image">
+              <left>4</left>
+              <top>4</top>
+              <width>310</width>
+              <height>170</height>
+              <texture border="6" colordiffuse="border">frame-border.png</texture>
+              <visible>!Control.HasFocus(50)</visible>
             </control>
           </focusedlayout>
         </control>
@@ -531,6 +551,24 @@
         <onright>9000</onright>
         <onup>50</onup>
         <ondown>9000</ondown>
+      </control>
+
+      <control type="button" id="14">
+        <description>Versions</description>
+        <width>244</width>
+        <height>72</height>
+        <font>font_sm_bold</font>
+        <align>center</align>
+        <aligny>center</aligny>
+        <textoffsetx>10</textoffsetx>
+        <textcolor>text</textcolor>
+        <focusedcolor>text_ink</focusedcolor>
+        <disabledcolor>text_faint</disabledcolor>
+        <texturefocus border="6" colordiffuse="primary">solid-rounded.png</texturefocus>
+        <texturenofocus border="6" colordiffuse="border">frame-border.png</texturenofocus>
+        <label>$LOCALIZE[24069]</label>
+        <visible>Control.IsEnabled(14)</visible>
+        <onup>50</onup>
       </control>
 
       <control type="button" id="9">

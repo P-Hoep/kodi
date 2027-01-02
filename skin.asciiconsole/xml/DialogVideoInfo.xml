@@ -429,7 +429,7 @@
           <height>2</height>
           <texture colordiffuse="border">white.png</texture>
         </control>
-        <control type="textbox">
+        <control type="textbox" id="4">
           <left>2</left>
           <top>44</top>
           <width>834</width>
@@ -445,8 +445,10 @@
           <top>44</top>
           <width>10</width>
           <height>304</height>
-          <onleft>50</onleft>
+          <onleft>61</onleft>
           <onright>50</onright>
+          <onup>61</onup>
+          <ondown>9000</ondown>
           <orientation>vertical</orientation>
         </control>
       </control>
@@ -481,7 +483,7 @@
           <height>600</height>
           <onup>50</onup>
           <ondown>9000</ondown>
-          <onleft>50</onleft>
+          <onleft>61</onleft>
           <onright>50</onright>
           <scrolltime tween="cubic" easing="out">180</scrolltime>
           <orientation>vertical</orientation>
@@ -521,6 +523,15 @@
               <width>436</width>
               <height>56</height>
               <texture border="6" colordiffuse="primary">solid-rounded.png</texture>
+              <visible>Control.HasFocus(50)</visible>
+            </control>
+            <control type="image">
+              <left>0</left>
+              <top>58</top>
+              <width>436</width>
+              <height>1</height>
+              <texture colordiffuse="border">white.png</texture>
+              <visible>!Control.HasFocus(50)</visible>
             </control>
             <control type="label">
               <left>12</left>
@@ -531,6 +542,17 @@
               <textcolor>text_ink</textcolor>
               <scroll>true</scroll>
               <label>▶ $INFO[ListItem.Label]</label>
+              <visible>Control.HasFocus(50)</visible>
+            </control>
+            <control type="label">
+              <left>12</left>
+              <top>4</top>
+              <width>412</width>
+              <height>30</height>
+              <font>font_body_bold</font>
+              <textcolor>primary</textcolor>
+              <label>$INFO[ListItem.Label]</label>
+              <visible>!Control.HasFocus(50)</visible>
             </control>
             <control type="label">
               <left>28</left>
@@ -541,6 +563,17 @@
               <textcolor>text_ink</textcolor>
               <scroll>true</scroll>
               <label>$INFO[ListItem.Label2]</label>
+              <visible>Control.HasFocus(50)</visible>
+            </control>
+            <control type="label">
+              <left>12</left>
+              <top>32</top>
+              <width>412</width>
+              <height>24</height>
+              <font>font_xs</font>
+              <textcolor>text_dim</textcolor>
+              <label>$INFO[ListItem.Label2]</label>
+              <visible>!Control.HasFocus(50)</visible>
             </control>
           </focusedlayout>
         </control>
@@ -556,6 +589,8 @@
       <orientation>horizontal</orientation>
       <itemgap>12</itemgap>
       <align>left</align>
+      <onup>50</onup>
+      <ondown>noop</ondown>
 
       <control type="button" id="8">
         <description>Play</description>
@@ -571,10 +606,6 @@
         <texturefocus border="6" colordiffuse="primary">solid-rounded.png</texturefocus>
         <texturenofocus border="6" colordiffuse="border">frame-border.png</texturenofocus>
         <label>▶ $LOCALIZE[208]</label>
-        <onleft>9000</onleft>
-        <onright>9000</onright>
-        <onup>50</onup>
-        <ondown>9000</ondown>
       </control>
 
       <control type="button" id="9">
@@ -590,12 +621,8 @@
         <disabledcolor>text_faint</disabledcolor>
         <texturefocus border="6" colordiffuse="primary">solid-rounded.png</texturefocus>
         <texturenofocus border="6" colordiffuse="border">frame-border.png</texturenofocus>
-        <label>$LOCALIZE[133]</label>
+        <label>$LOCALIZE[13404]</label>
         <visible>Control.IsEnabled(9)</visible>
-        <onleft>9000</onleft>
-        <onright>9000</onright>
-        <onup>50</onup>
-        <ondown>9000</ondown>
       </control>
 
       <control type="button" id="11">
@@ -613,10 +640,6 @@
         <texturenofocus border="6" colordiffuse="border">frame-border.png</texturenofocus>
         <label>$LOCALIZE[20410]</label>
         <visible>!String.IsEmpty(ListItem.Trailer)</visible>
-        <onleft>9000</onleft>
-        <onright>9000</onright>
-        <onup>50</onup>
-        <ondown>9000</ondown>
       </control>
 
       <control type="button" id="6">
@@ -634,10 +657,6 @@
         <texturenofocus border="6" colordiffuse="border">frame-border.png</texturenofocus>
         <label>$LOCALIZE[184]</label>
         <visible>Control.IsEnabled(6)</visible>
-        <onleft>9000</onleft>
-        <onright>9000</onright>
-        <onup>50</onup>
-        <ondown>9000</ondown>
       </control>
 
       <control type="button" id="10">
@@ -655,10 +674,6 @@
         <texturenofocus border="6" colordiffuse="border">frame-border.png</texturenofocus>
         <label>$LOCALIZE[13511]</label>
         <visible>Control.IsEnabled(10)</visible>
-        <onleft>9000</onleft>
-        <onright>9000</onright>
-        <onup>50</onup>
-        <ondown>9000</ondown>
       </control>
 
       <control type="button" id="7">
@@ -674,12 +689,8 @@
         <disabledcolor>text_faint</disabledcolor>
         <texturefocus border="6" colordiffuse="primary">solid-rounded.png</texturefocus>
         <texturenofocus border="6" colordiffuse="border">frame-border.png</texturenofocus>
-        <label>◆ $LOCALIZE[31033]</label>
+        <label>◆ $LOCALIZE[38023]</label>
         <visible>Control.IsEnabled(7) | !String.IsEmpty(ListItem.UserRating)</visible>
-        <onleft>9000</onleft>
-        <onright>9000</onright>
-        <onup>50</onup>
-        <ondown>9000</ondown>
       </control>
     </control>
 

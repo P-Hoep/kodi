@@ -113,7 +113,7 @@
           <textcolor>text</textcolor><focusedcolor>text_ink</focusedcolor>
           <texturefocus border="6" colordiffuse="primary">solid-rounded.png</texturefocus>
           <texturenofocus border="6" colordiffuse="surface">solid-rounded.png</texturenofocus>
-          <onup>100</onup><ondown>120</ondown>
+          <onup>304</onup><ondown>120</ondown>
         </control>
         <control type="button" id="101">
           <width>104</width><height>72</height>
@@ -121,7 +121,7 @@
           <textcolor>text</textcolor><focusedcolor>text_ink</focusedcolor>
           <texturefocus border="6" colordiffuse="primary">solid-rounded.png</texturefocus>
           <texturenofocus border="6" colordiffuse="surface">solid-rounded.png</texturenofocus>
-          <onup>101</onup><ondown>121</ondown>
+          <onup>303</onup><ondown>121</ondown>
         </control>
         <control type="button" id="102">
           <width>104</width><height>72</height>
@@ -129,7 +129,7 @@
           <textcolor>text</textcolor><focusedcolor>text_ink</focusedcolor>
           <texturefocus border="6" colordiffuse="primary">solid-rounded.png</texturefocus>
           <texturenofocus border="6" colordiffuse="surface">solid-rounded.png</texturenofocus>
-          <onup>102</onup><ondown>122</ondown>
+          <onup>302</onup><ondown>122</ondown>
         </control>
         <control type="button" id="103">
           <width>104</width><height>72</height>
@@ -137,7 +137,7 @@
           <textcolor>text</textcolor><focusedcolor>text_ink</focusedcolor>
           <texturefocus border="6" colordiffuse="primary">solid-rounded.png</texturefocus>
           <texturenofocus border="6" colordiffuse="surface">solid-rounded.png</texturenofocus>
-          <onup>103</onup><ondown>123</ondown>
+          <onup>32</onup><ondown>123</ondown>
         </control>
         <control type="button" id="104">
           <width>104</width><height>72</height>
@@ -145,7 +145,7 @@
           <textcolor>text</textcolor><focusedcolor>text_ink</focusedcolor>
           <texturefocus border="6" colordiffuse="primary">solid-rounded.png</texturefocus>
           <texturenofocus border="6" colordiffuse="surface">solid-rounded.png</texturenofocus>
-          <onup>104</onup><ondown>124</ondown>
+          <onup>32</onup><ondown>124</ondown>
         </control>
         <control type="button" id="105">
           <width>104</width><height>72</height>
@@ -153,7 +153,7 @@
           <textcolor>text</textcolor><focusedcolor>text_ink</focusedcolor>
           <texturefocus border="6" colordiffuse="primary">solid-rounded.png</texturefocus>
           <texturenofocus border="6" colordiffuse="surface">solid-rounded.png</texturenofocus>
-          <onup>105</onup><ondown>125</ondown>
+          <onup>32</onup><ondown>125</ondown>
         </control>
         <control type="button" id="106">
           <width>104</width><height>72</height>
@@ -161,7 +161,7 @@
           <textcolor>text</textcolor><focusedcolor>text_ink</focusedcolor>
           <texturefocus border="6" colordiffuse="primary">solid-rounded.png</texturefocus>
           <texturenofocus border="6" colordiffuse="surface">solid-rounded.png</texturenofocus>
-          <onup>106</onup><ondown>126</ondown>
+          <onup>32</onup><ondown>126</ondown>
         </control>
         <control type="button" id="107">
           <width>104</width><height>72</height>
@@ -169,7 +169,7 @@
           <textcolor>text</textcolor><focusedcolor>text_ink</focusedcolor>
           <texturefocus border="6" colordiffuse="primary">solid-rounded.png</texturefocus>
           <texturenofocus border="6" colordiffuse="surface">solid-rounded.png</texturenofocus>
-          <onup>107</onup><ondown>127</ondown>
+          <onup>32</onup><ondown>127</ondown>
         </control>
         <control type="button" id="108">
           <width>104</width><height>72</height>
@@ -177,7 +177,7 @@
           <textcolor>text</textcolor><focusedcolor>text_ink</focusedcolor>
           <texturefocus border="6" colordiffuse="primary">solid-rounded.png</texturefocus>
           <texturenofocus border="6" colordiffuse="surface">solid-rounded.png</texturenofocus>
-          <onup>108</onup><ondown>128</ondown>
+          <onup>32</onup><ondown>128</ondown>
         </control>
         <control type="button" id="109">
           <width>104</width><height>72</height>
@@ -185,7 +185,7 @@
           <textcolor>text</textcolor><focusedcolor>text_ink</focusedcolor>
           <texturefocus border="6" colordiffuse="primary">solid-rounded.png</texturefocus>
           <texturenofocus border="6" colordiffuse="surface">solid-rounded.png</texturenofocus>
-          <onup>109</onup><ondown>129</ondown>
+          <onup>32</onup><ondown>129</ondown>
         </control>
         <control type="button" id="110">
           <width>104</width><height>72</height>
@@ -193,7 +193,7 @@
           <textcolor>text</textcolor><focusedcolor>text_ink</focusedcolor>
           <texturefocus border="6" colordiffuse="primary">solid-rounded.png</texturefocus>
           <texturenofocus border="6" colordiffuse="surface">solid-rounded.png</texturenofocus>
-          <onup>110</onup><ondown>130</ondown>
+          <onup>305</onup><ondown>130</ondown>
         </control>
         <control type="button" id="111">
           <width>104</width><height>72</height>
@@ -201,7 +201,7 @@
           <textcolor>text</textcolor><focusedcolor>text_ink</focusedcolor>
           <texturefocus border="6" colordiffuse="primary">solid-rounded.png</texturefocus>
           <texturenofocus border="6" colordiffuse="surface">solid-rounded.png</texturenofocus>
-          <onup>111</onup><ondown>131</ondown>
+          <onup>306</onup><ondown>131</ondown>
         </control>
         <control type="button" id="112">
           <width>104</width><height>72</height>
@@ -209,7 +209,7 @@
           <textcolor>text</textcolor><focusedcolor>text_ink</focusedcolor>
           <texturefocus border="6" colordiffuse="primary">solid-rounded.png</texturefocus>
           <texturenofocus border="6" colordiffuse="surface">solid-rounded.png</texturenofocus>
-          <onup>112</onup><ondown>132</ondown>
+          <onup>8</onup><ondown>132</ondown>
         </control>
       </control>
 
@@ -514,7 +514,7 @@
           <textcolor>text</textcolor><focusedcolor>text_ink</focusedcolor>
           <texturefocus border="6" colordiffuse="primary">solid-rounded.png</texturefocus>
           <texturenofocus border="6" colordiffuse="surface">solid-rounded.png</texturenofocus>
-          <onup>147</onup><ondown>305</ondown>
+          <onup>147</onup><ondown>32</ondown>
         </control>
         <control type="button" id="168">
           <width>104</width><height>72</height>
@@ -522,7 +522,7 @@
           <textcolor>text</textcolor><focusedcolor>text_ink</focusedcolor>
           <texturefocus border="6" colordiffuse="primary">solid-rounded.png</texturefocus>
           <texturenofocus border="6" colordiffuse="surface">solid-rounded.png</texturenofocus>
-          <onup>148</onup><ondown>306</ondown>
+          <onup>148</onup><ondown>32</ondown>
         </control>
         <control type="button" id="169">
           <width>104</width><height>72</height>
@@ -530,7 +530,7 @@
           <textcolor>text</textcolor><focusedcolor>text_ink</focusedcolor>
           <texturefocus border="6" colordiffuse="primary">solid-rounded.png</texturefocus>
           <texturenofocus border="6" colordiffuse="surface">solid-rounded.png</texturenofocus>
-          <onup>149</onup><ondown>8</ondown>
+          <onup>149</onup><ondown>32</ondown>
         </control>
         <control type="button" id="170">
           <width>104</width><height>72</height>
@@ -538,7 +538,7 @@
           <textcolor>text</textcolor><focusedcolor>text_ink</focusedcolor>
           <texturefocus border="6" colordiffuse="primary">solid-rounded.png</texturefocus>
           <texturenofocus border="6" colordiffuse="surface">solid-rounded.png</texturenofocus>
-          <onup>150</onup><ondown>110</ondown>
+          <onup>150</onup><ondown>305</ondown>
         </control>
         <control type="button" id="171">
           <width>104</width><height>72</height>
@@ -546,7 +546,7 @@
           <textcolor>text</textcolor><focusedcolor>text_ink</focusedcolor>
           <texturefocus border="6" colordiffuse="primary">solid-rounded.png</texturefocus>
           <texturenofocus border="6" colordiffuse="surface">solid-rounded.png</texturenofocus>
-          <onup>151</onup><ondown>111</ondown>
+          <onup>151</onup><ondown>306</ondown>
         </control>
         <control type="button" id="172">
           <width>104</width><height>72</height>
@@ -554,7 +554,7 @@
           <textcolor>text</textcolor><focusedcolor>text_ink</focusedcolor>
           <texturefocus border="6" colordiffuse="primary">solid-rounded.png</texturefocus>
           <texturenofocus border="6" colordiffuse="surface">solid-rounded.png</texturenofocus>
-          <onup>152</onup><ondown>112</ondown>
+          <onup>152</onup><ondown>8</ondown>
         </control>
       </control>
 
@@ -620,7 +620,7 @@
           <texturefocus border="6" colordiffuse="primary">solid-rounded.png</texturefocus>
           <texturenofocus border="6" colordiffuse="surface">solid-rounded.png</texturenofocus>
           <label>◀</label>
-          <onup>167</onup><ondown>107</ondown>
+          <onup>170</onup><ondown>110</ondown>
         </control>
 
         <control type="button" id="306">
@@ -631,7 +631,7 @@
           <texturefocus border="6" colordiffuse="primary">solid-rounded.png</texturefocus>
           <texturenofocus border="6" colordiffuse="surface">solid-rounded.png</texturenofocus>
           <label>▶</label>
-          <onup>168</onup><ondown>108</ondown>
+          <onup>171</onup><ondown>111</ondown>
         </control>
 
         <control type="button" id="8">
@@ -642,7 +642,7 @@
           <texturefocus border="6" colordiffuse="primary">solid-rounded.png</texturefocus>
           <texturenofocus border="6" colordiffuse="surface">solid-rounded.png</texturenofocus>
           <label>DEL</label>
-          <onup>169</onup><ondown>109</ondown>
+          <onup>172</onup><ondown>112</ondown>
         </control>
       </control>
 
@@ -658,7 +658,7 @@
         <onup>95200</onup>
         <ondown>95200</ondown>
         <onleft>140</onleft>
-        <onright>140</onright>
+        <onright>95200</onright>
 
         <control type="button" id="300">
           <description>OK button</description>
