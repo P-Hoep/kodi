@@ -1,0 +1,601 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<window>
+  <defaultcontrol always="true">9000</defaultcontrol>
+  <include>AsciiAnimPopup</include>
+  <controls>
+    <!-- CRT backdrop -->
+    <control type="image">
+      <left>0</left>
+      <top>0</top>
+      <width>1920</width>
+      <height>1080</height>
+      <texture colordiffuse="canvas">white.png</texture>
+    </control>
+    <control type="image">
+      <left>0</left>
+      <top>0</top>
+      <width>1920</width>
+      <height>1080</height>
+      <texture colordiffuse="scanline">crt-scanlines.png</texture>
+    </control>
+    <include>AsciiDialogScrim</include>
+
+    <!-- ============ HEADER ============ -->
+    <control type="group">
+      <left>48</left>
+      <top>34</top>
+      <width>1824</width>
+      <height>92</height>
+      <control type="image">
+        <left>0</left>
+        <top>0</top>
+        <width>1824</width>
+        <height>92</height>
+        <texture border="6" colordiffuse="dialog_bg">solid-rounded.png</texture>
+      </control>
+      <control type="image">
+        <left>0</left>
+        <top>0</top>
+        <width>1824</width>
+        <height>92</height>
+        <texture border="6" colordiffuse="primary">frame-border.png</texture>
+      </control>
+      <control type="image">
+        <left>0</left>
+        <top>0</top>
+        <width>6</width>
+        <height>92</height>
+        <texture colordiffuse="primary">white.png</texture>
+      </control>
+      <control type="label">
+        <left>24</left>
+        <top>0</top>
+        <width>1060</width>
+        <height>52</height>
+        <font>font_lg_bold</font>
+        <textcolor>primary</textcolor>
+        <aligny>center</aligny>
+        <scroll>true</scroll>
+        <label>&gt; MEDIA DOSSIER [COLOR secondary]// MUSIC INFO[/COLOR]</label>
+      </control>
+      <control type="label">
+        <left>26</left>
+        <top>50</top>
+        <width>1060</width>
+        <height>34</height>
+        <font>font_sm_bold</font>
+        <textcolor>secondary</textcolor>
+        <aligny>center</aligny>
+        <scroll>true</scroll>
+        <label>$INFO[ListItem.Label]</label>
+      </control>
+      <control type="label">
+        <right>28</right>
+        <top>0</top>
+        <width>400</width>
+        <height>92</height>
+        <font>font_xl</font>
+        <textcolor>accent</textcolor>
+        <align>right</align>
+        <aligny>center</aligny>
+        <label>◆ $INFO[ListItem.Rating]</label>
+      </control>
+    </control>
+
+    <!-- ============ COVER ART PANEL ============ -->
+    <control type="group">
+      <left>48</left>
+      <top>148</top>
+      <width>460</width>
+      <height>680</height>
+      <control type="image">
+        <left>0</left>
+        <top>0</top>
+        <width>460</width>
+        <height>680</height>
+        <texture border="6" colordiffuse="panel">solid-rounded.png</texture>
+      </control>
+      <control type="image">
+        <left>0</left>
+        <top>0</top>
+        <width>460</width>
+        <height>680</height>
+        <texture border="6" colordiffuse="border">frame-border.png</texture>
+      </control>
+      <control type="image">
+        <left>18</left>
+        <top>18</top>
+        <width>424</width>
+        <height>424</height>
+        <aspectratio>keep</aspectratio>
+        <texture fallback="icons/default-art.png" background="true">$INFO[ListItem.Thumb]</texture>
+      </control>
+      <control type="image">
+        <left>18</left>
+        <top>456</top>
+        <width>424</width>
+        <height>2</height>
+        <texture colordiffuse="border">white.png</texture>
+      </control>
+      <control type="label">
+        <left>18</left>
+        <top>466</top>
+        <width>424</width>
+        <height>30</height>
+        <font>font_xs_bold</font>
+        <textcolor>secondary</textcolor>
+        <label>AUDIO ARCHIVE // $INFO[ListItem.DBType]</label>
+      </control>
+      <control type="label">
+        <left>18</left>
+        <top>498</top>
+        <width>424</width>
+        <height>34</height>
+        <font>font_md_bold</font>
+        <textcolor>primary</textcolor>
+        <scroll>true</scroll>
+        <label>$INFO[ListItem.Album]</label>
+      </control>
+      <control type="label">
+        <left>18</left>
+        <top>534</top>
+        <width>424</width>
+        <height>30</height>
+        <font>font_sm</font>
+        <textcolor>text_dim</textcolor>
+        <scroll>true</scroll>
+        <label>$INFO[ListItem.Artist]</label>
+      </control>
+      <control type="label">
+        <left>18</left>
+        <top>568</top>
+        <width>424</width>
+        <height>28</height>
+        <font>font_sm_bold</font>
+        <textcolor>accent</textcolor>
+        <label>$INFO[ListItem.Year]$INFO[ListItem.TrackNumber, • TRACK ,]</label>
+      </control>
+      <control type="label">
+        <left>18</left>
+        <top>620</top>
+        <width>424</width>
+        <height>28</height>
+        <font>font_xs</font>
+        <textcolor>text_faint</textcolor>
+        <label>ASCIIFIN // KODI CONSOLE LIBRARY</label>
+      </control>
+    </control>
+
+    <!-- ============ MUSIC DOSSIER BODY ============ -->
+    <control type="group">
+      <left>532</left>
+      <top>148</top>
+      <width>1340</width>
+      <height>680</height>
+      <control type="image">
+        <left>0</left>
+        <top>0</top>
+        <width>1340</width>
+        <height>680</height>
+        <texture border="6" colordiffuse="panel">solid-rounded.png</texture>
+      </control>
+      <control type="image">
+        <left>0</left>
+        <top>0</top>
+        <width>1340</width>
+        <height>680</height>
+        <texture border="6" colordiffuse="border">frame-border.png</texture>
+      </control>
+
+      <!-- Title & subtitle -->
+      <control type="label">
+        <left>26</left>
+        <top>14</top>
+        <width>1288</width>
+        <height>52</height>
+        <font>font_xl</font>
+        <textcolor>primary</textcolor>
+        <aligny>center</aligny>
+        <scroll>true</scroll>
+        <label>$INFO[ListItem.Label]</label>
+      </control>
+      <control type="label">
+        <left>26</left>
+        <top>66</top>
+        <width>1288</width>
+        <height>32</height>
+        <font>font_md</font>
+        <textcolor>secondary</textcolor>
+        <aligny>center</aligny>
+        <scroll>true</scroll>
+        <label>$INFO[ListItem.Artist]$INFO[ListItem.Album,  //  ,]$INFO[ListItem.Year,  //  ,]</label>
+      </control>
+
+      <!-- Metadata table -->
+      <control type="group">
+        <left>26</left>
+        <top>108</top>
+        <width>1288</width>
+        <height>154</height>
+        <control type="image">
+          <left>0</left>
+          <top>0</top>
+          <width>1288</width>
+          <height>150</height>
+          <texture border="6" colordiffuse="canvas">solid-rounded.png</texture>
+        </control>
+        <control type="image">
+          <left>0</left>
+          <top>0</top>
+          <width>1288</width>
+          <height>150</height>
+          <texture border="6" colordiffuse="border">frame-border.png</texture>
+        </control>
+
+        <control type="label">
+          <left>18</left>
+          <top>10</top>
+          <width>130</width>
+          <height>40</height>
+          <font>font_sm_bold</font>
+          <textcolor>primary</textcolor>
+          <label>ARTIST</label>
+        </control>
+        <control type="label">
+          <left>154</left>
+          <top>10</top>
+          <width>450</width>
+          <height>40</height>
+          <font>font_sm</font>
+          <textcolor>text</textcolor>
+          <scroll>true</scroll>
+          <label>$INFO[ListItem.Artist]</label>
+        </control>
+
+        <control type="label">
+          <left>18</left>
+          <top>54</top>
+          <width>130</width>
+          <height>40</height>
+          <font>font_sm_bold</font>
+          <textcolor>primary</textcolor>
+          <label>ALBUM</label>
+        </control>
+        <control type="label">
+          <left>154</left>
+          <top>54</top>
+          <width>450</width>
+          <height>40</height>
+          <font>font_sm</font>
+          <textcolor>text</textcolor>
+          <scroll>true</scroll>
+          <label>$INFO[ListItem.Album]</label>
+        </control>
+
+        <control type="label">
+          <left>18</left>
+          <top>98</top>
+          <width>130</width>
+          <height>40</height>
+          <font>font_sm_bold</font>
+          <textcolor>primary</textcolor>
+          <label>GENRE</label>
+        </control>
+        <control type="label">
+          <left>154</left>
+          <top>98</top>
+          <width>450</width>
+          <height>40</height>
+          <font>font_sm</font>
+          <textcolor>text</textcolor>
+          <scroll>true</scroll>
+          <label>$INFO[ListItem.Genre]</label>
+        </control>
+
+        <control type="image">
+          <left>642</left>
+          <top>12</top>
+          <width>2</width>
+          <height>126</height>
+          <texture colordiffuse="border">white.png</texture>
+        </control>
+
+        <control type="label">
+          <left>664</left>
+          <top>10</top>
+          <width>130</width>
+          <height>40</height>
+          <font>font_sm_bold</font>
+          <textcolor>primary</textcolor>
+          <label>YEAR</label>
+        </control>
+        <control type="label">
+          <left>800</left>
+          <top>10</top>
+          <width>468</width>
+          <height>40</height>
+          <font>font_sm</font>
+          <textcolor>text</textcolor>
+          <scroll>true</scroll>
+          <label>$INFO[ListItem.Year]</label>
+        </control>
+
+        <control type="label">
+          <left>664</left>
+          <top>54</top>
+          <width>130</width>
+          <height>40</height>
+          <font>font_sm_bold</font>
+          <textcolor>primary</textcolor>
+          <label>DURATION</label>
+        </control>
+        <control type="label">
+          <left>800</left>
+          <top>54</top>
+          <width>468</width>
+          <height>40</height>
+          <font>font_sm</font>
+          <textcolor>text</textcolor>
+          <scroll>true</scroll>
+          <label>$INFO[ListItem.Duration]</label>
+        </control>
+
+        <control type="label">
+          <left>664</left>
+          <top>98</top>
+          <width>130</width>
+          <height>40</height>
+          <font>font_sm_bold</font>
+          <textcolor>accent</textcolor>
+          <label>RATING</label>
+        </control>
+        <control type="label">
+          <left>800</left>
+          <top>98</top>
+          <width>468</width>
+          <height>40</height>
+          <font>font_sm_bold</font>
+          <textcolor>accent</textcolor>
+          <scroll>true</scroll>
+          <label>◆ $INFO[ListItem.Rating]</label>
+        </control>
+      </control>
+
+      <!-- Description -->
+      <control type="group">
+        <left>26</left>
+        <top>276</top>
+        <width>1288</width>
+        <height>138</height>
+        <control type="label">
+          <left>0</left>
+          <top>0</top>
+          <width>1280</width>
+          <height>28</height>
+          <font>font_sm_bold</font>
+          <textcolor>secondary</textcolor>
+          <aligny>center</aligny>
+          <label>[COLOR primary]&gt; [/COLOR]DESCRIPTION</label>
+        </control>
+        <control type="image">
+          <left>0</left>
+          <top>30</top>
+          <width>1288</width>
+          <height>2</height>
+          <texture colordiffuse="border">white.png</texture>
+        </control>
+        <control type="textbox">
+          <left>2</left>
+          <top>40</top>
+          <width>1260</width>
+          <height>92</height>
+          <font>font_body</font>
+          <textcolor>text</textcolor>
+          <align>left</align>
+          <pagecontrol>60</pagecontrol>
+          <label fallback="19055">$INFO[ListItem.Comment]</label>
+        </control>
+        <control type="scrollbar" id="60">
+          <right>0</right>
+          <top>40</top>
+          <width>10</width>
+          <height>92</height>
+          <onleft>50</onleft>
+          <onright>50</onright>
+          <orientation>vertical</orientation>
+        </control>
+      </control>
+
+      <!-- Tracks / albums panel -->
+      <control type="group">
+        <left>26</left>
+        <top>426</top>
+        <width>1288</width>
+        <height>240</height>
+        <control type="label">
+          <left>0</left>
+          <top>0</top>
+          <width>1280</width>
+          <height>28</height>
+          <font>font_sm_bold</font>
+          <textcolor>secondary</textcolor>
+          <aligny>center</aligny>
+          <label>[COLOR primary]&gt; [/COLOR]TRACKS // ALBUMS</label>
+        </control>
+        <control type="image">
+          <left>0</left>
+          <top>30</top>
+          <width>1288</width>
+          <height>2</height>
+          <texture colordiffuse="border">white.png</texture>
+        </control>
+        <control type="panel" id="50">
+          <left>0</left>
+          <top>40</top>
+          <width>1258</width>
+          <height>196</height>
+          <onup>9000</onup>
+          <ondown>9000</ondown>
+          <onleft>50</onleft>
+          <onright>61</onright>
+          <pagecontrol>61</pagecontrol>
+          <scrolltime tween="cubic" easing="out">180</scrolltime>
+          <orientation>vertical</orientation>
+          <itemlayout height="64" width="1258">
+            <control type="image">
+              <left>0</left>
+              <top>60</top>
+              <width>1258</width>
+              <height>1</height>
+              <texture colordiffuse="border">white.png</texture>
+            </control>
+            <control type="label">
+              <left>14</left>
+              <top>0</top>
+              <width>1230</width>
+              <height>60</height>
+              <font>font_body</font>
+              <textcolor>text</textcolor>
+              <aligny>center</aligny>
+              <scroll>true</scroll>
+              <label>$INFO[ListItem.TrackNumber,[COLOR primary],  [/COLOR]]$INFO[ListItem.Label]$INFO[ListItem.Label2,[COLOR text_dim]  //  [/COLOR],]</label>
+            </control>
+          </itemlayout>
+          <focusedlayout height="64" width="1258">
+            <control type="image">
+              <left>0</left>
+              <top>2</top>
+              <width>1258</width>
+              <height>56</height>
+              <texture border="6" colordiffuse="primary">solid-rounded.png</texture>
+            </control>
+            <control type="label">
+              <left>14</left>
+              <top>2</top>
+              <width>1230</width>
+              <height>56</height>
+              <font>font_body_bold</font>
+              <textcolor>text_ink</textcolor>
+              <aligny>center</aligny>
+              <scroll>true</scroll>
+              <label>▶ $INFO[ListItem.TrackNumber,,  ]$INFO[ListItem.Label]$INFO[ListItem.Label2,  //  ,]</label>
+            </control>
+          </focusedlayout>
+        </control>
+        <control type="scrollbar" id="61">
+          <right>0</right>
+          <top>40</top>
+          <width>10</width>
+          <height>196</height>
+          <onleft>50</onleft>
+          <onright>50</onright>
+          <orientation>vertical</orientation>
+        </control>
+      </control>
+    </control>
+
+    <!-- ============ ACTION BUTTON BAR ============ -->
+    <control type="grouplist" id="9000">
+      <left>532</left>
+      <top>850</top>
+      <width>1340</width>
+      <height>78</height>
+      <orientation>horizontal</orientation>
+      <itemgap>12</itemgap>
+      <align>left</align>
+
+      <control type="button" id="6">
+        <description>Refresh</description>
+        <width>280</width>
+        <height>72</height>
+        <font>font_sm_bold</font>
+        <align>center</align>
+        <aligny>center</aligny>
+        <textoffsetx>12</textoffsetx>
+        <textcolor>text</textcolor>
+        <focusedcolor>text_ink</focusedcolor>
+        <disabledcolor>text_faint</disabledcolor>
+        <texturefocus border="6" colordiffuse="primary">solid-rounded.png</texturefocus>
+        <texturenofocus border="6" colordiffuse="border">frame-border.png</texturenofocus>
+        <label>$LOCALIZE[184]</label>
+        <onleft>9000</onleft>
+        <onright>9000</onright>
+        <onup>50</onup>
+        <ondown>9000</ondown>
+      </control>
+
+      <control type="button" id="7">
+        <description>Rating</description>
+        <width>280</width>
+        <height>72</height>
+        <font>font_sm_bold</font>
+        <align>center</align>
+        <aligny>center</aligny>
+        <textoffsetx>12</textoffsetx>
+        <textcolor>accent</textcolor>
+        <focusedcolor>text_ink</focusedcolor>
+        <disabledcolor>text_faint</disabledcolor>
+        <texturefocus border="6" colordiffuse="primary">solid-rounded.png</texturefocus>
+        <texturenofocus border="6" colordiffuse="border">frame-border.png</texturenofocus>
+        <label>◆ $LOCALIZE[31033]</label>
+        <onleft>9000</onleft>
+        <onright>9000</onright>
+        <onup>50</onup>
+        <ondown>9000</ondown>
+      </control>
+
+      <control type="button" id="10">
+        <description>Art</description>
+        <width>280</width>
+        <height>72</height>
+        <font>font_sm_bold</font>
+        <align>center</align>
+        <aligny>center</aligny>
+        <textoffsetx>12</textoffsetx>
+        <textcolor>text</textcolor>
+        <focusedcolor>text_ink</focusedcolor>
+        <disabledcolor>text_faint</disabledcolor>
+        <texturefocus border="6" colordiffuse="primary">solid-rounded.png</texturefocus>
+        <texturenofocus border="6" colordiffuse="border">frame-border.png</texturenofocus>
+        <label>$LOCALIZE[13405]</label>
+        <onleft>9000</onleft>
+        <onright>9000</onright>
+        <onup>50</onup>
+        <ondown>9000</ondown>
+      </control>
+
+      <control type="button" id="12">
+        <description>Info</description>
+        <width>280</width>
+        <height>72</height>
+        <font>font_sm_bold</font>
+        <align>center</align>
+        <aligny>center</aligny>
+        <textoffsetx>12</textoffsetx>
+        <textcolor>text</textcolor>
+        <focusedcolor>text_ink</focusedcolor>
+        <disabledcolor>text_faint</disabledcolor>
+        <texturefocus border="6" colordiffuse="primary">solid-rounded.png</texturefocus>
+        <texturenofocus border="6" colordiffuse="border">frame-border.png</texturenofocus>
+        <label>$LOCALIZE[21821]</label>
+        <onleft>9000</onleft>
+        <onright>9000</onright>
+        <onup>50</onup>
+        <ondown>9000</ondown>
+      </control>
+    </control>
+
+    <!-- Footer hints -->
+    <control type="label">
+      <left>48</left>
+      <bottom>22</bottom>
+      <width>1824</width>
+      <height>34</height>
+      <font>font_xs_bold</font>
+      <textcolor>text_dim</textcolor>
+      <align>center</align>
+      <aligny>center</aligny>
+      <label>[▲▼] SCROLL TRACKS / DESCRIPTION    [◄►] ACTIONS    [OK] SELECT    [BACK] RETURN</label>
+    </control>
+  </controls>
+</window>

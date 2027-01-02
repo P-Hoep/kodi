@@ -1,0 +1,277 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<window>
+  <defaultcontrol always="true">6</defaultcontrol>
+  <include>AsciiAnimPopup</include>
+  <depth>DepthOSD</depth>
+  <controls>
+    <!-- Terminal scrim -->
+    <control type="image">
+      <left>0</left>
+      <top>0</top>
+      <width>1920</width>
+      <height>1080</height>
+      <texture colordiffuse="scrim">white.png</texture>
+    </control>
+
+    <control type="group">
+      <centerleft>50%</centerleft>
+      <centertop>50%</centertop>
+      <width>1220</width>
+      <height>800</height>
+
+      <!-- Modal frame -->
+      <control type="image">
+        <left>0</left>
+        <top>0</top>
+        <width>1220</width>
+        <height>800</height>
+        <texture border="6" colordiffuse="dialog_bg">solid-rounded.png</texture>
+      </control>
+      <control type="image">
+        <left>0</left>
+        <top>0</top>
+        <width>1220</width>
+        <height>800</height>
+        <texture border="6" colordiffuse="primary">frame-border.png</texture>
+      </control>
+      <control type="image">
+        <left>2</left>
+        <top>2</top>
+        <width>1216</width>
+        <height>68</height>
+        <texture colordiffuse="surface">white.png</texture>
+      </control>
+      <control type="image">
+        <left>0</left>
+        <top>0</top>
+        <width>1220</width>
+        <height>4</height>
+        <texture colordiffuse="primary">white.png</texture>
+      </control>
+      <control type="image">
+        <left>0</left>
+        <top>70</top>
+        <width>1220</width>
+        <height>2</height>
+        <texture colordiffuse="border">white.png</texture>
+      </control>
+      <control type="label">
+        <left>24</left>
+        <top>2</top>
+        <width>32</width>
+        <height>68</height>
+        <font>font_lg_bold</font>
+        <textcolor>primary</textcolor>
+        <aligny>center</aligny>
+        <label>&gt;</label>
+      </control>
+      <control type="label" id="1">
+        <left>56</left>
+        <top>2</top>
+        <width>1140</width>
+        <height>68</height>
+        <font>font_md_bold</font>
+        <textcolor>secondary</textcolor>
+        <aligny>center</aligny>
+        <scroll>true</scroll>
+      </control>
+
+      <!-- Palette well -->
+      <control type="image">
+        <left>12</left>
+        <top>88</top>
+        <width>896</width>
+        <height>620</height>
+        <texture border="6" colordiffuse="panel">solid-rounded.png</texture>
+      </control>
+      <control type="image">
+        <left>12</left>
+        <top>88</top>
+        <width>896</width>
+        <height>620</height>
+        <texture border="6" colordiffuse="border">frame-border.png</texture>
+      </control>
+
+      <!-- Color picker panel -->
+      <control type="panel" id="6">
+        <left>20</left>
+        <top>96</top>
+        <width>880</width>
+        <height>604</height>
+        <onup>6</onup>
+        <ondown>6</ondown>
+        <onleft>9001</onleft>
+        <onright>61</onright>
+        <pagecontrol>61</pagecontrol>
+        <orientation>vertical</orientation>
+        <viewtype label="100">icon</viewtype>
+        <itemlayout height="80" width="146">
+          <control type="image">
+            <left>4</left>
+            <top>2</top>
+            <width>138</width>
+            <height>76</height>
+            <texture border="6" colordiffuse="canvas">solid-rounded.png</texture>
+          </control>
+          <control type="image">
+            <left>12</left>
+            <top>10</top>
+            <width>122</width>
+            <height>60</height>
+            <texture border="0" colordiffuse="$INFO[ListItem.Label2]">white.png</texture>
+            <aspectratio>stretch</aspectratio>
+          </control>
+          <control type="image">
+            <left>4</left>
+            <top>2</top>
+            <width>138</width>
+            <height>76</height>
+            <texture border="6" colordiffuse="border">frame-border.png</texture>
+          </control>
+        </itemlayout>
+        <focusedlayout height="80" width="146">
+          <control type="image">
+            <left>4</left>
+            <top>2</top>
+            <width>138</width>
+            <height>76</height>
+            <texture border="6" colordiffuse="surface">solid-rounded.png</texture>
+          </control>
+          <control type="image">
+            <left>12</left>
+            <top>10</top>
+            <width>122</width>
+            <height>60</height>
+            <texture border="0" colordiffuse="$INFO[ListItem.Label2]">white.png</texture>
+            <aspectratio>stretch</aspectratio>
+          </control>
+          <control type="image">
+            <left>0</left>
+            <top>-2</top>
+            <width>146</width>
+            <height>84</height>
+            <texture border="12" colordiffuse="primary">frame-focus.png</texture>
+          </control>
+          <control type="label">
+            <left>12</left>
+            <top>50</top>
+            <width>122</width>
+            <height>24</height>
+            <font>font_xs_bold</font>
+            <textcolor>text_ink</textcolor>
+            <align>right</align>
+            <aligny>center</aligny>
+            <label>▶</label>
+          </control>
+        </focusedlayout>
+      </control>
+
+      <control type="scrollbar" id="61">
+        <left>910</left>
+        <top>96</top>
+        <width>12</width>
+        <height>604</height>
+        <onleft condition="Control.IsVisible(6)">6</onleft>
+        <onright>9001</onright>
+        <orientation>vertical</orientation>
+      </control>
+
+      <!-- Current color readout -->
+      <control type="label">
+        <left>24</left>
+        <top>718</top>
+        <width>884</width>
+        <height>34</height>
+        <font>font_sm_bold</font>
+        <textcolor>text</textcolor>
+        <aligny>center</aligny>
+        <scroll>true</scroll>
+        <label>[COLOR primary]$LOCALIZE[737]: [/COLOR]$INFO[Container(6).ListItem.Label,, - ]$INFO[Container(6).ListItem.Label2,#,]</label>
+      </control>
+
+      <!-- Side actions -->
+      <control type="image">
+        <left>934</left>
+        <top>88</top>
+        <width>274</width>
+        <height>620</height>
+        <texture border="6" colordiffuse="panel">solid-rounded.png</texture>
+      </control>
+      <control type="image">
+        <left>934</left>
+        <top>88</top>
+        <width>274</width>
+        <height>620</height>
+        <texture border="6" colordiffuse="border">frame-border.png</texture>
+      </control>
+      <control type="label">
+        <left>952</left>
+        <top>102</top>
+        <width>238</width>
+        <height>28</height>
+        <font>font_xs_bold</font>
+        <textcolor>primary</textcolor>
+        <label>&gt; ACTIONS</label>
+      </control>
+      <control type="image">
+        <left>952</left>
+        <top>132</top>
+        <width>238</width>
+        <height>2</height>
+        <texture colordiffuse="border">white.png</texture>
+      </control>
+
+      <control type="grouplist" id="9001">
+        <left>944</left>
+        <top>148</top>
+        <width>254</width>
+        <height>540</height>
+        <orientation>vertical</orientation>
+        <itemgap>12</itemgap>
+        <align>left</align>
+        <onleft>61</onleft>
+        <onright>6</onright>
+        <onup>9001</onup>
+        <ondown>9001</ondown>
+
+        <control type="button" id="7">
+          <description>Cancel button</description>
+          <width>254</width>
+          <height>68</height>
+          <font>font_sm_bold</font>
+          <align>center</align>
+          <aligny>center</aligny>
+          <textoffsetx>10</textoffsetx>
+          <textcolor>text</textcolor>
+          <focusedcolor>text_ink</focusedcolor>
+          <texturefocus border="6" colordiffuse="primary">solid-rounded.png</texturefocus>
+          <texturenofocus border="6" colordiffuse="border">frame-border.png</texturenofocus>
+          <label>$LOCALIZE[222]</label>
+        </control>
+      </control>
+
+      <control type="label">
+        <left>952</left>
+        <bottom>104</bottom>
+        <width>238</width>
+        <height>48</height>
+        <font>font_xs_bold</font>
+        <textcolor>text_dim</textcolor>
+        <align>center</align>
+        <aligny>center</aligny>
+        <label>SELECT COLOR WITH [OK]</label>
+      </control>
+
+      <control type="label">
+        <left>24</left>
+        <bottom>16</bottom>
+        <width>1180</width>
+        <height>26</height>
+        <font>font_xs_bold</font>
+        <textcolor>text_dim</textcolor>
+        <align>center</align>
+        <label>[▲▼◄►] MOVE    [OK] PICK COLOR    [BACK] CANCEL</label>
+      </control>
+    </control>
+  </controls>
+</window>

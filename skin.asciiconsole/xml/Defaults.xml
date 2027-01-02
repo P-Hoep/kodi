@@ -1,0 +1,198 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<includes>
+  <default type="image">
+    <texture></texture>
+    <aspectratio>stretch</aspectratio>
+  </default>
+  <default type="label">
+    <label></label>
+    <align>left</align>
+    <aligny>center</aligny>
+    <font>font_body</font>
+    <textcolor>text</textcolor>
+    <disabledcolor>text_faint</disabledcolor>
+    <selectedcolor>accent</selectedcolor>
+    <scroll>false</scroll>
+    <scrollspeed>45</scrollspeed>
+  </default>
+  <default type="fadelabel">
+    <align>left</align>
+    <aligny>center</aligny>
+    <font>font_body</font>
+    <textcolor>text</textcolor>
+    <disabledcolor>text_faint</disabledcolor>
+  </default>
+  <default type="textbox">
+    <align>left</align>
+    <font>font_body</font>
+    <textcolor>text</textcolor>
+    <pagecontrol></pagecontrol>
+  </default>
+  <default type="button">
+    <texturefocus border="6" colordiffuse="primary">solid-rounded.png</texturefocus>
+    <texturenofocus border="6" colordiffuse="border">frame-border.png</texturenofocus>
+    <font>font_body_bold</font>
+    <textcolor>text</textcolor>
+    <focusedcolor>text_ink</focusedcolor>
+    <selectedcolor>primary</selectedcolor>
+    <disabledcolor>text_faint</disabledcolor>
+    <textoffsetx>20</textoffsetx>
+    <align>left</align>
+    <aligny>center</aligny>
+    <pulseonselect>false</pulseonselect>
+  </default>
+  <default type="togglebutton">
+    <texturefocus border="6" colordiffuse="primary">solid-rounded.png</texturefocus>
+    <texturenofocus border="6" colordiffuse="border">frame-border.png</texturenofocus>
+    <alttexturefocus border="6" colordiffuse="primary">solid-rounded.png</alttexturefocus>
+    <alttexturenofocus border="6" colordiffuse="border">frame-border.png</alttexturenofocus>
+    <font>font_body_bold</font>
+    <textcolor>text</textcolor>
+    <focusedcolor>text_ink</focusedcolor>
+    <disabledcolor>text_faint</disabledcolor>
+    <textoffsetx>20</textoffsetx>
+    <align>left</align>
+    <aligny>center</aligny>
+    <pulseonselect>false</pulseonselect>
+  </default>
+  <default type="radiobutton">
+    <texturefocus border="6" colordiffuse="primary">solid-rounded.png</texturefocus>
+    <texturenofocus border="6" colordiffuse="border">frame-border.png</texturenofocus>
+    <radiowidth>56</radiowidth>
+    <radioheight>28</radioheight>
+    <textureradioonfocus colordiffuse="text_ink">radio-on.png</textureradioonfocus>
+    <textureradioonnofocus colordiffuse="primary">radio-on.png</textureradioonnofocus>
+    <textureradioofffocus colordiffuse="text_ink">radio-off.png</textureradioofffocus>
+    <textureradiooffnofocus colordiffuse="text_dim">radio-off.png</textureradiooffnofocus>
+    <textureradioondisabled colordiffuse="text_faint">radio-on.png</textureradioondisabled>
+    <textureradiooffdisabled colordiffuse="text_faint">radio-off.png</textureradiooffdisabled>
+    <font>font_body_bold</font>
+    <textcolor>text</textcolor>
+    <focusedcolor>text_ink</focusedcolor>
+    <disabledcolor>text_faint</disabledcolor>
+    <textoffsetx>20</textoffsetx>
+    <align>left</align>
+    <aligny>center</aligny>
+    <pulseonselect>false</pulseonselect>
+  </default>
+  <default type="spincontrol">
+    <textureup colordiffuse="text_dim">icons/arrow-up.png</textureup>
+    <texturedown colordiffuse="text_dim">icons/arrow-down.png</texturedown>
+    <textureupfocus colordiffuse="text_ink">icons/arrow-up.png</textureupfocus>
+    <texturedownfocus colordiffuse="text_ink">icons/arrow-down.png</texturedownfocus>
+    <textureupdisabled colordiffuse="text_faint">icons/arrow-up.png</textureupdisabled>
+    <texturedowndisabled colordiffuse="text_faint">icons/arrow-down.png</texturedowndisabled>
+    <align>right</align>
+    <width>60</width>
+    <height>30</height>
+    <font>font_body_bold</font>
+    <reverse>yes</reverse>
+    <textcolor>secondary</textcolor>
+    <focusedcolor>text_ink</focusedcolor>
+    <disabledcolor>text_faint</disabledcolor>
+    <subtype>text</subtype>
+    <textoffsetx>-8</textoffsetx>
+    <pulseonselect>false</pulseonselect>
+  </default>
+  <default type="spincontrolex">
+    <spinwidth>28</spinwidth>
+    <spinheight>28</spinheight>
+    <texturefocus border="6" colordiffuse="primary">solid-rounded.png</texturefocus>
+    <texturenofocus border="6" colordiffuse="border">frame-border.png</texturenofocus>
+    <textureup colordiffuse="text_dim">icons/arrow-up.png</textureup>
+    <texturedown colordiffuse="text_dim">icons/arrow-down.png</texturedown>
+    <textureupfocus colordiffuse="text_ink">icons/arrow-up.png</textureupfocus>
+    <texturedownfocus colordiffuse="text_ink">icons/arrow-down.png</texturedownfocus>
+    <textureupdisabled colordiffuse="text_faint">icons/arrow-up.png</textureupdisabled>
+    <texturedowndisabled colordiffuse="text_faint">icons/arrow-down.png</texturedowndisabled>
+    <font>font_body_bold</font>
+    <textcolor>text</textcolor>
+    <focusedcolor>text_ink</focusedcolor>
+    <disabledcolor>text_faint</disabledcolor>
+    <textoffsetx>20</textoffsetx>
+    <aligny>center</aligny>
+    <reverse>yes</reverse>
+    <pulseonselect>false</pulseonselect>
+  </default>
+  <default type="slider">
+    <texturesliderbar colordiffuse="border">slider-track.png</texturesliderbar>
+    <texturesliderbardisabled colordiffuse="text_faint">slider-track.png</texturesliderbardisabled>
+    <textureslidernib colordiffuse="secondary">slider-nib.png</textureslidernib>
+    <textureslidernibfocus colordiffuse="primary">slider-nib.png</textureslidernibfocus>
+    <textureslidernibdisabled colordiffuse="text_faint">slider-nib.png</textureslidernibdisabled>
+    <orientation>horizontal</orientation>
+  </default>
+  <default type="sliderex">
+    <texturefocus border="6" colordiffuse="primary">solid-rounded.png</texturefocus>
+    <texturenofocus border="6" colordiffuse="border">frame-border.png</texturenofocus>
+    <sliderwidth>180</sliderwidth>
+    <sliderheight>24</sliderheight>
+    <texturesliderbar colordiffuse="border">slider-track.png</texturesliderbar>
+    <texturesliderbardisabled colordiffuse="text_faint">slider-track.png</texturesliderbardisabled>
+    <textureslidernib colordiffuse="secondary">slider-nib.png</textureslidernib>
+    <textureslidernibfocus colordiffuse="text_ink">slider-nib.png</textureslidernibfocus>
+    <textureslidernibdisabled colordiffuse="text_faint">slider-nib.png</textureslidernibdisabled>
+    <font>font_body_bold</font>
+    <textcolor>text</textcolor>
+    <focusedcolor>text_ink</focusedcolor>
+    <disabledcolor>text_faint</disabledcolor>
+    <textoffsetx>20</textoffsetx>
+    <aligny>center</aligny>
+  </default>
+  <default type="colorbutton">
+    <texturefocus border="6" colordiffuse="primary">solid-rounded.png</texturefocus>
+    <texturenofocus border="6" colordiffuse="border">frame-border.png</texturenofocus>
+    <colorwidth>72</colorwidth>
+    <colorheight>32</colorheight>
+    <texturecolormask>color-mask.png</texturecolormask>
+    <texturecolordisabledmask colordiffuse="text_faint">color-mask.png</texturecolordisabledmask>
+    <font>font_body_bold</font>
+    <textcolor>text</textcolor>
+    <focusedcolor>text_ink</focusedcolor>
+    <disabledcolor>text_faint</disabledcolor>
+    <textoffsetx>20</textoffsetx>
+    <align>left</align>
+    <aligny>center</aligny>
+    <pulseonselect>false</pulseonselect>
+  </default>
+  <default type="edit">
+    <texturefocus border="6" colordiffuse="primary">solid-rounded.png</texturefocus>
+    <texturenofocus border="6" colordiffuse="border">frame-border.png</texturenofocus>
+    <font>font_body_bold</font>
+    <textcolor>text</textcolor>
+    <focusedcolor>text_ink</focusedcolor>
+    <disabledcolor>text_faint</disabledcolor>
+    <invalidcolor>danger</invalidcolor>
+    <textoffsetx>20</textoffsetx>
+    <aligny>center</aligny>
+    <pulseonselect>false</pulseonselect>
+  </default>
+  <default type="progress">
+    <texturebg border="2" colordiffuse="border">progress-track.png</texturebg>
+    <midtexture border="2" colordiffuse="primary">progress-fill.png</midtexture>
+    <lefttexture></lefttexture>
+    <righttexture></righttexture>
+    <overlaytexture></overlaytexture>
+  </default>
+  <default type="scrollbar">
+    <texturesliderbackground colordiffuse="panel">white.png</texturesliderbackground>
+    <texturesliderbar colordiffuse="border">white.png</texturesliderbar>
+    <texturesliderbarfocus colordiffuse="primary">white.png</texturesliderbarfocus>
+    <textureslidernib></textureslidernib>
+    <textureslidernibfocus></textureslidernibfocus>
+    <showonepage>false</showonepage>
+    <orientation>vertical</orientation>
+  </default>
+  <default type="grouplist">
+    <itemgap>8</itemgap>
+    <align>left</align>
+  </default>
+  <default type="mover">
+    <texturefocus border="6" colordiffuse="primary">solid-rounded.png</texturefocus>
+    <texturenofocus border="6" colordiffuse="border">frame-border.png</texturenofocus>
+  </default>
+  <default type="resize">
+    <texturefocus border="6" colordiffuse="primary">solid-rounded.png</texturefocus>
+    <texturenofocus border="6" colordiffuse="border">frame-border.png</texturenofocus>
+  </default>
+</includes>

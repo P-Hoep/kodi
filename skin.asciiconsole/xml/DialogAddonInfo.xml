@@ -1,0 +1,644 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<window>
+  <defaultcontrol always="true">9000</defaultcontrol>
+  <include>AsciiAnimPopup</include>
+  <controls>
+    <!-- CRT backdrop -->
+    <control type="image">
+      <left>0</left>
+      <top>0</top>
+      <width>1920</width>
+      <height>1080</height>
+      <texture colordiffuse="canvas">white.png</texture>
+    </control>
+    <control type="image">
+      <left>0</left>
+      <top>0</top>
+      <width>1920</width>
+      <height>1080</height>
+      <texture colordiffuse="scanline">crt-scanlines.png</texture>
+    </control>
+    <include>AsciiDialogScrim</include>
+
+    <!-- ============ HEADER ============ -->
+    <control type="group">
+      <left>48</left>
+      <top>34</top>
+      <width>1824</width>
+      <height>92</height>
+      <control type="image">
+        <left>0</left>
+        <top>0</top>
+        <width>1824</width>
+        <height>92</height>
+        <texture border="6" colordiffuse="dialog_bg">solid-rounded.png</texture>
+      </control>
+      <control type="image">
+        <left>0</left>
+        <top>0</top>
+        <width>1824</width>
+        <height>92</height>
+        <texture border="6" colordiffuse="primary">frame-border.png</texture>
+      </control>
+      <control type="image">
+        <left>0</left>
+        <top>0</top>
+        <width>6</width>
+        <height>92</height>
+        <texture colordiffuse="primary">white.png</texture>
+      </control>
+      <control type="label">
+        <left>24</left>
+        <top>0</top>
+        <width>1280</width>
+        <height>52</height>
+        <font>font_lg_bold</font>
+        <textcolor>primary</textcolor>
+        <aligny>center</aligny>
+        <scroll>true</scroll>
+        <label>&gt; ADD-ON DOSSIER [COLOR secondary]// EXTENSION INFO[/COLOR]</label>
+      </control>
+      <control type="label">
+        <left>26</left>
+        <top>50</top>
+        <width>1280</width>
+        <height>34</height>
+        <font>font_sm_bold</font>
+        <textcolor>secondary</textcolor>
+        <aligny>center</aligny>
+        <scroll>true</scroll>
+        <label>$INFO[ListItem.AddonName]</label>
+      </control>
+      <control type="label">
+        <right>28</right>
+        <top>0</top>
+        <width>420</width>
+        <height>92</height>
+        <font>font_lg_bold</font>
+        <textcolor>secondary</textcolor>
+        <align>right</align>
+        <aligny>center</aligny>
+        <scroll>true</scroll>
+        <label>$INFO[ListItem.AddonVersion,[v],]</label>
+      </control>
+    </control>
+
+    <!-- ============ ICON PANEL ============ -->
+    <control type="group">
+      <left>48</left>
+      <top>148</top>
+      <width>420</width>
+      <height>470</height>
+      <control type="image">
+        <left>0</left>
+        <top>0</top>
+        <width>420</width>
+        <height>470</height>
+        <texture border="6" colordiffuse="panel">solid-rounded.png</texture>
+      </control>
+      <control type="image">
+        <left>0</left>
+        <top>0</top>
+        <width>420</width>
+        <height>470</height>
+        <texture border="6" colordiffuse="border">frame-border.png</texture>
+      </control>
+      <control type="image">
+        <left>24</left>
+        <top>24</top>
+        <width>372</width>
+        <height>372</height>
+        <aspectratio>keep</aspectratio>
+        <texture fallback="icons/addons.png" background="true">$INFO[ListItem.Art(thumb)]</texture>
+      </control>
+      <control type="image">
+        <left>24</left>
+        <top>408</top>
+        <width>372</width>
+        <height>2</height>
+        <texture colordiffuse="border">white.png</texture>
+      </control>
+      <control type="label">
+        <left>24</left>
+        <top>416</top>
+        <width>372</width>
+        <height>30</height>
+        <font>font_xs_bold</font>
+        <textcolor>secondary</textcolor>
+        <label>ADDON // $INFO[ListItem.AddonType]</label>
+      </control>
+    </control>
+
+    <!-- ============ ADDON META PANEL ============ -->
+    <control type="group">
+      <left>48</left>
+      <top>634</top>
+      <width>420</width>
+      <height>198</height>
+      <control type="image">
+        <left>0</left>
+        <top>0</top>
+        <width>420</width>
+        <height>198</height>
+        <texture border="6" colordiffuse="panel">solid-rounded.png</texture>
+      </control>
+      <control type="image">
+        <left>0</left>
+        <top>0</top>
+        <width>420</width>
+        <height>198</height>
+        <texture border="6" colordiffuse="border">frame-border.png</texture>
+      </control>
+      <control type="label">
+        <left>18</left>
+        <top>12</top>
+        <width>110</width>
+        <height>32</height>
+        <font>font_sm_bold</font>
+        <textcolor>primary</textcolor>
+        <label>AUTHOR</label>
+      </control>
+      <control type="label">
+        <left>132</left>
+        <top>12</top>
+        <width>270</width>
+        <height>32</height>
+        <font>font_sm</font>
+        <textcolor>text</textcolor>
+        <scroll>true</scroll>
+        <label>$INFO[ListItem.AddonCreator]</label>
+      </control>
+      <control type="label">
+        <left>18</left>
+        <top>48</top>
+        <width>110</width>
+        <height>32</height>
+        <font>font_sm_bold</font>
+        <textcolor>primary</textcolor>
+        <label>STATUS</label>
+      </control>
+      <control type="label">
+        <left>132</left>
+        <top>48</top>
+        <width>270</width>
+        <height>32</height>
+        <font>font_sm</font>
+        <textcolor>text</textcolor>
+        <scroll>true</scroll>
+        <label>$INFO[ListItem.Property(Addon.Status)]</label>
+      </control>
+      <control type="label">
+        <left>18</left>
+        <top>84</top>
+        <width>110</width>
+        <height>32</height>
+        <font>font_sm_bold</font>
+        <textcolor>primary</textcolor>
+        <label>SIZE</label>
+      </control>
+      <control type="label">
+        <left>132</left>
+        <top>84</top>
+        <width>270</width>
+        <height>32</height>
+        <font>font_sm</font>
+        <textcolor>text</textcolor>
+        <scroll>true</scroll>
+        <label>$INFO[ListItem.AddonSize]</label>
+      </control>
+      <control type="label">
+        <left>18</left>
+        <top>120</top>
+        <width>110</width>
+        <height>32</height>
+        <font>font_sm_bold</font>
+        <textcolor>primary</textcolor>
+        <label>ORIGIN</label>
+      </control>
+      <control type="label">
+        <left>132</left>
+        <top>120</top>
+        <width>270</width>
+        <height>32</height>
+        <font>font_sm</font>
+        <textcolor>text</textcolor>
+        <scroll>true</scroll>
+        <label>$INFO[ListItem.AddonOrigin]</label>
+      </control>
+      <control type="label">
+        <left>18</left>
+        <top>156</top>
+        <width>110</width>
+        <height>32</height>
+        <font>font_sm_bold</font>
+        <textcolor>accent</textcolor>
+        <label>VERSION</label>
+      </control>
+      <control type="label">
+        <left>132</left>
+        <top>156</top>
+        <width>270</width>
+        <height>32</height>
+        <font>font_sm_bold</font>
+        <textcolor>accent</textcolor>
+        <scroll>true</scroll>
+        <label>v$INFO[ListItem.AddonVersion]</label>
+      </control>
+    </control>
+
+    <!-- ============ ADDON DOSSIER BODY ============ -->
+    <control type="group">
+      <left>492</left>
+      <top>148</top>
+      <width>1380</width>
+      <height>684</height>
+      <control type="image">
+        <left>0</left>
+        <top>0</top>
+        <width>1380</width>
+        <height>684</height>
+        <texture border="6" colordiffuse="panel">solid-rounded.png</texture>
+      </control>
+      <control type="image">
+        <left>0</left>
+        <top>0</top>
+        <width>1380</width>
+        <height>684</height>
+        <texture border="6" colordiffuse="border">frame-border.png</texture>
+      </control>
+
+      <!-- Title lines -->
+      <control type="label">
+        <left>26</left>
+        <top>14</top>
+        <width>1328</width>
+        <height>52</height>
+        <font>font_xl</font>
+        <textcolor>primary</textcolor>
+        <aligny>center</aligny>
+        <scroll>true</scroll>
+        <label>$INFO[ListItem.AddonName]</label>
+      </control>
+      <control type="label">
+        <left>26</left>
+        <top>68</top>
+        <width>1328</width>
+        <height>32</height>
+        <font>font_md</font>
+        <textcolor>secondary</textcolor>
+        <aligny>center</aligny>
+        <scroll>true</scroll>
+        <label>$INFO[ListItem.AddonVersion,[COLOR accent]v[/COLOR]]$INFO[ListItem.AddonCreator,[COLOR border]  //  [/COLOR]BY ,]</label>
+      </control>
+
+      <!-- Summary -->
+      <control type="group">
+        <left>26</left>
+        <top>112</top>
+        <width>1328</width>
+        <height>112</height>
+        <control type="image">
+          <left>0</left>
+          <top>0</top>
+          <width>1328</width>
+          <height>110</height>
+          <texture border="6" colordiffuse="canvas">solid-rounded.png</texture>
+        </control>
+        <control type="image">
+          <left>0</left>
+          <top>0</top>
+          <width>1328</width>
+          <height>110</height>
+          <texture border="6" colordiffuse="border">frame-border.png</texture>
+        </control>
+        <control type="textbox">
+          <left>18</left>
+          <top>12</top>
+          <width>1292</width>
+          <height>86</height>
+          <font>font_md</font>
+          <textcolor>secondary</textcolor>
+          <align>left</align>
+          <label>$INFO[ListItem.AddonSummary]</label>
+        </control>
+      </control>
+
+      <!-- Description -->
+      <control type="group">
+        <left>26</left>
+        <top>238</top>
+        <width>1328</width>
+        <height>176</height>
+        <control type="label">
+          <left>0</left>
+          <top>0</top>
+          <width>1320</width>
+          <height>28</height>
+          <font>font_sm_bold</font>
+          <textcolor>secondary</textcolor>
+          <aligny>center</aligny>
+          <label>[COLOR primary]&gt; [/COLOR]DESCRIPTION</label>
+        </control>
+        <control type="image">
+          <left>0</left>
+          <top>30</top>
+          <width>1328</width>
+          <height>2</height>
+          <texture colordiffuse="border">white.png</texture>
+        </control>
+        <control type="textbox">
+          <left>2</left>
+          <top>40</top>
+          <width>1300</width>
+          <height>130</height>
+          <font>font_body</font>
+          <textcolor>text</textcolor>
+          <align>left</align>
+          <pagecontrol>61</pagecontrol>
+          <label>$INFO[ListItem.AddonDescription]</label>
+        </control>
+        <control type="scrollbar" id="61">
+          <right>0</right>
+          <top>40</top>
+          <width>10</width>
+          <height>130</height>
+          <onleft>50</onleft>
+          <onright>50</onright>
+          <orientation>vertical</orientation>
+        </control>
+      </control>
+
+      <!-- Screenshots panel -->
+      <control type="group">
+        <left>26</left>
+        <top>428</top>
+        <width>1328</width>
+        <height>240</height>
+        <control type="label">
+          <left>0</left>
+          <top>0</top>
+          <width>1320</width>
+          <height>28</height>
+          <font>font_sm_bold</font>
+          <textcolor>secondary</textcolor>
+          <aligny>center</aligny>
+          <label>[COLOR primary]&gt; [/COLOR]SCREENSHOTS</label>
+        </control>
+        <control type="image">
+          <left>0</left>
+          <top>30</top>
+          <width>1328</width>
+          <height>2</height>
+          <texture colordiffuse="border">white.png</texture>
+        </control>
+        <control type="panel" id="50">
+          <left>0</left>
+          <top>42</top>
+          <width>1328</width>
+          <height>190</height>
+          <onup>50</onup>
+          <ondown>9000</ondown>
+          <onleft>50</onleft>
+          <onright>50</onright>
+          <scrolltime tween="cubic" easing="out">180</scrolltime>
+          <orientation>horizontal</orientation>
+          <itemlayout height="190" width="326">
+            <control type="image">
+              <left>4</left>
+              <top>4</top>
+              <width>310</width>
+              <height>170</height>
+              <texture border="6" colordiffuse="canvas">solid-rounded.png</texture>
+            </control>
+            <control type="image">
+              <left>12</left>
+              <top>12</top>
+              <width>294</width>
+              <height>154</height>
+              <aspectratio>keep</aspectratio>
+              <texture fallback="icons/default-art.png" background="true">$INFO[ListItem.Icon]</texture>
+            </control>
+            <control type="image">
+              <left>4</left>
+              <top>4</top>
+              <width>310</width>
+              <height>170</height>
+              <texture border="6" colordiffuse="border">frame-border.png</texture>
+            </control>
+          </itemlayout>
+          <focusedlayout height="190" width="326">
+            <control type="image">
+              <left>4</left>
+              <top>4</top>
+              <width>310</width>
+              <height>170</height>
+              <texture border="6" colordiffuse="surface">solid-rounded.png</texture>
+            </control>
+            <control type="image">
+              <left>12</left>
+              <top>12</top>
+              <width>294</width>
+              <height>154</height>
+              <aspectratio>keep</aspectratio>
+              <texture fallback="icons/default-art.png" background="true">$INFO[ListItem.Icon]</texture>
+            </control>
+            <control type="image">
+              <left>0</left>
+              <top>0</top>
+              <width>318</width>
+              <height>178</height>
+              <texture border="12" colordiffuse="primary">frame-focus.png</texture>
+            </control>
+          </focusedlayout>
+        </control>
+      </control>
+    </control>
+
+    <!-- ============ ACTION BUTTON BAR ============ -->
+    <control type="grouplist" id="9000">
+      <left>48</left>
+      <top>852</top>
+      <width>1824</width>
+      <height>78</height>
+      <orientation>horizontal</orientation>
+      <itemgap>10</itemgap>
+      <align>left</align>
+
+      <control type="togglebutton" id="6">
+        <description>Install / Uninstall</description>
+        <width>244</width>
+        <height>72</height>
+        <font>font_sm_bold</font>
+        <align>center</align>
+        <aligny>center</aligny>
+        <textoffsetx>10</textoffsetx>
+        <textcolor>text</textcolor>
+        <focusedcolor>text_ink</focusedcolor>
+        <disabledcolor>text_faint</disabledcolor>
+        <selectedcolor>primary</selectedcolor>
+        <texturefocus border="6" colordiffuse="primary">solid-rounded.png</texturefocus>
+        <texturenofocus border="6" colordiffuse="border">frame-border.png</texturenofocus>
+        <alttexturefocus border="6" colordiffuse="secondary">solid-rounded.png</alttexturefocus>
+        <alttexturenofocus border="6" colordiffuse="secondary">frame-border.png</alttexturenofocus>
+        <label></label>
+        <visible>Control.IsEnabled(6)</visible>
+        <onleft>9000</onleft>
+        <onright>9000</onright>
+        <onup>50</onup>
+        <ondown>9000</ondown>
+      </control>
+
+      <control type="togglebutton" id="7">
+        <description>Enable / Disable</description>
+        <width>244</width>
+        <height>72</height>
+        <font>font_sm_bold</font>
+        <align>center</align>
+        <aligny>center</aligny>
+        <textoffsetx>10</textoffsetx>
+        <textcolor>text</textcolor>
+        <focusedcolor>text_ink</focusedcolor>
+        <disabledcolor>text_faint</disabledcolor>
+        <selectedcolor>primary</selectedcolor>
+        <texturefocus border="6" colordiffuse="primary">solid-rounded.png</texturefocus>
+        <texturenofocus border="6" colordiffuse="border">frame-border.png</texturenofocus>
+        <alttexturefocus border="6" colordiffuse="secondary">solid-rounded.png</alttexturefocus>
+        <alttexturenofocus border="6" colordiffuse="secondary">frame-border.png</alttexturenofocus>
+        <label></label>
+        <visible>Control.IsEnabled(7)</visible>
+        <onleft>9000</onleft>
+        <onright>9000</onright>
+        <onup>50</onup>
+        <ondown>9000</ondown>
+      </control>
+
+      <control type="button" id="8">
+        <description>Update</description>
+        <width>244</width>
+        <height>72</height>
+        <font>font_sm_bold</font>
+        <align>center</align>
+        <aligny>center</aligny>
+        <textoffsetx>10</textoffsetx>
+        <textcolor>text</textcolor>
+        <focusedcolor>text_ink</focusedcolor>
+        <disabledcolor>text_faint</disabledcolor>
+        <texturefocus border="6" colordiffuse="primary">solid-rounded.png</texturefocus>
+        <texturenofocus border="6" colordiffuse="border">frame-border.png</texturenofocus>
+        <label>$LOCALIZE[24138]</label>
+        <visible>Control.IsEnabled(8)</visible>
+        <onleft>9000</onleft>
+        <onright>9000</onright>
+        <onup>50</onup>
+        <ondown>9000</ondown>
+      </control>
+
+      <control type="button" id="9">
+        <description>Configure</description>
+        <width>244</width>
+        <height>72</height>
+        <font>font_sm_bold</font>
+        <align>center</align>
+        <aligny>center</aligny>
+        <textoffsetx>10</textoffsetx>
+        <textcolor>text</textcolor>
+        <focusedcolor>text_ink</focusedcolor>
+        <disabledcolor>text_faint</disabledcolor>
+        <texturefocus border="6" colordiffuse="primary">solid-rounded.png</texturefocus>
+        <texturenofocus border="6" colordiffuse="border">frame-border.png</texturenofocus>
+        <label>$LOCALIZE[24020]</label>
+        <visible>Control.IsEnabled(9)</visible>
+        <onleft>9000</onleft>
+        <onright>9000</onright>
+        <onup>50</onup>
+        <ondown>9000</ondown>
+      </control>
+
+      <control type="button" id="10">
+        <description>Dependencies</description>
+        <width>244</width>
+        <height>72</height>
+        <font>font_sm_bold</font>
+        <align>center</align>
+        <aligny>center</aligny>
+        <textoffsetx>10</textoffsetx>
+        <textcolor>text</textcolor>
+        <focusedcolor>text_ink</focusedcolor>
+        <disabledcolor>text_faint</disabledcolor>
+        <texturefocus border="6" colordiffuse="primary">solid-rounded.png</texturefocus>
+        <texturenofocus border="6" colordiffuse="border">frame-border.png</texturenofocus>
+        <label>$LOCALIZE[39024]</label>
+        <visible>Control.IsEnabled(10)</visible>
+        <onleft>9000</onleft>
+        <onright>9000</onright>
+        <onup>50</onup>
+        <ondown>9000</ondown>
+      </control>
+
+      <control type="button" id="12">
+        <description>Open / Run</description>
+        <width>244</width>
+        <height>72</height>
+        <font>font_sm_bold</font>
+        <align>center</align>
+        <aligny>center</aligny>
+        <textoffsetx>10</textoffsetx>
+        <textcolor>text</textcolor>
+        <focusedcolor>text_ink</focusedcolor>
+        <disabledcolor>text_faint</disabledcolor>
+        <texturefocus border="6" colordiffuse="primary">solid-rounded.png</texturefocus>
+        <texturenofocus border="6" colordiffuse="border">frame-border.png</texturenofocus>
+        <label>▶ $LOCALIZE[518]</label>
+        <visible>Control.IsEnabled(12)</visible>
+        <onleft>9000</onleft>
+        <onright>9000</onright>
+        <onup>50</onup>
+        <ondown>9000</ondown>
+      </control>
+
+      <control type="radiobutton" id="13">
+        <description>Auto-update</description>
+        <width>244</width>
+        <height>72</height>
+        <font>font_sm_bold</font>
+        <align>left</align>
+        <aligny>center</aligny>
+        <textoffsetx>16</textoffsetx>
+        <textcolor>text</textcolor>
+        <focusedcolor>text_ink</focusedcolor>
+        <disabledcolor>text_faint</disabledcolor>
+        <texturefocus border="6" colordiffuse="primary">solid-rounded.png</texturefocus>
+        <texturenofocus border="6" colordiffuse="border">frame-border.png</texturenofocus>
+        <radiowidth>48</radiowidth>
+        <radioheight>26</radioheight>
+        <radioposx>184</radioposx>
+        <radioposy>23</radioposy>
+        <textureradioonfocus colordiffuse="text_ink">radio-on.png</textureradioonfocus>
+        <textureradioonnofocus colordiffuse="primary">radio-on.png</textureradioonnofocus>
+        <textureradioofffocus colordiffuse="text_ink">radio-off.png</textureradioofffocus>
+        <textureradiooffnofocus colordiffuse="text_dim">radio-off.png</textureradiooffnofocus>
+        <textureradioondisabled colordiffuse="text_faint">radio-on.png</textureradioondisabled>
+        <textureradiooffdisabled colordiffuse="text_faint">radio-off.png</textureradiooffdisabled>
+        <label></label>
+        <visible>Control.IsEnabled(13)</visible>
+        <onleft>9000</onleft>
+        <onright>9000</onright>
+        <onup>50</onup>
+        <ondown>9000</ondown>
+      </control>
+    </control>
+
+    <!-- Footer hints -->
+    <control type="label">
+      <left>48</left>
+      <bottom>22</bottom>
+      <width>1824</width>
+      <height>34</height>
+      <font>font_xs_bold</font>
+      <textcolor>text_dim</textcolor>
+      <align>center</align>
+      <aligny>center</aligny>
+      <label>[▲▼] SCROLL    [◄►] SCREENSHOTS / ACTIONS    [OK] SELECT    [BACK] RETURN</label>
+    </control>
+  </controls>
+</window>

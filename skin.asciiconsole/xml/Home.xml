@@ -1,0 +1,1340 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<window>
+  <defaultcontrol always="true">9000</defaultcontrol>
+  <backgroundcolor>canvas</backgroundcolor>
+  <controls>
+    <include>AsciiCanvas</include>
+
+    <!-- ================= TOP BAR ================= -->
+    <include content="AsciiHeader">
+      <param name="section" value="TERMINAL // CONSOLE" />
+      <param name="subtitle" value="" />
+    </include>
+
+    <!-- Top Quick-Action Bracketed Chips (under badge / left of clock) -->
+    <control type="grouplist" id="9005">
+      <left>48</left>
+      <top>96</top>
+      <width>1220</width>
+      <height>48</height>
+      <orientation>horizontal</orientation>
+      <itemgap>14</itemgap>
+      <ondown>9000</ondown>
+      <onup>9000</onup>
+      <control type="button" id="9051">
+        <width>240</width>
+        <height>44</height>
+        <font>font_sm_bold</font>
+        <align>center</align>
+        <label>[ OMNISEARCH ]</label>
+        <onclick>RunScript(script.omnisearch)</onclick>
+        <visible>System.HasAddon(script.omnisearch)</visible>
+      </control>
+      <control type="button" id="9052">
+        <width>190</width>
+        <height>44</height>
+        <font>font_sm_bold</font>
+        <align>center</align>
+        <label>[ SEARCH ]</label>
+        <onclick>ActivateWindow(Videos,videodb://movies/titles/,return)</onclick>
+      </control>
+      <control type="button" id="9053">
+        <width>210</width>
+        <height>44</height>
+        <font>font_sm_bold</font>
+        <align>center</align>
+        <label>[ ADD-ONS ]</label>
+        <onclick>ActivateWindow(AddonBrowser)</onclick>
+      </control>
+      <control type="button" id="9054">
+        <width>210</width>
+        <height>44</height>
+        <font>font_sm_bold</font>
+        <align>center</align>
+        <label>[ SETTINGS ]</label>
+        <onclick>ActivateWindow(Settings)</onclick>
+      </control>
+      <control type="button" id="9055">
+        <width>180</width>
+        <height>44</height>
+        <font>font_sm_bold</font>
+        <align>center</align>
+        <label>[ POWER ]</label>
+        <onclick>ActivateWindow(ShutdownMenu)</onclick>
+      </control>
+    </control>
+
+    <!-- ================= LEFT TERMINAL NAV RAIL ================= -->
+    <control type="group">
+      <left>48</left>
+      <top>162</top>
+      <width>360</width>
+      <height>840</height>
+      <include content="AsciiPanelBox">
+        <param name="width" value="360" />
+        <param name="height" value="840" />
+      </include>
+      <control type="label">
+        <left>20</left>
+        <top>14</top>
+        <width>320</width>
+        <height>30</height>
+        <font>font_sm_bold</font>
+        <textcolor>secondary</textcolor>
+        <label>[COLOR primary]> [/COLOR]$LOCALIZE[31002]</label>
+      </control>
+      <control type="image">
+        <left>20</left>
+        <top>48</top>
+        <width>320</width>
+        <height>2</height>
+        <texture colordiffuse="border">white.png</texture>
+      </control>
+
+      <control type="list" id="9000">
+        <left>14</left>
+        <top>62</top>
+        <width>332</width>
+        <height>650</height>
+        <onup>9005</onup>
+        <ondown>9000</ondown>
+        <onright condition="String.IsEqual(Container(9000).ListItem.Property(cat),movies)">9110</onright>
+        <onright condition="String.IsEqual(Container(9000).ListItem.Property(cat),tvshows)">9120</onright>
+        <onright condition="String.IsEqual(Container(9000).ListItem.Property(cat),addons)">9130</onright>
+        <onright condition="String.IsEqual(Container(9000).ListItem.Property(cat),music)">9140</onright>
+        <onright condition="String.IsEqual(Container(9000).ListItem.Property(cat),favourites)">9151</onright>
+        <onright condition="String.IsEqual(Container(9000).ListItem.Property(cat),programs)">9161</onright>
+        <onright condition="String.IsEqual(Container(9000).ListItem.Property(cat),omnisearch)">9171</onright>
+        <onright condition="String.IsEqual(Container(9000).ListItem.Property(cat),pictures)">9181</onright>
+        <onright condition="String.IsEqual(Container(9000).ListItem.Property(cat),files)">9191</onright>
+        <onright condition="String.IsEqual(Container(9000).ListItem.Property(cat),settings)">9201</onright>
+        <onright condition="String.IsEqual(Container(9000).ListItem.Property(cat),power)">9211</onright>
+        <onleft>9005</onleft>
+        <scrolltime tween="cubic" easing="out">160</scrolltime>
+        <itemlayout width="332" height="58">
+          <control type="image">
+            <left>0</left>
+            <top>3</top>
+            <width>332</width>
+            <height>52</height>
+            <texture border="6" colordiffuse="border">frame-thin.png</texture>
+          </control>
+          <control type="label">
+            <left>18</left>
+            <top>3</top>
+            <width>296</width>
+            <height>52</height>
+            <font>font_body_bold</font>
+            <textcolor>text_dim</textcolor>
+            <aligny>center</aligny>
+            <label>[ $INFO[ListItem.Label] ]</label>
+          </control>
+        </itemlayout>
+        <focusedlayout width="332" height="58">
+          <control type="image">
+            <left>0</left>
+            <top>3</top>
+            <width>332</width>
+            <height>52</height>
+            <texture border="6" colordiffuse="primary">solid-rounded.png</texture>
+            <visible>Control.HasFocus(9000)</visible>
+          </control>
+          <control type="image">
+            <left>0</left>
+            <top>3</top>
+            <width>332</width>
+            <height>52</height>
+            <texture border="6" colordiffuse="surface">solid-rounded.png</texture>
+            <visible>!Control.HasFocus(9000)</visible>
+          </control>
+          <control type="image">
+            <left>0</left>
+            <top>3</top>
+            <width>332</width>
+            <height>52</height>
+            <texture border="6" colordiffuse="primary">frame-border.png</texture>
+            <visible>!Control.HasFocus(9000)</visible>
+          </control>
+          <control type="label">
+            <left>18</left>
+            <top>3</top>
+            <width>296</width>
+            <height>52</height>
+            <font>font_body_bold</font>
+            <textcolor>text_ink</textcolor>
+            <aligny>center</aligny>
+            <label>▶ $INFO[ListItem.Label]</label>
+            <visible>Control.HasFocus(9000)</visible>
+          </control>
+          <control type="label">
+            <left>18</left>
+            <top>3</top>
+            <width>296</width>
+            <height>52</height>
+            <font>font_body_bold</font>
+            <textcolor>primary</textcolor>
+            <aligny>center</aligny>
+            <label>* $INFO[ListItem.Label]</label>
+            <visible>!Control.HasFocus(9000)</visible>
+          </control>
+        </focusedlayout>
+        <content>
+          <item id="1">
+            <label>MOVIES</label>
+            <property name="cat">movies</property>
+            <onclick>ActivateWindow(Videos,videodb://movies/titles/,return)</onclick>
+          </item>
+          <item id="2">
+            <label>TV SHOWS</label>
+            <property name="cat">tvshows</property>
+            <onclick>ActivateWindow(Videos,videodb://tvshows/titles/,return)</onclick>
+          </item>
+          <item id="3">
+            <label>ADD-ONS</label>
+            <property name="cat">addons</property>
+            <onclick>ActivateWindow(AddonBrowser)</onclick>
+          </item>
+          <item id="4">
+            <label>MUSIC</label>
+            <property name="cat">music</property>
+            <onclick>ActivateWindow(Music,root,return)</onclick>
+          </item>
+          <item id="5">
+            <label>FAVOURITES</label>
+            <property name="cat">favourites</property>
+            <onclick>ActivateWindow(FavouritesBrowser)</onclick>
+          </item>
+          <item id="6">
+            <label>PROGRAMS</label>
+            <property name="cat">programs</property>
+            <onclick>ActivateWindow(Programs,addons://sources/executable/,return)</onclick>
+          </item>
+          <item id="7">
+            <label>OMNISEARCH</label>
+            <property name="cat">omnisearch</property>
+            <onclick>RunScript(script.omnisearch)</onclick>
+            <visible>System.HasAddon(script.omnisearch)</visible>
+          </item>
+          <item id="8">
+            <label>PICTURES</label>
+            <property name="cat">pictures</property>
+            <onclick>ActivateWindow(Pictures,root,return)</onclick>
+          </item>
+          <item id="9">
+            <label>FILES</label>
+            <property name="cat">files</property>
+            <onclick>ActivateWindow(Videos,files,return)</onclick>
+          </item>
+          <item id="10">
+            <label>SETTINGS</label>
+            <property name="cat">settings</property>
+            <onclick>ActivateWindow(Settings)</onclick>
+          </item>
+          <item id="11">
+            <label>POWER</label>
+            <property name="cat">power</property>
+            <onclick>ActivateWindow(ShutdownMenu)</onclick>
+          </item>
+        </content>
+      </control>
+
+      <!-- Live Now Playing Mini-Console inside bottom of Left Rail -->
+      <control type="group">
+        <left>14</left>
+        <bottom>14</bottom>
+        <width>332</width>
+        <height>106</height>
+        <visible>Player.HasMedia</visible>
+        <control type="image">
+          <left>0</left>
+          <top>0</top>
+          <width>332</width>
+          <height>106</height>
+          <texture border="6" colordiffuse="surface">solid-rounded.png</texture>
+        </control>
+        <control type="image">
+          <left>0</left>
+          <top>0</top>
+          <width>332</width>
+          <height>106</height>
+          <texture border="6" colordiffuse="primary">frame-border.png</texture>
+        </control>
+        <control type="label">
+          <left>12</left>
+          <top>8</top>
+          <width>308</width>
+          <height>24</height>
+          <font>font_xs_bold</font>
+          <textcolor>primary</textcolor>
+          <label>$VAR[PlayStatusBadgeVar]</label>
+        </control>
+        <control type="label">
+          <left>12</left>
+          <top>36</top>
+          <width>308</width>
+          <height>26</height>
+          <font>font_xs_bold</font>
+          <textcolor>text</textcolor>
+          <scroll>true</scroll>
+          <label>$VAR[PlayerTitleVar]</label>
+        </control>
+        <control type="progress">
+          <left>12</left>
+          <top>70</top>
+          <width>308</width>
+          <height>12</height>
+          <info>Player.Progress</info>
+        </control>
+        <control type="label">
+          <left>12</left>
+          <top>82</top>
+          <width>308</width>
+          <height>20</height>
+          <font>font_xs</font>
+          <textcolor>secondary</textcolor>
+          <label>$INFO[Player.Time] / $INFO[Player.Duration]</label>
+        </control>
+      </control>
+
+      <!-- Idle System Telemetry when nothing is playing -->
+      <control type="group">
+        <left>14</left>
+        <bottom>14</bottom>
+        <width>332</width>
+        <height>92</height>
+        <visible>!Player.HasMedia</visible>
+        <control type="image">
+          <left>0</left>
+          <top>0</top>
+          <width>332</width>
+          <height>92</height>
+          <texture border="6" colordiffuse="canvas">solid-rounded.png</texture>
+        </control>
+        <control type="image">
+          <left>0</left>
+          <top>0</top>
+          <width>332</width>
+          <height>92</height>
+          <texture border="6" colordiffuse="border">frame-thin.png</texture>
+        </control>
+        <control type="label">
+          <left>12</left>
+          <top>10</top>
+          <width>308</width>
+          <height>24</height>
+          <font>font_xs_bold</font>
+          <textcolor>secondary</textcolor>
+          <label>SYS // STATUS</label>
+        </control>
+        <control type="label">
+          <left>12</left>
+          <top>36</top>
+          <width>308</width>
+          <height>22</height>
+          <font>font_xs</font>
+          <textcolor>text_dim</textcolor>
+          <label>MEM : $INFO[System.Memory(used.percent)] USED</label>
+        </control>
+        <control type="label">
+          <left>12</left>
+          <top>60</top>
+          <width>308</width>
+          <height>22</height>
+          <font>font_xs</font>
+          <textcolor>text_dim</textcolor>
+          <label>NET : $INFO[Network.IPAddress]</label>
+        </control>
+      </control>
+    </control>
+
+    <!-- ================= RIGHT DYNAMIC CONSOLE WORKSPACE ================= -->
+    <control type="group" id="9100">
+      <left>432</left>
+      <top>162</top>
+      <width>1440</width>
+      <height>840</height>
+
+      <!-- Workspace outer terminal frame -->
+      <include content="AsciiPanelBox">
+        <param name="width" value="1440" />
+        <param name="height" value="840" />
+      </include>
+
+      <!-- ========== CATEGORY 1: MOVIES ========== -->
+      <control type="grouplist" id="9110">
+        <left>24</left>
+        <top>18</top>
+        <width>1392</width>
+        <height>804</height>
+        <itemgap>14</itemgap>
+        <onleft>9000</onleft>
+        <onup>9005</onup>
+        <visible>String.IsEqual(Container(9000).ListItem.Property(cat),movies)</visible>
+
+        <!-- Quick Movie Actions Strip -->
+        <control type="grouplist" id="9111">
+          <width>1392</width>
+          <height>48</height>
+          <orientation>horizontal</orientation>
+          <itemgap>14</itemgap>
+          <onleft>9000</onleft>
+          <control type="button" id="91111">
+            <width>260</width>
+            <height>46</height>
+            <align>center</align>
+            <font>font_sm_bold</font>
+            <label>[ ALL MOVIES ]</label>
+            <onclick>ActivateWindow(Videos,videodb://movies/titles/,return)</onclick>
+          </control>
+          <control type="button" id="91112">
+            <width>220</width>
+            <height>46</height>
+            <align>center</align>
+            <font>font_sm_bold</font>
+            <label>[ GENRES ]</label>
+            <onclick>ActivateWindow(Videos,videodb://movies/genres/,return)</onclick>
+          </control>
+          <control type="button" id="91113">
+            <width>220</width>
+            <height>46</height>
+            <align>center</align>
+            <font>font_sm_bold</font>
+            <label>[ SETS ]</label>
+            <onclick>ActivateWindow(Videos,videodb://movies/sets/,return)</onclick>
+          </control>
+          <control type="button" id="91114">
+            <width>296</width>
+            <height>46</height>
+            <align>center</align>
+            <font>font_sm_bold</font>
+            <label>[ VIDEO ADD-ONS ]</label>
+            <onclick>ActivateWindow(Videos,addons://sources/video/,return)</onclick>
+          </control>
+        </control>
+
+        <!-- Shelf: Recently Added Movies -->
+        <control type="group">
+          <width>1392</width>
+          <height>392</height>
+          <visible>Integer.IsGreater(Container(9112).NumItems,0)</visible>
+          <include content="AsciiSectionHeader">
+            <param name="width" value="1392" />
+            <param name="title" value="MOVIES // RECENTLY ADDED" />
+          </include>
+          <control type="list" id="9112">
+            <left>0</left>
+            <top>40</top>
+            <width>1392</width>
+            <height>350</height>
+            <orientation>horizontal</orientation>
+            <onleft>9000</onleft>
+            <scrolltime tween="cubic" easing="out">180</scrolltime>
+            <itemlayout width="222" height="350">
+              <include>AsciiPosterCardItem</include>
+            </itemlayout>
+            <focusedlayout width="222" height="350">
+              <include>AsciiPosterCardFocus</include>
+            </focusedlayout>
+            <content target="videos" limit="18">videodb://recentlyaddedmovies/</content>
+          </control>
+        </control>
+
+        <!-- Shelf: In Progress Movies -->
+        <control type="group">
+          <width>1392</width>
+          <height>320</height>
+          <visible>Integer.IsGreater(Container(9113).NumItems,0)</visible>
+          <include content="AsciiSectionHeader">
+            <param name="width" value="1392" />
+            <param name="title" value="MOVIES // IN PROGRESS" />
+          </include>
+          <control type="list" id="9113">
+            <left>0</left>
+            <top>40</top>
+            <width>1392</width>
+            <height>264</height>
+            <orientation>horizontal</orientation>
+            <onleft>9000</onleft>
+            <scrolltime tween="cubic" easing="out">180</scrolltime>
+            <itemlayout width="332" height="258">
+              <include>AsciiWideCardItem</include>
+            </itemlayout>
+            <focusedlayout width="332" height="258">
+              <include>AsciiWideCardFocus</include>
+            </focusedlayout>
+            <content target="videos" limit="12">videodb://movies/titles/?xsp=%7b%22order%22%3a%7b%22direction%22%3a%22descending%22%2c%22method%22%3a%22lastplayed%22%7d%2c%22rules%22%3a%7b%22and%22%3a%5b%7b%22field%22%3a%22inprogress%22%2c%22operator%22%3a%22true%22%2c%22value%22%3a%5b%5d%7d%5d%7d%2c%22type%22%3a%22movies%22%7d</content>
+          </control>
+        </control>
+
+        <!-- Shelf Fallback: Video Add-ons when local Movie library is empty -->
+        <control type="group">
+          <width>1392</width>
+          <height>320</height>
+          <visible>!Integer.IsGreater(Container(9112).NumItems,0)</visible>
+          <include content="AsciiSectionHeader">
+            <param name="width" value="1392" />
+            <param name="title" value="VIDEO ADD-ONS // STREAMING SOURCES" />
+          </include>
+          <control type="list" id="9114">
+            <left>0</left>
+            <top>40</top>
+            <width>1392</width>
+            <height>264</height>
+            <orientation>horizontal</orientation>
+            <onleft>9000</onleft>
+            <scrolltime tween="cubic" easing="out">180</scrolltime>
+            <itemlayout width="332" height="258">
+              <include>AsciiWideCardItem</include>
+            </itemlayout>
+            <focusedlayout width="332" height="258">
+              <include>AsciiWideCardFocus</include>
+            </focusedlayout>
+            <content target="videos">addons://sources/video/</content>
+          </control>
+        </control>
+      </control>
+
+      <!-- ========== CATEGORY 2: TV SHOWS ========== -->
+      <control type="grouplist" id="9120">
+        <left>24</left>
+        <top>18</top>
+        <width>1392</width>
+        <height>804</height>
+        <itemgap>14</itemgap>
+        <onleft>9000</onleft>
+        <onup>9005</onup>
+        <visible>String.IsEqual(Container(9000).ListItem.Property(cat),tvshows)</visible>
+
+        <control type="grouplist" id="9121">
+          <width>1392</width>
+          <height>48</height>
+          <orientation>horizontal</orientation>
+          <itemgap>14</itemgap>
+          <onleft>9000</onleft>
+          <control type="button" id="91211">
+            <width>260</width>
+            <height>46</height>
+            <align>center</align>
+            <font>font_sm_bold</font>
+            <label>[ ALL TV SHOWS ]</label>
+            <onclick>ActivateWindow(Videos,videodb://tvshows/titles/,return)</onclick>
+          </control>
+          <control type="button" id="91212">
+            <width>320</width>
+            <height>46</height>
+            <align>center</align>
+            <font>font_sm_bold</font>
+            <label>[ RECENT EPISODES ]</label>
+            <onclick>ActivateWindow(Videos,videodb://recentlyaddedepisodes/,return)</onclick>
+          </control>
+          <control type="button" id="91213">
+            <width>240</width>
+            <height>46</height>
+            <align>center</align>
+            <font>font_sm_bold</font>
+            <label>[ IN PROGRESS ]</label>
+            <onclick>ActivateWindow(Videos,videodb://inprogresstvshows/,return)</onclick>
+          </control>
+        </control>
+
+        <control type="group">
+          <width>1392</width>
+          <height>392</height>
+          <visible>Integer.IsGreater(Container(9122).NumItems,0)</visible>
+          <include content="AsciiSectionHeader">
+            <param name="width" value="1392" />
+            <param name="title" value="TV SHOWS // IN PROGRESS" />
+          </include>
+          <control type="list" id="9122">
+            <left>0</left>
+            <top>40</top>
+            <width>1392</width>
+            <height>350</height>
+            <orientation>horizontal</orientation>
+            <onleft>9000</onleft>
+            <itemlayout width="222" height="350">
+              <include>AsciiPosterCardItem</include>
+            </itemlayout>
+            <focusedlayout width="222" height="350">
+              <include>AsciiPosterCardFocus</include>
+            </focusedlayout>
+            <content target="videos" limit="18">videodb://inprogresstvshows/</content>
+          </control>
+        </control>
+
+        <control type="group">
+          <width>1392</width>
+          <height>320</height>
+          <visible>Integer.IsGreater(Container(9123).NumItems,0)</visible>
+          <include content="AsciiSectionHeader">
+            <param name="width" value="1392" />
+            <param name="title" value="EPISODES // RECENTLY ADDED" />
+          </include>
+          <control type="list" id="9123">
+            <left>0</left>
+            <top>40</top>
+            <width>1392</width>
+            <height>264</height>
+            <orientation>horizontal</orientation>
+            <onleft>9000</onleft>
+            <itemlayout width="332" height="258">
+              <include>AsciiWideCardItem</include>
+            </itemlayout>
+            <focusedlayout width="332" height="258">
+              <include>AsciiWideCardFocus</include>
+            </focusedlayout>
+            <content target="videos" limit="12">videodb://recentlyaddedepisodes/</content>
+          </control>
+        </control>
+
+        <control type="group">
+          <width>1392</width>
+          <height>320</height>
+          <visible>!Integer.IsGreater(Container(9122).NumItems,0) + !Integer.IsGreater(Container(9123).NumItems,0)</visible>
+          <include content="AsciiSectionHeader">
+            <param name="width" value="1392" />
+            <param name="title" value="VIDEO ADD-ONS // TV &amp; SERIES" />
+          </include>
+          <control type="list" id="9124">
+            <left>0</left>
+            <top>40</top>
+            <width>1392</width>
+            <height>264</height>
+            <orientation>horizontal</orientation>
+            <onleft>9000</onleft>
+            <itemlayout width="332" height="258">
+              <include>AsciiWideCardItem</include>
+            </itemlayout>
+            <focusedlayout width="332" height="258">
+              <include>AsciiWideCardFocus</include>
+            </focusedlayout>
+            <content target="videos">addons://sources/video/</content>
+          </control>
+        </control>
+      </control>
+
+      <!-- ========== CATEGORY 3: ADD-ONS ========== -->
+      <control type="grouplist" id="9130">
+        <left>24</left>
+        <top>18</top>
+        <width>1392</width>
+        <height>804</height>
+        <itemgap>14</itemgap>
+        <onleft>9000</onleft>
+        <onup>9005</onup>
+        <visible>String.IsEqual(Container(9000).ListItem.Property(cat),addons)</visible>
+
+        <control type="grouplist" id="9131">
+          <width>1392</width>
+          <height>48</height>
+          <orientation>horizontal</orientation>
+          <itemgap>14</itemgap>
+          <onleft>9000</onleft>
+          <control type="button" id="91311">
+            <width>260</width>
+            <height>46</height>
+            <align>center</align>
+            <font>font_sm_bold</font>
+            <label>[ MY ADD-ONS ]</label>
+            <onclick>ActivateWindow(AddonBrowser,addons://user/,return)</onclick>
+          </control>
+          <control type="button" id="91312">
+            <width>346</width>
+            <height>46</height>
+            <align>center</align>
+            <font>font_sm_bold</font>
+            <label>[ INSTALL FROM REPO ]</label>
+            <onclick>ActivateWindow(AddonBrowser,addons://repos/,return)</onclick>
+          </control>
+          <control type="button" id="91313">
+            <width>336</width>
+            <height>46</height>
+            <align>center</align>
+            <font>font_sm_bold</font>
+            <label>[ INSTALL FROM ZIP ]</label>
+            <onclick>InstallFromZip</onclick>
+          </control>
+        </control>
+
+        <control type="group">
+          <width>1392</width>
+          <height>306</height>
+          <include content="AsciiSectionHeader">
+            <param name="width" value="1392" />
+            <param name="title" value="VIDEO ADD-ONS" />
+          </include>
+          <control type="list" id="9132">
+            <left>0</left>
+            <top>40</top>
+            <width>1392</width>
+            <height>264</height>
+            <orientation>horizontal</orientation>
+            <onleft>9000</onleft>
+            <itemlayout width="332" height="258">
+              <include>AsciiWideCardItem</include>
+            </itemlayout>
+            <focusedlayout width="332" height="258">
+              <include>AsciiWideCardFocus</include>
+            </focusedlayout>
+            <content target="videos">addons://sources/video/</content>
+          </control>
+        </control>
+
+        <control type="group">
+          <width>1392</width>
+          <height>306</height>
+          <include content="AsciiSectionHeader">
+            <param name="width" value="1392" />
+            <param name="title" value="PROGRAM &amp; UTILITY ADD-ONS" />
+          </include>
+          <control type="list" id="9133">
+            <left>0</left>
+            <top>40</top>
+            <width>1392</width>
+            <height>264</height>
+            <orientation>horizontal</orientation>
+            <onleft>9000</onleft>
+            <itemlayout width="332" height="258">
+              <include>AsciiWideCardItem</include>
+            </itemlayout>
+            <focusedlayout width="332" height="258">
+              <include>AsciiWideCardFocus</include>
+            </focusedlayout>
+            <content target="programs">addons://sources/executable/</content>
+          </control>
+        </control>
+      </control>
+
+      <!-- ========== CATEGORY 4: MUSIC ========== -->
+      <control type="grouplist" id="9140">
+        <left>24</left>
+        <top>18</top>
+        <width>1392</width>
+        <height>804</height>
+        <itemgap>14</itemgap>
+        <onleft>9000</onleft>
+        <onup>9005</onup>
+        <visible>String.IsEqual(Container(9000).ListItem.Property(cat),music)</visible>
+
+        <control type="grouplist" id="9141">
+          <width>1392</width>
+          <height>48</height>
+          <orientation>horizontal</orientation>
+          <itemgap>14</itemgap>
+          <onleft>9000</onleft>
+          <control type="button" id="91411">
+            <width>220</width>
+            <height>46</height>
+            <align>center</align>
+            <font>font_sm_bold</font>
+            <label>[ ARTISTS ]</label>
+            <onclick>ActivateWindow(Music,musicdb://artists/,return)</onclick>
+          </control>
+          <control type="button" id="91412">
+            <width>220</width>
+            <height>46</height>
+            <align>center</align>
+            <font>font_sm_bold</font>
+            <label>[ ALBUMS ]</label>
+            <onclick>ActivateWindow(Music,musicdb://albums/,return)</onclick>
+          </control>
+          <control type="button" id="91413">
+            <width>220</width>
+            <height>46</height>
+            <align>center</align>
+            <font>font_sm_bold</font>
+            <label>[ SONGS ]</label>
+            <onclick>ActivateWindow(Music,musicdb://songs/,return)</onclick>
+          </control>
+          <control type="button" id="91414">
+            <width>260</width>
+            <height>46</height>
+            <align>center</align>
+            <font>font_sm_bold</font>
+            <label>[ MUSIC ADD-ONS ]</label>
+            <onclick>ActivateWindow(Music,addons://sources/audio/,return)</onclick>
+          </control>
+        </control>
+
+        <control type="group">
+          <width>1392</width>
+          <height>306</height>
+          <include content="AsciiSectionHeader">
+            <param name="width" value="1392" />
+            <param name="title" value="MUSIC &amp; AUDIOBOOK ADD-ONS" />
+          </include>
+          <control type="list" id="9142">
+            <left>0</left>
+            <top>40</top>
+            <width>1392</width>
+            <height>264</height>
+            <orientation>horizontal</orientation>
+            <onleft>9000</onleft>
+            <itemlayout width="332" height="258">
+              <include>AsciiWideCardItem</include>
+            </itemlayout>
+            <focusedlayout width="332" height="258">
+              <include>AsciiWideCardFocus</include>
+            </focusedlayout>
+            <content target="music">addons://sources/audio/</content>
+          </control>
+        </control>
+
+        <control type="group">
+          <width>1392</width>
+          <height>392</height>
+          <visible>Integer.IsGreater(Container(9143).NumItems,0)</visible>
+          <include content="AsciiSectionHeader">
+            <param name="width" value="1392" />
+            <param name="title" value="RECENTLY ADDED ALBUMS" />
+          </include>
+          <control type="list" id="9143">
+            <left>0</left>
+            <top>40</top>
+            <width>1392</width>
+            <height>350</height>
+            <orientation>horizontal</orientation>
+            <onleft>9000</onleft>
+            <itemlayout width="222" height="350">
+              <include>AsciiPosterCardItem</include>
+            </itemlayout>
+            <focusedlayout width="222" height="350">
+              <include>AsciiPosterCardFocus</include>
+            </focusedlayout>
+            <content target="music" limit="16">musicdb://recentlyaddedalbums/</content>
+          </control>
+        </control>
+      </control>
+
+      <!-- ========== CATEGORY 5: FAVOURITES ========== -->
+      <control type="grouplist" id="9150">
+        <left>24</left>
+        <top>18</top>
+        <width>1392</width>
+        <height>804</height>
+        <itemgap>14</itemgap>
+        <onleft>9000</onleft>
+        <onup>9005</onup>
+        <visible>String.IsEqual(Container(9000).ListItem.Property(cat),favourites)</visible>
+
+        <control type="group">
+          <width>1392</width>
+          <height>660</height>
+          <include content="AsciiSectionHeader">
+            <param name="width" value="1392" />
+            <param name="title" value="FAVOURITES // PINNED ITEMS" />
+          </include>
+          <control type="panel" id="9151">
+            <left>0</left>
+            <top>44</top>
+            <width>1392</width>
+            <height>600</height>
+            <onleft>9000</onleft>
+            <orientation>vertical</orientation>
+            <itemlayout width="348" height="258">
+              <include>AsciiWideCardItem</include>
+            </itemlayout>
+            <focusedlayout width="348" height="258">
+              <include>AsciiWideCardFocus</include>
+            </focusedlayout>
+            <content>favourites://</content>
+          </control>
+          <control type="label">
+            <left>20</left>
+            <top>120</top>
+            <width>1352</width>
+            <height>48</height>
+            <font>font_md</font>
+            <textcolor>text_dim</textcolor>
+            <label>[ NO FAVOURITES PINNED YET — USE CONTEXT MENU ON ANY ITEM TO PIN ]</label>
+            <visible>!Integer.IsGreater(Container(9151).NumItems,0)</visible>
+          </control>
+        </control>
+      </control>
+
+      <!-- ========== CATEGORY 6: PROGRAMS ========== -->
+      <control type="grouplist" id="9160">
+        <left>24</left>
+        <top>18</top>
+        <width>1392</width>
+        <height>804</height>
+        <itemgap>14</itemgap>
+        <onleft>9000</onleft>
+        <onup>9005</onup>
+        <visible>String.IsEqual(Container(9000).ListItem.Property(cat),programs)</visible>
+
+        <control type="group">
+          <width>1392</width>
+          <height>760</height>
+          <include content="AsciiSectionHeader">
+            <param name="width" value="1392" />
+            <param name="title" value="PROGRAM ADD-ONS" />
+          </include>
+          <control type="panel" id="9161">
+            <left>0</left>
+            <top>44</top>
+            <width>1392</width>
+            <height>710</height>
+            <onleft>9000</onleft>
+            <orientation>vertical</orientation>
+            <itemlayout width="348" height="258">
+              <include>AsciiWideCardItem</include>
+            </itemlayout>
+            <focusedlayout width="348" height="258">
+              <include>AsciiWideCardFocus</include>
+            </focusedlayout>
+            <content target="programs">addons://sources/executable/</content>
+          </control>
+        </control>
+      </control>
+
+      <!-- ========== CATEGORY 7: OMNISEARCH ========== -->
+      <control type="group" id="9170">
+        <left>24</left>
+        <top>18</top>
+        <width>1392</width>
+        <height>804</height>
+        <visible>String.IsEqual(Container(9000).ListItem.Property(cat),omnisearch)</visible>
+        <include content="AsciiSectionHeader">
+          <param name="width" value="1392" />
+          <param name="title" value="OMNISEARCH // UNIFIED SEMANTIC HUB" />
+        </include>
+        <control type="image">
+          <left>0</left>
+          <top>52</top>
+          <width>1392</width>
+          <height>420</height>
+          <texture border="6" colordiffuse="canvas">solid-rounded.png</texture>
+        </control>
+        <control type="image">
+          <left>0</left>
+          <top>52</top>
+          <width>1392</width>
+          <height>420</height>
+          <texture border="6" colordiffuse="border">frame-border.png</texture>
+        </control>
+        <control type="label">
+          <left>40</left>
+          <top>90</top>
+          <width>1312</width>
+          <height>54</height>
+          <font>font_xl</font>
+          <textcolor>primary</textcolor>
+          <label>> OMNISEARCH + HERMES AI</label>
+        </control>
+        <control type="textbox">
+          <left>40</left>
+          <top>160</top>
+          <width>1312</width>
+          <height>140</height>
+          <font>font_md</font>
+          <textcolor>text</textcolor>
+          <label>$LOCALIZE[31033]</label>
+        </control>
+        <control type="button" id="9171">
+          <left>40</left>
+          <top>340</top>
+          <width>420</width>
+          <height>68</height>
+          <font>font_md_bold</font>
+          <align>center</align>
+          <onleft>9000</onleft>
+          <onup>9005</onup>
+          <label>[ ▶ $LOCALIZE[31034] ]</label>
+          <onclick>RunScript(script.omnisearch)</onclick>
+        </control>
+      </control>
+
+      <!-- ========== CATEGORY 8: PICTURES ========== -->
+      <control type="grouplist" id="9180">
+        <left>24</left>
+        <top>18</top>
+        <width>1392</width>
+        <height>804</height>
+        <itemgap>14</itemgap>
+        <onleft>9000</onleft>
+        <onup>9005</onup>
+        <visible>String.IsEqual(Container(9000).ListItem.Property(cat),pictures)</visible>
+        <control type="group">
+          <width>1392</width>
+          <height>760</height>
+          <include content="AsciiSectionHeader">
+            <param name="width" value="1392" />
+            <param name="title" value="PICTURES // SOURCES" />
+          </include>
+          <control type="panel" id="9181">
+            <left>0</left>
+            <top>44</top>
+            <width>1392</width>
+            <height>700</height>
+            <onleft>9000</onleft>
+            <orientation>vertical</orientation>
+            <itemlayout width="348" height="258">
+              <include>AsciiWideCardItem</include>
+            </itemlayout>
+            <focusedlayout width="348" height="258">
+              <include>AsciiWideCardFocus</include>
+            </focusedlayout>
+            <content target="pictures">sources://pictures/</content>
+          </control>
+        </control>
+      </control>
+
+      <!-- ========== CATEGORY 9: FILES ========== -->
+      <control type="group" id="9190">
+        <left>24</left>
+        <top>18</top>
+        <width>1392</width>
+        <height>804</height>
+        <visible>String.IsEqual(Container(9000).ListItem.Property(cat),files)</visible>
+        <include content="AsciiSectionHeader">
+          <param name="width" value="1392" />
+          <param name="title" value="FILES // MEDIA SOURCES &amp; STORAGE" />
+        </include>
+        <control type="panel" id="9191">
+          <left>0</left>
+          <top>52</top>
+          <width>1392</width>
+          <height>600</height>
+          <onleft>9000</onleft>
+          <onup>9005</onup>
+          <orientation>vertical</orientation>
+          <itemlayout width="464" height="120">
+            <control type="group">
+              <left>8</left>
+              <top>8</top>
+              <width>444</width>
+              <height>100</height>
+              <include content="AsciiPanelBox">
+                <param name="width" value="444" />
+                <param name="height" value="100" />
+              </include>
+              <control type="label">
+                <left>24</left>
+                <top>16</top>
+                <width>396</width>
+                <height>36</height>
+                <font>font_md_bold</font>
+                <textcolor>primary</textcolor>
+                <label>[ $INFO[ListItem.Label] ]</label>
+              </control>
+              <control type="label">
+                <left>24</left>
+                <top>56</top>
+                <width>396</width>
+                <height>28</height>
+                <font>font_xs</font>
+                <textcolor>text_dim</textcolor>
+                <label>$INFO[ListItem.Label2]</label>
+              </control>
+            </control>
+          </itemlayout>
+          <focusedlayout width="464" height="120">
+            <control type="group">
+              <left>8</left>
+              <top>8</top>
+              <width>444</width>
+              <height>100</height>
+              <control type="image">
+                <left>0</left>
+                <top>0</top>
+                <width>444</width>
+                <height>100</height>
+                <texture border="6" colordiffuse="primary">solid-rounded.png</texture>
+              </control>
+              <control type="label">
+                <left>24</left>
+                <top>16</top>
+                <width>396</width>
+                <height>36</height>
+                <font>font_md_bold</font>
+                <textcolor>text_ink</textcolor>
+                <label>▶ $INFO[ListItem.Label]</label>
+              </control>
+              <control type="label">
+                <left>24</left>
+                <top>56</top>
+                <width>396</width>
+                <height>28</height>
+                <font>font_xs_bold</font>
+                <textcolor>text_ink</textcolor>
+                <label>$INFO[ListItem.Label2]</label>
+              </control>
+            </control>
+          </focusedlayout>
+          <content>
+            <item>
+              <label>VIDEO FILES</label>
+              <label2>BROWSE VIDEO SOURCES &amp; FOLDERS</label2>
+              <onclick>ActivateWindow(Videos,files,return)</onclick>
+            </item>
+            <item>
+              <label>MUSIC FILES</label>
+              <label2>BROWSE AUDIO SOURCES &amp; FOLDERS</label2>
+              <onclick>ActivateWindow(Music,files,return)</onclick>
+            </item>
+            <item>
+              <label>PICTURE FILES</label>
+              <label2>BROWSE IMAGE SOURCES</label2>
+              <onclick>ActivateWindow(Pictures,root,return)</onclick>
+            </item>
+            <item>
+              <label>FILE MANAGER</label>
+              <label2>DUAL-PANE KODI FILE MANAGER</label2>
+              <onclick>ActivateWindow(FileManager)</onclick>
+            </item>
+            <item>
+              <label>EVENT LOG</label>
+              <label2>INSPECT SYSTEM &amp; ADD-ON EVENTS</label2>
+              <onclick>ActivateWindow(EventLog)</onclick>
+            </item>
+            <item>
+              <label>PLAYLISTS</label>
+              <label2>VIDEO &amp; SMART PLAYLISTS</label2>
+              <onclick>ActivateWindow(Videos,special://videoplaylists/,return)</onclick>
+            </item>
+          </content>
+        </control>
+      </control>
+
+      <!-- ========== CATEGORY 10: SETTINGS QUICK JUMP ========== -->
+      <control type="group" id="9200">
+        <left>24</left>
+        <top>18</top>
+        <width>1392</width>
+        <height>804</height>
+        <visible>String.IsEqual(Container(9000).ListItem.Property(cat),settings)</visible>
+        <include content="AsciiSectionHeader">
+          <param name="width" value="1392" />
+          <param name="title" value="SETTINGS // SYSTEM CONTROL" />
+        </include>
+        <control type="panel" id="9201">
+          <left>0</left>
+          <top>52</top>
+          <width>1392</width>
+          <height>720</height>
+          <onleft>9000</onleft>
+          <onup>9005</onup>
+          <orientation>vertical</orientation>
+          <itemlayout width="464" height="118">
+            <control type="group">
+              <left>8</left>
+              <top>8</top>
+              <width>444</width>
+              <height>98</height>
+              <include content="AsciiPanelBox">
+                <param name="width" value="444" />
+                <param name="height" value="98" />
+              </include>
+              <control type="label">
+                <left>24</left>
+                <top>14</top>
+                <width>396</width>
+                <height>34</height>
+                <font>font_md_bold</font>
+                <textcolor>primary</textcolor>
+                <label>[ $INFO[ListItem.Label] ]</label>
+              </control>
+              <control type="label">
+                <left>24</left>
+                <top>54</top>
+                <width>396</width>
+                <height>26</height>
+                <font>font_xs</font>
+                <textcolor>text_dim</textcolor>
+                <label>$INFO[ListItem.Label2]</label>
+              </control>
+            </control>
+          </itemlayout>
+          <focusedlayout width="464" height="118">
+            <control type="group">
+              <left>8</left>
+              <top>8</top>
+              <width>444</width>
+              <height>98</height>
+              <control type="image">
+                <left>0</left>
+                <top>0</top>
+                <width>444</width>
+                <height>98</height>
+                <texture border="6" colordiffuse="primary">solid-rounded.png</texture>
+              </control>
+              <control type="label">
+                <left>24</left>
+                <top>14</top>
+                <width>396</width>
+                <height>34</height>
+                <font>font_md_bold</font>
+                <textcolor>text_ink</textcolor>
+                <label>▶ $INFO[ListItem.Label]</label>
+              </control>
+              <control type="label">
+                <left>24</left>
+                <top>54</top>
+                <width>396</width>
+                <height>26</height>
+                <font>font_xs_bold</font>
+                <textcolor>text_ink</textcolor>
+                <label>$INFO[ListItem.Label2]</label>
+              </control>
+            </control>
+          </focusedlayout>
+          <content>
+            <item>
+              <label>SKIN SETTINGS</label>
+              <label2>CRT SCANLINES, HEADER &amp; LAYOUT</label2>
+              <onclick>ActivateWindow(SkinSettings)</onclick>
+            </item>
+            <item>
+              <label>INTERFACE</label>
+              <label2>SKIN, COLOURS, FONTS &amp; SCREENSAVER</label2>
+              <onclick>ActivateWindow(InterfaceSettings)</onclick>
+            </item>
+            <item>
+              <label>PLAYER</label>
+              <label2>VIDEO, AUDIO &amp; SUBTITLES</label2>
+              <onclick>ActivateWindow(PlayerSettings)</onclick>
+            </item>
+            <item>
+              <label>MEDIA</label>
+              <label2>LIBRARIES, SOURCES &amp; SCRAPERS</label2>
+              <onclick>ActivateWindow(MediaSettings)</onclick>
+            </item>
+            <item>
+              <label>SERVICES</label>
+              <label2>REMOTE CONTROL, SMB &amp; WEBSERVER</label2>
+              <onclick>ActivateWindow(ServiceSettings)</onclick>
+            </item>
+            <item>
+              <label>SYSTEM</label>
+              <label2>DISPLAY, AUDIO OUTPUT &amp; ADD-ONS</label2>
+              <onclick>ActivateWindow(SystemSettings)</onclick>
+            </item>
+            <item>
+              <label>SYSTEM INFO</label>
+              <label2>CPU, MEMORY, NETWORK &amp; BUILD</label2>
+              <onclick>ActivateWindow(SystemInfo)</onclick>
+            </item>
+            <item>
+              <label>FILE MANAGER</label>
+              <label2>MANAGE REPO SOURCES &amp; FILES</label2>
+              <onclick>ActivateWindow(FileManager)</onclick>
+            </item>
+            <item>
+              <label>ALL SETTINGS</label>
+              <label2>FULL KODI CONTROL CENTER</label2>
+              <onclick>ActivateWindow(Settings)</onclick>
+            </item>
+          </content>
+        </control>
+      </control>
+
+      <!-- ========== CATEGORY 11: POWER CONSOLE ========== -->
+      <control type="group" id="9210">
+        <left>24</left>
+        <top>18</top>
+        <width>1392</width>
+        <height>804</height>
+        <visible>String.IsEqual(Container(9000).ListItem.Property(cat),power)</visible>
+        <include content="AsciiSectionHeader">
+          <param name="width" value="1392" />
+          <param name="title" value="POWER // SESSION CONTROL" />
+        </include>
+        <control type="panel" id="9211">
+          <left>0</left>
+          <top>52</top>
+          <width>1392</width>
+          <height>480</height>
+          <onleft>9000</onleft>
+          <onup>9005</onup>
+          <orientation>vertical</orientation>
+          <itemlayout width="464" height="120">
+            <control type="group">
+              <left>8</left>
+              <top>8</top>
+              <width>444</width>
+              <height>100</height>
+              <include content="AsciiPanelBox">
+                <param name="width" value="444" />
+                <param name="height" value="100" />
+              </include>
+              <control type="label">
+                <left>24</left>
+                <top>16</top>
+                <width>396</width>
+                <height>34</height>
+                <font>font_md_bold</font>
+                <textcolor>primary</textcolor>
+                <label>[ $INFO[ListItem.Label] ]</label>
+              </control>
+              <control type="label">
+                <left>24</left>
+                <top>56</top>
+                <width>396</width>
+                <height>26</height>
+                <font>font_xs</font>
+                <textcolor>text_dim</textcolor>
+                <label>$INFO[ListItem.Label2]</label>
+              </control>
+            </control>
+          </itemlayout>
+          <focusedlayout width="464" height="120">
+            <control type="group">
+              <left>8</left>
+              <top>8</top>
+              <width>444</width>
+              <height>100</height>
+              <control type="image">
+                <left>0</left>
+                <top>0</top>
+                <width>444</width>
+                <height>100</height>
+                <texture border="6" colordiffuse="primary">solid-rounded.png</texture>
+              </control>
+              <control type="label">
+                <left>24</left>
+                <top>16</top>
+                <width>396</width>
+                <height>34</height>
+                <font>font_md_bold</font>
+                <textcolor>text_ink</textcolor>
+                <label>▶ $INFO[ListItem.Label]</label>
+              </control>
+              <control type="label">
+                <left>24</left>
+                <top>56</top>
+                <width>396</width>
+                <height>26</height>
+                <font>font_xs_bold</font>
+                <textcolor>text_ink</textcolor>
+                <label>$INFO[ListItem.Label2]</label>
+              </control>
+            </control>
+          </focusedlayout>
+          <content>
+            <item>
+              <label>EXIT KODI</label>
+              <label2>CLEANLY SAVE SETTINGS &amp; EXIT</label2>
+              <onclick>Quit()</onclick>
+            </item>
+            <item>
+              <label>POWER MENU</label>
+              <label2>OPEN SYSTEM SHUTDOWN DIALOG</label2>
+              <onclick>ActivateWindow(ShutdownMenu)</onclick>
+            </item>
+            <item>
+              <label>RELOAD SKIN</label>
+              <label2>REFRESH ASCIIFIN CONSOLE XML</label2>
+              <onclick>ReloadSkin()</onclick>
+            </item>
+          </content>
+        </control>
+      </control>
+    </control>
+
+    <include content="AsciiFooter">
+      <param name="hints" value="[▲▼] MODULES    [►] WORKSPACE    [OK] OPEN    [MENU] CONTEXT" />
+    </include>
+    <include>AsciiOverlay</include>
+  </controls>
+</window>

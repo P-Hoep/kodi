@@ -1,0 +1,290 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<window>
+  <defaultcontrol>9000</defaultcontrol>
+  <backgroundcolor>canvas</backgroundcolor>
+  <controls>
+    <include>AsciiCanvas</include>
+    <include content="AsciiHeader">
+      <param name="section" value="SKIN // SETTINGS" />
+      <param name="subtitle" value="ASCIIFIN CONSOLE CONFIGURATION" />
+    </include>
+    <include>AsciiOverlay</include>
+
+    <!-- Left category rail -->
+    <control type="group">
+      <left>48</left>
+      <top>152</top>
+      <width>420</width>
+      <height>848</height>
+      <include content="AsciiPanelBox">
+        <param name="width" value="420" />
+        <param name="height" value="848" />
+      </include>
+      <control type="label">
+        <left>22</left>
+        <top>14</top>
+        <width>376</width>
+        <height>34</height>
+        <font>font_sm_bold</font>
+        <textcolor>secondary</textcolor>
+        <aligny>center</aligny>
+        <label>[COLOR primary]> [/COLOR]$LOCALIZE[31024]</label>
+      </control>
+      <control type="image">
+        <left>22</left>
+        <top>54</top>
+        <width>376</width>
+        <height>2</height>
+        <texture colordiffuse="border">white.png</texture>
+      </control>
+
+      <control type="list" id="9000">
+        <left>14</left>
+        <top>68</top>
+        <width>392</width>
+        <height>740</height>
+        <onup>9000</onup>
+        <ondown>9000</ondown>
+        <onleft>9000</onleft>
+        <onright condition="Container(9000).HasFocus(1)">700</onright>
+        <onright condition="Container(9000).HasFocus(2)">710</onright>
+        <onright condition="Container(9000).HasFocus(3)">720</onright>
+        <scrolltime tween="cubic" easing="out">160</scrolltime>
+
+        <itemlayout width="392" height="62">
+          <control type="image">
+            <left>0</left>
+            <top>4</top>
+            <width>392</width>
+            <height>54</height>
+            <texture border="6" colordiffuse="border">frame-thin.png</texture>
+          </control>
+          <control type="label">
+            <left>18</left>
+            <top>4</top>
+            <width>356</width>
+            <height>54</height>
+            <font>font_sm_bold</font>
+            <textcolor>text_dim</textcolor>
+            <aligny>center</aligny>
+            <label>[ $INFO[ListItem.Label] ]</label>
+          </control>
+        </itemlayout>
+        <focusedlayout width="392" height="62">
+          <control type="image">
+            <left>0</left>
+            <top>4</top>
+            <width>392</width>
+            <height>54</height>
+            <texture border="6" colordiffuse="primary">solid-rounded.png</texture>
+            <visible>Control.HasFocus(9000)</visible>
+          </control>
+          <control type="image">
+            <left>0</left>
+            <top>4</top>
+            <width>392</width>
+            <height>54</height>
+            <texture border="6" colordiffuse="surface">solid-rounded.png</texture>
+            <visible>!Control.HasFocus(9000)</visible>
+          </control>
+          <control type="image">
+            <left>0</left>
+            <top>4</top>
+            <width>392</width>
+            <height>54</height>
+            <texture border="6" colordiffuse="primary">frame-border.png</texture>
+            <visible>!Control.HasFocus(9000)</visible>
+          </control>
+          <control type="label">
+            <left>18</left>
+            <top>4</top>
+            <width>356</width>
+            <height>54</height>
+            <font>font_sm_bold</font>
+            <textcolor>text_ink</textcolor>
+            <aligny>center</aligny>
+            <label>▶ $INFO[ListItem.Label]</label>
+            <visible>Control.HasFocus(9000)</visible>
+          </control>
+          <control type="label">
+            <left>18</left>
+            <top>4</top>
+            <width>356</width>
+            <height>54</height>
+            <font>font_sm_bold</font>
+            <textcolor>primary</textcolor>
+            <aligny>center</aligny>
+            <label>* $INFO[ListItem.Label]</label>
+            <visible>!Control.HasFocus(9000)</visible>
+          </control>
+        </focusedlayout>
+
+        <content>
+          <item id="1">
+            <label>CRT DISPLAY</label>
+            <onclick>noop</onclick>
+          </item>
+          <item id="2">
+            <label>HEADER &amp; FOOTER</label>
+            <onclick>noop</onclick>
+          </item>
+          <item id="3">
+            <label>SYSTEM ACTIONS</label>
+            <onclick>noop</onclick>
+          </item>
+        </content>
+      </control>
+    </control>
+
+    <!-- Right toggle panel -->
+    <control type="group">
+      <left>492</left>
+      <top>152</top>
+      <width>1380</width>
+      <height>848</height>
+      <include content="AsciiPanelBox">
+        <param name="width" value="1380" />
+        <param name="height" value="848" />
+      </include>
+      <control type="label">
+        <left>26</left>
+        <top>14</top>
+        <width>800</width>
+        <height>34</height>
+        <font>font_sm_bold</font>
+        <textcolor>secondary</textcolor>
+        <aligny>center</aligny>
+        <label>[COLOR primary]> [/COLOR]SKIN SETTINGS // $INFO[Container(9000).ListItem.Label]</label>
+      </control>
+      <control type="label">
+        <right>26</right>
+        <top>14</top>
+        <width>420</width>
+        <height>34</height>
+        <font>font_xs_bold</font>
+        <textcolor>text_dim</textcolor>
+        <align>right</align>
+        <aligny>center</aligny>
+        <label>ASCIIFIN CONSOLE // v1.0</label>
+      </control>
+      <control type="image">
+        <left>26</left>
+        <top>54</top>
+        <width>1328</width>
+        <height>2</height>
+        <texture colordiffuse="border">white.png</texture>
+      </control>
+
+      <!-- CRT DISPLAY toggles -->
+      <control type="grouplist" id="700">
+        <visible>Container(9000).HasFocus(1)</visible>
+        <orientation>vertical</orientation>
+        <left>28</left>
+        <top>76</top>
+        <width>1320</width>
+        <height>640</height>
+        <itemgap>10</itemgap>
+        <onleft>9000</onleft>
+        <onright>9000</onright>
+        <onup>700</onup>
+        <ondown>700</ondown>
+
+        <control type="radiobutton" id="701">
+          <include>AsciiSettingRow</include>
+          <label>CRT SCANLINES OVERLAY</label>
+          <selected>!Skin.HasSetting(HideScanlines)</selected>
+          <onclick>Skin.ToggleSetting(HideScanlines)</onclick>
+        </control>
+        <control type="radiobutton" id="702">
+          <include>AsciiSettingRow</include>
+          <label>TOP NEON GRADIENT BAR</label>
+          <selected>!Skin.HasSetting(HideTopBar)</selected>
+          <onclick>Skin.ToggleSetting(HideTopBar)</onclick>
+        </control>
+        <control type="radiobutton" id="703">
+          <include>AsciiSettingRow</include>
+          <label>SUBTLE FANART BACKDROP</label>
+          <selected>!Skin.HasSetting(HideFanart)</selected>
+          <onclick>Skin.ToggleSetting(HideFanart)</onclick>
+        </control>
+      </control>
+
+      <!-- HEADER & FOOTER toggles -->
+      <control type="grouplist" id="710">
+        <visible>Container(9000).HasFocus(2)</visible>
+        <orientation>vertical</orientation>
+        <left>28</left>
+        <top>76</top>
+        <width>1320</width>
+        <height>640</height>
+        <itemgap>10</itemgap>
+        <onleft>9000</onleft>
+        <onright>9000</onright>
+        <onup>710</onup>
+        <ondown>710</ondown>
+
+        <control type="radiobutton" id="711">
+          <include>AsciiSettingRow</include>
+          <label>HEADER CLOCK &amp; DATE</label>
+          <selected>!Skin.HasSetting(HideClock)</selected>
+          <onclick>Skin.ToggleSetting(HideClock)</onclick>
+        </control>
+        <control type="radiobutton" id="712">
+          <include>AsciiSettingRow</include>
+          <label>FOOTER KEY HINTS</label>
+          <selected>!Skin.HasSetting(HideFooter)</selected>
+          <onclick>Skin.ToggleSetting(HideFooter)</onclick>
+        </control>
+      </control>
+
+      <!-- SYSTEM ACTIONS -->
+      <control type="grouplist" id="720">
+        <visible>Container(9000).HasFocus(3)</visible>
+        <orientation>vertical</orientation>
+        <left>28</left>
+        <top>76</top>
+        <width>1320</width>
+        <height>640</height>
+        <itemgap>10</itemgap>
+        <onleft>9000</onleft>
+        <onright>9000</onright>
+        <onup>720</onup>
+        <ondown>720</ondown>
+
+        <control type="button" id="721">
+          <include>AsciiSettingRow</include>
+          <label>[ COLOUR THEMES -&gt; INTERFACE SETTINGS ]</label>
+          <onclick>ActivateWindow(InterfaceSettings)</onclick>
+        </control>
+        <control type="button" id="722">
+          <include>AsciiSettingRow</include>
+          <label>[ RELOAD SKIN ]</label>
+          <onclick>ReloadSkin()</onclick>
+        </control>
+      </control>
+
+      <!-- Terminal hint line -->
+      <control type="image">
+        <left>26</left>
+        <top>742</top>
+        <width>1328</width>
+        <height>2</height>
+        <texture colordiffuse="border">white.png</texture>
+      </control>
+      <control type="label">
+        <left>28</left>
+        <top>758</top>
+        <width>1320</width>
+        <height>64</height>
+        <font>font_sm</font>
+        <textcolor>text_dim</textcolor>
+        <aligny>center</aligny>
+        <label>[ TOGGLE OPTIONS WITH OK // CHANGES APPLY INSTANTLY ]</label>
+      </control>
+    </control>
+
+    <include content="AsciiFooter">
+      <param name="hints" value="[▲▼] SELECT MODULE    [◄►] SWITCH PANE    [OK] TOGGLE / RUN    [BACK] RETURN" />
+    </include>
+  </controls>
+</window>

@@ -1,0 +1,443 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<window>
+  <include>AsciiAnimPopup</include>
+  <controls>
+    <!-- Translucent CRT modal scrim -->
+    <include>AsciiDialogScrim</include>
+
+    <!-- ================= SUBTITLE SEARCH TERMINAL ================= -->
+    <control type="group" id="250">
+      <centerleft>50%</centerleft>
+      <centertop>50%</centertop>
+      <width>1720</width>
+      <height>770</height>
+
+      <!-- Outer terminal modal surface -->
+      <control type="image">
+        <left>0</left>
+        <top>0</top>
+        <width>1720</width>
+        <height>770</height>
+        <texture border="6" colordiffuse="dialog_bg">solid-rounded.png</texture>
+      </control>
+      <!-- Glowing phosphor border -->
+      <control type="image">
+        <left>-6</left>
+        <top>-6</top>
+        <width>1720</width>
+        <height>770</height>
+        <bordersize>-6</bordersize>
+        <texture border="12" colordiffuse="primary">frame-focus.png</texture>
+      </control>
+      <!-- Header bar -->
+      <control type="image">
+        <left>2</left>
+        <top>2</top>
+        <width>1716</width>
+        <height>66</height>
+        <texture colordiffuse="surface">white.png</texture>
+      </control>
+      <control type="image">
+        <left>0</left>
+        <top>0</top>
+        <width>1720</width>
+        <height>4</height>
+        <texture colordiffuse="primary">white.png</texture>
+      </control>
+      <control type="image">
+        <left>0</left>
+        <top>68</top>
+        <width>1720</width>
+        <height>2</height>
+        <texture colordiffuse="border">white.png</texture>
+      </control>
+      <control type="label">
+        <left>24</left>
+        <top>4</top>
+        <width>32</width>
+        <height>64</height>
+        <font>font_lg_bold</font>
+        <textcolor>primary</textcolor>
+        <aligny>center</aligny>
+        <label>></label>
+      </control>
+      <control type="label" id="100">
+        <description>Header title</description>
+        <left>56</left>
+        <top>4</top>
+        <width>1120</width>
+        <height>64</height>
+        <font>font_md_bold</font>
+        <textcolor>secondary</textcolor>
+        <aligny>center</aligny>
+        <scroll>true</scroll>
+        <label>$LOCALIZE[24012]</label>
+      </control>
+      <control type="label">
+        <right>24</right>
+        <top>4</top>
+        <width>540</width>
+        <height>64</height>
+        <font>font_sm</font>
+        <textcolor>text_dim</textcolor>
+        <align>right</align>
+        <aligny>center</aligny>
+        <scroll>true</scroll>
+        <label>$INFO[Player.Filename]</label>
+      </control>
+
+      <!-- ================= LEFT : SERVICES ================= -->
+      <control type="label">
+        <left>28</left>
+        <top>92</top>
+        <width>330</width>
+        <height>30</height>
+        <font>font_sm_bold</font>
+        <textcolor>secondary</textcolor>
+        <label>[COLOR primary]> [/COLOR]SERVICE</label>
+      </control>
+
+      <control type="list" id="150">
+        <description>Subtitle services</description>
+        <left>24</left>
+        <top>126</top>
+        <width>340</width>
+        <height>480</height>
+        <onleft>160</onleft>
+        <onright>120</onright>
+        <onup>150</onup>
+        <ondown>150</ondown>
+        <scrolltime>200</scrolltime>
+        <itemlayout width="340" height="64">
+          <control type="label">
+            <left>0</left>
+            <top>0</top>
+            <width>340</width>
+            <height>58</height>
+            <font>font_body_bold</font>
+            <textcolor>text_dim</textcolor>
+            <align>center</align>
+            <aligny>center</aligny>
+            <label>[ $INFO[ListItem.Label] ]</label>
+          </control>
+        </itemlayout>
+        <focusedlayout width="340" height="64">
+          <control type="image">
+            <left>0</left>
+            <top>0</top>
+            <width>340</width>
+            <height>58</height>
+            <texture border="6" colordiffuse="primary">solid-rounded.png</texture>
+          </control>
+          <control type="label">
+            <left>0</left>
+            <top>0</top>
+            <width>340</width>
+            <height>58</height>
+            <font>font_body_bold</font>
+            <textcolor>text_ink</textcolor>
+            <align>center</align>
+            <aligny>center</aligny>
+            <scroll>true</scroll>
+            <label>[ $INFO[ListItem.Label] ]</label>
+          </control>
+        </focusedlayout>
+      </control>
+
+      <!-- Service logo -->
+      <control type="image" id="110">
+        <description>Service Logo</description>
+        <left>24</left>
+        <top>618</top>
+        <width>340</width>
+        <height>88</height>
+        <fadetime>200</fadetime>
+        <aspectratio>keep</aspectratio>
+      </control>
+
+      <!-- ================= CENTER : AVAILABLE SUBTITLES ================= -->
+      <control type="label">
+        <left>404</left>
+        <top>92</top>
+        <width>800</width>
+        <height>30</height>
+        <font>font_sm_bold</font>
+        <textcolor>secondary</textcolor>
+        <label>[COLOR primary]> [/COLOR]AVAILABLE SUBTITLES</label>
+      </control>
+
+      <control type="image">
+        <left>392</left>
+        <top>124</top>
+        <width>944</width>
+        <height>580</height>
+        <texture border="6" colordiffuse="panel">solid-rounded.png</texture>
+      </control>
+      <control type="image">
+        <left>392</left>
+        <top>124</top>
+        <width>944</width>
+        <height>580</height>
+        <texture border="6" colordiffuse="border">frame-border.png</texture>
+      </control>
+
+      <control type="list" id="120">
+        <description>Subtitles list</description>
+        <left>400</left>
+        <top>132</top>
+        <width>920</width>
+        <height>564</height>
+        <onleft>150</onleft>
+        <onright>73</onright>
+        <onup>120</onup>
+        <ondown>120</ondown>
+        <pagecontrol>73</pagecontrol>
+        <scrolltime>200</scrolltime>
+        <itemlayout width="920" height="92">
+          <control type="label">
+            <left>16</left>
+            <top>22</top>
+            <width>130</width>
+            <height>48</height>
+            <font>font_body_bold</font>
+            <textcolor>secondary</textcolor>
+            <align>center</align>
+            <aligny>center</aligny>
+            <label>$INFO[ListItem.Label]</label>
+          </control>
+          <control type="textbox">
+            <left>160</left>
+            <top>12</top>
+            <width>520</width>
+            <height>68</height>
+            <font>font_body</font>
+            <textcolor>text</textcolor>
+            <aligny>center</aligny>
+            <label>$INFO[ListItem.Label2]</label>
+          </control>
+          <control type="label">
+            <left>688</left>
+            <top>34</top>
+            <width>60</width>
+            <height>24</height>
+            <font>font_xs_bold</font>
+            <textcolor>primary</textcolor>
+            <align>center</align>
+            <aligny>center</aligny>
+            <label>[CC]</label>
+            <visible>ListItem.property(hearing_imp)</visible>
+          </control>
+          <control type="label">
+            <left>748</left>
+            <top>34</top>
+            <width>70</width>
+            <height>24</height>
+            <font>font_xs_bold</font>
+            <textcolor>secondary</textcolor>
+            <align>center</align>
+            <aligny>center</aligny>
+            <label>[SYNC]</label>
+            <visible>ListItem.property(sync)</visible>
+          </control>
+          <control type="label">
+            <right>16</right>
+            <top>22</top>
+            <width>110</width>
+            <height>48</height>
+            <font>font_sm_bold</font>
+            <textcolor>accent</textcolor>
+            <align>right</align>
+            <aligny>center</aligny>
+            <label>◆ $INFO[ListItem.Rating]</label>
+          </control>
+        </itemlayout>
+        <focusedlayout width="920" height="92">
+          <control type="image">
+            <left>0</left>
+            <top>0</top>
+            <width>920</width>
+            <height>88</height>
+            <texture border="6" colordiffuse="surface">solid-rounded.png</texture>
+          </control>
+          <control type="image">
+            <left>0</left>
+            <top>0</top>
+            <width>920</width>
+            <height>88</height>
+            <texture border="6" colordiffuse="primary">frame-border.png</texture>
+          </control>
+          <control type="image">
+            <left>2</left>
+            <top>2</top>
+            <width>4</width>
+            <height>84</height>
+            <texture colordiffuse="primary">white.png</texture>
+          </control>
+          <control type="label">
+            <left>16</left>
+            <top>22</top>
+            <width>130</width>
+            <height>48</height>
+            <font>font_body_bold</font>
+            <textcolor>primary</textcolor>
+            <align>center</align>
+            <aligny>center</aligny>
+            <label>$INFO[ListItem.Label]</label>
+          </control>
+          <control type="textbox">
+            <left>160</left>
+            <top>12</top>
+            <width>520</width>
+            <height>68</height>
+            <font>font_body</font>
+            <textcolor>text</textcolor>
+            <aligny>center</aligny>
+            <label>$INFO[ListItem.Label2]</label>
+          </control>
+          <control type="label">
+            <left>688</left>
+            <top>34</top>
+            <width>60</width>
+            <height>24</height>
+            <font>font_xs_bold</font>
+            <textcolor>primary</textcolor>
+            <align>center</align>
+            <aligny>center</aligny>
+            <label>[CC]</label>
+            <visible>ListItem.property(hearing_imp)</visible>
+          </control>
+          <control type="label">
+            <left>748</left>
+            <top>34</top>
+            <width>70</width>
+            <height>24</height>
+            <font>font_xs_bold</font>
+            <textcolor>secondary</textcolor>
+            <align>center</align>
+            <aligny>center</aligny>
+            <label>[SYNC]</label>
+            <visible>ListItem.property(sync)</visible>
+          </control>
+          <control type="label">
+            <right>16</right>
+            <top>22</top>
+            <width>110</width>
+            <height>48</height>
+            <font>font_sm_bold</font>
+            <textcolor>accent</textcolor>
+            <align>right</align>
+            <aligny>center</aligny>
+            <label>◆ $INFO[ListItem.Rating]</label>
+          </control>
+        </focusedlayout>
+      </control>
+
+      <!-- Subtitles scrollbar -->
+      <control type="scrollbar" id="73">
+        <left>1344</left>
+        <top>132</top>
+        <width>16</width>
+        <height>564</height>
+        <onleft>120</onleft>
+        <onright>160</onright>
+        <onup>73</onup>
+        <ondown>73</ondown>
+        <orientation>vertical</orientation>
+      </control>
+
+      <!-- ================= RIGHT : ACTIONS & STATUS ================= -->
+      <control type="label">
+        <left>1384</left>
+        <top>92</top>
+        <width>320</width>
+        <height>30</height>
+        <font>font_sm_bold</font>
+        <textcolor>secondary</textcolor>
+        <label>[COLOR primary]> [/COLOR]ACTIONS</label>
+      </control>
+
+      <control type="button" id="160">
+        <description>Manual search</description>
+        <left>1384</left>
+        <top>132</top>
+        <width>316</width>
+        <height>96</height>
+        <font>font_sm_bold</font>
+        <textcolor>text</textcolor>
+        <focusedcolor>text_ink</focusedcolor>
+        <disabledcolor>text_faint</disabledcolor>
+        <textoffsetx>0</textoffsetx>
+        <align>center</align>
+        <aligny>center</aligny>
+        <label>[ $LOCALIZE[24120] ]</label>
+        <texturefocus border="6" colordiffuse="primary">solid-rounded.png</texturefocus>
+        <texturenofocus border="6" colordiffuse="border">frame-border.png</texturenofocus>
+        <onleft>73</onleft>
+        <onright>150</onright>
+        <onup>160</onup>
+        <ondown>160</ondown>
+      </control>
+
+      <control type="label" id="140">
+        <description>Status textarea</description>
+        <left>1384</left>
+        <top>244</top>
+        <width>316</width>
+        <height>120</height>
+        <font>font_sm</font>
+        <textcolor>text_dim</textcolor>
+        <align>center</align>
+        <aligny>top</aligny>
+        <wrapmultiline>true</wrapmultiline>
+      </control>
+
+      <!-- No subtitles notice group -->
+      <control type="group" id="130">
+        <left>1384</left>
+        <top>390</top>
+        <width>316</width>
+        <height>300</height>
+        <control type="image">
+          <left>126</left>
+          <top>0</top>
+          <width>64</width>
+          <height>64</height>
+          <texture colordiffuse="text_dim">icons/info.png</texture>
+        </control>
+        <control type="label">
+          <left>0</left>
+          <top>80</top>
+          <width>316</width>
+          <height>90</height>
+          <font>font_sm</font>
+          <textcolor>text_dim</textcolor>
+          <align>center</align>
+          <wrapmultiline>true</wrapmultiline>
+          <label>$LOCALIZE[31096]</label>
+        </control>
+        <control type="label">
+          <left>0</left>
+          <top>180</top>
+          <width>316</width>
+          <height>32</height>
+          <font>font_xs_bold</font>
+          <textcolor>text_faint</textcolor>
+          <align>center</align>
+          <label>[ MANUAL SEARCH ]</label>
+        </control>
+      </control>
+
+      <!-- Footer hints -->
+      <control type="label">
+        <left>28</left>
+        <top>724</top>
+        <width>1660</width>
+        <height>28</height>
+        <font>font_xs_bold</font>
+        <textcolor>text_faint</textcolor>
+        <aligny>center</aligny>
+        <label>[ LEFT / RIGHT ] SWITCH PANE    [ OK ] SELECT / SEARCH    [ BACK ] CLOSE    ASCIIFIN // SUBTITLES</label>
+      </control>
+    </control>
+  </controls>
+</window>

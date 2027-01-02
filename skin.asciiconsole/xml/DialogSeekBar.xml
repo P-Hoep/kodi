@@ -1,0 +1,281 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<window>
+  <visible>Window.IsActive(fullscreenvideo) | Window.IsActive(visualisation)</visible>
+  <visible>![Window.IsActive(sliderdialog) | Window.IsActive(pvrosdchannels) | Window.IsActive(pvrchannelguide) | Window.IsActive(pvrguideinfo) | Window.IsActive(1110)]</visible>
+  <visible>Player.Seeking | Player.HasPerformedSeek(3) | [Player.Paused + !Player.Caching] | Player.Forwarding | Player.Rewinding | Player.ShowInfo | Window.IsActive(fullscreeninfo) | Player.ShowTime | Window.IsActive(videoosd) | Window.IsActive(musicosd) | Window.IsActive(playerprocessinfo) | !String.IsEmpty(Player.SeekNumeric) | !String.IsEmpty(PVR.ChannelNumberInput)</visible>
+  <depth>DepthOSD</depth>
+  <include>AsciiAnimFade</include>
+  <controls>
+    <!-- ================= TOP TRANSLUCENT CRT FADE + CLOCK ================= -->
+    <control type="image">
+      <left>0</left>
+      <top>0</top>
+      <width>1920</width>
+      <height>160</height>
+      <texture>osd-fade-top.png</texture>
+      <visible>![Window.IsActive(fullscreeninfo)] + !Player.HasGame</visible>
+    </control>
+
+    <control type="group">
+      <right>48</right>
+      <top>24</top>
+      <width>480</width>
+      <height>124</height>
+      <visible>![Window.IsActive(fullscreeninfo)] + !Skin.HasSetting(HideClock) + !Player.HasGame</visible>
+      <control type="label">
+        <right>0</right>
+        <top>0</top>
+        <width>480</width>
+        <height>78</height>
+        <font>font_clock</font>
+        <textcolor>primary</textcolor>
+        <shadowcolor>text_shadow</shadowcolor>
+        <align>right</align>
+        <aligny>center</aligny>
+        <label>$INFO[System.Time]</label>
+      </control>
+      <control type="label">
+        <right>2</right>
+        <top>78</top>
+        <width>480</width>
+        <height>34</height>
+        <font>font_body_bold</font>
+        <textcolor>secondary</textcolor>
+        <shadowcolor>text_shadow</shadowcolor>
+        <align>right</align>
+        <aligny>center</aligny>
+        <label>[COLOR primary]> [/COLOR]$INFO[System.Date]</label>
+      </control>
+    </control>
+
+    <!-- ================= CENTER SEEK / SKIP FEEDBACK ================= -->
+    <control type="group">
+      <centerleft>50%</centerleft>
+      <centertop>42%</centertop>
+      <width>720</width>
+      <height>180</height>
+      <visible>[Player.Seeking | Player.HasPerformedSeek(3) | Player.Forwarding | Player.Rewinding | !String.IsEmpty(Player.SeekNumeric)] + ![Window.IsVisible(videoosd) | Window.IsVisible(musicosd) | Window.IsVisible(playerprocessinfo) | Window.IsVisible(fullscreeninfo)] + !Player.HasGame</visible>
+      <control type="image">
+        <left>0</left>
+        <top>0</top>
+        <width>720</width>
+        <height>180</height>
+        <texture border="6" colordiffuse="dialog_bg">solid-rounded.png</texture>
+      </control>
+      <control type="image">
+        <left>0</left>
+        <top>0</top>
+        <width>720</width>
+        <height>180</height>
+        <texture border="6" colordiffuse="border">frame-border.png</texture>
+      </control>
+      <control type="image">
+        <left>0</left>
+        <top>0</top>
+        <width>720</width>
+        <height>4</height>
+        <texture colordiffuse="primary">white.png</texture>
+      </control>
+      <control type="label">
+        <left>0</left>
+        <top>18</top>
+        <width>720</width>
+        <height>46</height>
+        <font>font_xl</font>
+        <textcolor>accent</textcolor>
+        <align>center</align>
+        <aligny>center</aligny>
+        <label>$VAR[PlayStatusBadgeVar]</label>
+      </control>
+      <control type="label">
+        <left>0</left>
+        <top>70</top>
+        <width>720</width>
+        <height>52</height>
+        <font>font_xl</font>
+        <textcolor>primary</textcolor>
+        <align>center</align>
+        <aligny>center</aligny>
+        <label>$INFO[Player.Time]  /  $INFO[Player.Duration]</label>
+      </control>
+      <control type="label">
+        <left>0</left>
+        <top>128</top>
+        <width>720</width>
+        <height>36</height>
+        <font>font_md_bold</font>
+        <textcolor>secondary</textcolor>
+        <align>center</align>
+        <aligny>center</aligny>
+        <label>SEEK [ $INFO[Player.SeekNumeric] ]</label>
+        <visible>!String.IsEmpty(Player.SeekNumeric)</visible>
+      </control>
+    </control>
+
+    <!-- ================= BOTTOM TRANSLUCENT CRT SEEK & INFO DOCK ================= -->
+    <control type="group">
+      <bottom>0</bottom>
+      <height>240</height>
+      <visible>![Window.IsVisible(videoosd) | Window.IsVisible(musicosd) | Window.IsVisible(playerprocessinfo) | Window.IsVisible(fullscreeninfo)] + !Player.HasGame</visible>
+      <animation effect="slide" start="0,200" end="0,0" time="240" tween="cubic" easing="out">VisibleChange</animation>
+      <animation effect="fade" time="180">VisibleChange</animation>
+
+      <control type="image">
+        <left>0</left>
+        <top>0</top>
+        <width>1920</width>
+        <height>240</height>
+        <texture>osd-fade-bottom.png</texture>
+      </control>
+
+      <!-- Dock panel -->
+      <control type="image">
+        <left>40</left>
+        <top>42</top>
+        <width>1840</width>
+        <height>170</height>
+        <texture border="6" colordiffuse="dialog_bg">solid-rounded.png</texture>
+      </control>
+      <control type="image">
+        <left>40</left>
+        <top>42</top>
+        <width>1840</width>
+        <height>170</height>
+        <texture border="6" colordiffuse="border">frame-border.png</texture>
+      </control>
+      <control type="image">
+        <left>40</left>
+        <top>42</top>
+        <width>1840</width>
+        <height>4</height>
+        <texture colordiffuse="primary">white.png</texture>
+      </control>
+
+      <!-- Title + status badge -->
+      <control type="label">
+        <left>64</left>
+        <top>56</top>
+        <width>1180</width>
+        <height>36</height>
+        <font>font_md_bold</font>
+        <textcolor>primary</textcolor>
+        <scroll>true</scroll>
+        <label>$VAR[PlayerTitleVar]</label>
+      </control>
+      <control type="label">
+        <right>64</right>
+        <top>56</top>
+        <width>520</width>
+        <height>36</height>
+        <font>font_md_bold</font>
+        <textcolor>accent</textcolor>
+        <align>right</align>
+        <label>$VAR[PlayStatusBadgeVar]</label>
+      </control>
+
+      <!-- Resolution / channel flags + codec readout -->
+      <control type="label">
+        <left>64</left>
+        <top>92</top>
+        <width>400</width>
+        <height>28</height>
+        <font>font_sm_bold</font>
+        <textcolor>secondary</textcolor>
+        <label>$VAR[VideoResFlagVar] $VAR[AudioChannelsFlagVar]</label>
+        <visible>!String.IsEmpty(VideoPlayer.VideoResolution) | !String.IsEmpty(VideoPlayer.AudioChannels) | !String.IsEmpty(ListItem.VideoResolution) | !String.IsEmpty(ListItem.AudioChannels)</visible>
+      </control>
+      <control type="label">
+        <left>480</left>
+        <top>92</top>
+        <width>700</width>
+        <height>28</height>
+        <font>font_sm_bold</font>
+        <textcolor>text_dim</textcolor>
+        <label>[ $INFO[VideoPlayer.VideoCodec] ] [ $INFO[VideoPlayer.AudioCodec] ]</label>
+        <visible>!String.IsEmpty(VideoPlayer.VideoCodec) | !String.IsEmpty(VideoPlayer.AudioCodec)</visible>
+      </control>
+      <control type="label">
+        <right>64</right>
+        <top>92</top>
+        <width>560</width>
+        <height>28</height>
+        <font>font_sm_bold</font>
+        <textcolor>text</textcolor>
+        <align>right</align>
+        <label>$INFO[Player.Time] / $INFO[Player.Duration]</label>
+      </control>
+
+      <!-- ASCII-segmented progress : cache + playback position -->
+      <control type="progress">
+        <left>64</left>
+        <top>126</top>
+        <width>1792</width>
+        <height>18</height>
+        <info>Player.ProgressCache</info>
+        <texturebg border="2" colordiffuse="border">progress-track.png</texturebg>
+        <midtexture border="2" colordiffuse="primary_dim">progress-fill.png</midtexture>
+      </control>
+      <control type="progress">
+        <left>64</left>
+        <top>126</top>
+        <width>1792</width>
+        <height>18</height>
+        <info>Player.Progress</info>
+        <texturebg border="2" colordiffuse="border">progress-track.png</texturebg>
+        <midtexture border="2" colordiffuse="primary">progress-fill.png</midtexture>
+      </control>
+      <control type="image">
+        <left>64</left>
+        <top>126</top>
+        <width>1792</width>
+        <height>18</height>
+        <texture colordiffuse="scanline">crt-scanlines.png</texture>
+      </control>
+      <control type="slider" id="401">
+        <left>64</left>
+        <top>120</top>
+        <width>1792</width>
+        <height>30</height>
+        <info>Player.Progress</info>
+        <action>seek</action>
+        <texturesliderbar colordiffuse="primary_soft">white.png</texturesliderbar>
+        <textureslidernib colordiffuse="secondary">slider-nib.png</textureslidernib>
+        <textureslidernibfocus colordiffuse="primary">slider-nib.png</textureslidernibfocus>
+        <onleft>StepBack</onleft>
+        <onright>StepForward</onright>
+        <visible>Player.SeekEnabled + !VideoPlayer.Content(livetv)</visible>
+      </control>
+
+      <!-- Elapsed / duration / remaining -->
+      <control type="label">
+        <left>64</left>
+        <top>154</top>
+        <width>300</width>
+        <height>30</height>
+        <font>font_sm_bold</font>
+        <textcolor>primary</textcolor>
+        <label>ELAPSED $INFO[Player.Time]</label>
+      </control>
+      <control type="label">
+        <centerleft>50%</centerleft>
+        <top>154</top>
+        <width>460</width>
+        <height>30</height>
+        <font>font_sm_bold</font>
+        <textcolor>text_dim</textcolor>
+        <align>center</align>
+        <label>DURATION $INFO[Player.Duration]</label>
+      </control>
+      <control type="label">
+        <right>64</right>
+        <top>154</top>
+        <width>360</width>
+        <height>30</height>
+        <font>font_sm_bold</font>
+        <textcolor>secondary</textcolor>
+        <align>right</align>
+        <label>REMAINING -$INFO[Player.TimeRemaining]</label>
+      </control>
+    </control>
+  </controls>
+</window>

@@ -1,0 +1,35 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Matrix Phosphor Palette -->
+<colors>
+  <color name="canvas">FF020603</color>
+  <color name="panel">FF061008</color>
+  <color name="surface">FF0B1C0E</color>
+  <color name="dialog_bg">F5040B06</color>
+  <color name="scrim">D9010402</color>
+
+  <color name="primary">FF00FF41</color>
+  <color name="primary_dim">5500FF41</color>
+  <color name="primary_soft">2200FF41</color>
+  <color name="secondary">FF7DFF9B</color>
+  <color name="accent">FF39FF14</color>
+  <color name="danger">FFFF5252</color>
+
+  <color name="text">FFD6FFE0</color>
+  <color name="text_dim">FF5A9A68</color>
+  <color name="text_faint">FF2E5C38</color>
+  <color name="text_ink">FF020603</color>
+  <color name="border">FF1A4D26</color>
+  <color name="border_bright">FF00FF41</color>
+  <color name="scanline">FF00FF41</color>
+
+  <color name="background">FF020603</color>
+  <color name="dialog_tint">F5040B06</color>
+  <color name="white">FFD6FFE0</color>
+  <color name="grey">FF5A9A68</color>
+  <color name="black">FF020603</color>
+  <color name="button_focus">FF00FF41</color>
+  <color name="selected">FF39FF14</color>
+  <color name="disabled">FF2E5C38</color>
+  <color name="invalid">FFFF5252</color>
+  <color name="text_shadow">66000000</color>
+</colors>

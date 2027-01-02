@@ -1,0 +1,650 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<includes>
+  <!-- ======================================================================
+       VIEW 50 : TERMINAL LIST + RIGHT METADATA INSPECTOR PANEL
+       ====================================================================== -->
+  <include name="View_50_TerminalList">
+    <control type="group">
+      <left>48</left>
+      <top>152</top>
+      <width>1824</width>
+      <height>854</height>
+      <visible>Control.IsVisible(50)</visible>
+
+      <!-- Left pane: bordered list box -->
+      <control type="group">
+        <left>0</left>
+        <top>0</top>
+        <width>1090</width>
+        <height>854</height>
+        <include content="AsciiPanelBox">
+          <param name="width" value="1090" />
+          <param name="height" value="854" />
+        </include>
+        <control type="list" id="50">
+          <viewtype label="31012">list</viewtype>
+          <left>14</left>
+          <top>14</top>
+          <width>1042</width>
+          <height>826</height>
+          <onleft>9000</onleft>
+          <onright>60</onright>
+          <onup>50</onup>
+          <ondown>50</ondown>
+          <pagecontrol>60</pagecontrol>
+          <scrolltime tween="cubic" easing="out">180</scrolltime>
+          <itemlayout width="1042" height="58">
+            <control type="image">
+              <left>0</left>
+              <top>56</top>
+              <width>1042</width>
+              <height>1</height>
+              <texture colordiffuse="border">white.png</texture>
+            </control>
+            <control type="label">
+              <left>14</left>
+              <top>0</top>
+              <width>820</width>
+              <height>56</height>
+              <font>font_body</font>
+              <textcolor>text</textcolor>
+              <selectedcolor>accent</selectedcolor>
+              <aligny>center</aligny>
+              <label>$INFO[ListItem.Label]</label>
+            </control>
+            <control type="label">
+              <right>14</right>
+              <top>0</top>
+              <width>190</width>
+              <height>56</height>
+              <font>font_sm_bold</font>
+              <textcolor>secondary</textcolor>
+              <align>right</align>
+              <aligny>center</aligny>
+              <label>$VAR[ItemBadgeVar]</label>
+            </control>
+          </itemlayout>
+          <focusedlayout width="1042" height="58">
+            <control type="image">
+              <left>0</left>
+              <top>2</top>
+              <width>1042</width>
+              <height>52</height>
+              <texture border="6" colordiffuse="primary">solid-rounded.png</texture>
+            </control>
+            <control type="label">
+              <left>14</left>
+              <top>2</top>
+              <width>820</width>
+              <height>52</height>
+              <font>font_body_bold</font>
+              <textcolor>text_ink</textcolor>
+              <aligny>center</aligny>
+              <scroll>true</scroll>
+              <label>▶ $INFO[ListItem.Label]</label>
+            </control>
+            <control type="label">
+              <right>14</right>
+              <top>2</top>
+              <width>190</width>
+              <height>52</height>
+              <font>font_sm_bold</font>
+              <textcolor>text_ink</textcolor>
+              <align>right</align>
+              <aligny>center</aligny>
+              <label>$VAR[ItemBadgeVar]</label>
+            </control>
+          </focusedlayout>
+        </control>
+        <control type="scrollbar" id="60">
+          <right>8</right>
+          <top>14</top>
+          <width>10</width>
+          <height>826</height>
+          <onleft>50</onleft>
+          <onright>50</onright>
+        </control>
+      </control>
+
+      <!-- Right pane: CRT Metadata Inspector -->
+      <control type="group">
+        <left>1114</left>
+        <top>0</top>
+        <width>710</width>
+        <height>854</height>
+        <include content="AsciiPanelBox">
+          <param name="width" value="710" />
+          <param name="height" value="854" />
+        </include>
+        <control type="label">
+          <left>22</left>
+          <top>14</top>
+          <width>480</width>
+          <height>30</height>
+          <font>font_sm_bold</font>
+          <textcolor>secondary</textcolor>
+          <label>[COLOR primary]> [/COLOR]$LOCALIZE[31015]</label>
+        </control>
+        <control type="label">
+          <right>22</right>
+          <top>14</top>
+          <width>180</width>
+          <height>30</height>
+          <font>font_sm_bold</font>
+          <textcolor>accent</textcolor>
+          <align>right</align>
+          <label>$VAR[ItemRatingVar]</label>
+        </control>
+        <control type="image">
+          <left>22</left>
+          <top>48</top>
+          <width>666</width>
+          <height>2</height>
+          <texture colordiffuse="border">white.png</texture>
+        </control>
+
+        <!-- Artwork box -->
+        <control type="image">
+          <left>22</left>
+          <top>64</top>
+          <width>666</width>
+          <height>374</height>
+          <texture border="6" colordiffuse="canvas">solid-rounded.png</texture>
+        </control>
+        <control type="image">
+          <left>26</left>
+          <top>68</top>
+          <width>658</width>
+          <height>366</height>
+          <aspectratio>keep</aspectratio>
+          <texture fallback="icons/default-art.png" background="true">$VAR[PosterArtVar]</texture>
+        </control>
+        <control type="image">
+          <left>22</left>
+          <top>64</top>
+          <width>666</width>
+          <height>374</height>
+          <texture border="6" colordiffuse="border">frame-border.png</texture>
+        </control>
+
+        <!-- Title & metadata -->
+        <control type="label">
+          <left>22</left>
+          <top>452</top>
+          <width>666</width>
+          <height>40</height>
+          <font>font_lg_bold</font>
+          <textcolor>primary</textcolor>
+          <scroll>true</scroll>
+          <label>$INFO[ListItem.Label]</label>
+        </control>
+        <control type="label">
+          <left>22</left>
+          <top>494</top>
+          <width>666</width>
+          <height>30</height>
+          <font>font_sm_bold</font>
+          <textcolor>secondary</textcolor>
+          <label>$VAR[ItemSubtitleVar]</label>
+        </control>
+        <!-- Stream flags & year -->
+        <control type="label">
+          <left>22</left>
+          <top>528</top>
+          <width>666</width>
+          <height>28</height>
+          <font>font_xs_bold</font>
+          <textcolor>accent</textcolor>
+          <label>$INFO[ListItem.Year,[ , ]  ]$INFO[ListItem.Duration,[ , ]  ]$VAR[VideoResFlagVar]$VAR[AudioChannelsFlagVar]</label>
+        </control>
+        <!-- Resume progress bar if resumable -->
+        <control type="progress">
+          <left>22</left>
+          <top>562</top>
+          <width>666</width>
+          <height>14</height>
+          <info>ListItem.PercentPlayed</info>
+          <visible>ListItem.IsResumable</visible>
+        </control>
+        <!-- Plot / description -->
+        <control type="textbox">
+          <left>22</left>
+          <top>586</top>
+          <width>666</width>
+          <height>246</height>
+          <font>font_sm</font>
+          <textcolor>text</textcolor>
+          <autoscroll delay="5000" time="3500" repeat="8000">true</autoscroll>
+          <label>$INFO[ListItem.Plot]$INFO[ListItem.AddonDescription]$INFO[ListItem.Comment]</label>
+        </control>
+      </control>
+    </control>
+  </include>
+
+  <!-- ======================================================================
+       VIEW 51 : CRT POSTER GRID (6 COLUMNS) + BOTTOM INSPECTOR STRIP
+       ====================================================================== -->
+  <include name="View_51_PosterGrid">
+    <control type="group">
+      <left>48</left>
+      <top>152</top>
+      <width>1824</width>
+      <height>854</height>
+      <visible>Control.IsVisible(51)</visible>
+
+      <control type="panel" id="51">
+        <viewtype label="31013">icon</viewtype>
+        <left>0</left>
+        <top>0</top>
+        <width>1796</width>
+        <height>710</height>
+        <onleft>9000</onleft>
+        <onright>61</onright>
+        <onup>51</onup>
+        <ondown>51</ondown>
+        <pagecontrol>61</pagecontrol>
+        <orientation>vertical</orientation>
+        <scrolltime tween="cubic" easing="out">180</scrolltime>
+        <itemlayout width="298" height="352">
+          <control type="group">
+            <left>8</left>
+            <top>6</top>
+            <width>282</width>
+            <height>340</height>
+            <control type="image">
+              <left>0</left>
+              <top>0</top>
+              <width>282</width>
+              <height>340</height>
+              <texture border="6" colordiffuse="panel">solid-rounded.png</texture>
+            </control>
+            <control type="image">
+              <left>0</left>
+              <top>0</top>
+              <width>282</width>
+              <height>340</height>
+              <texture border="6" colordiffuse="border">frame-border.png</texture>
+            </control>
+            <control type="image">
+              <left>2</left>
+              <top>2</top>
+              <width>278</width>
+              <height>26</height>
+              <texture colordiffuse="canvas">white.png</texture>
+            </control>
+            <control type="label">
+              <left>10</left>
+              <top>2</top>
+              <width>90</width>
+              <height>26</height>
+              <font>font_xs_bold</font>
+              <textcolor>text_faint</textcolor>
+              <label>·</label>
+            </control>
+            <control type="label">
+              <right>10</right>
+              <top>2</top>
+              <width>170</width>
+              <height>26</height>
+              <font>font_xs_bold</font>
+              <textcolor>secondary</textcolor>
+              <align>right</align>
+              <label>$VAR[ItemBadgeVar]</label>
+            </control>
+            <control type="image">
+              <left>4</left>
+              <top>30</top>
+              <width>274</width>
+              <height>246</height>
+              <aspectratio>keep</aspectratio>
+              <texture fallback="icons/default-art.png" background="true">$VAR[PosterArtVar]</texture>
+            </control>
+            <control type="label">
+              <left>10</left>
+              <top>280</top>
+              <width>262</width>
+              <height>28</height>
+              <font>font_xs_bold</font>
+              <textcolor>text</textcolor>
+              <label>$INFO[ListItem.Label]</label>
+            </control>
+            <control type="label">
+              <left>10</left>
+              <top>308</top>
+              <width>262</width>
+              <height>24</height>
+              <font>font_xs</font>
+              <textcolor>text_dim</textcolor>
+              <label>$VAR[ItemSubtitleVar]</label>
+            </control>
+          </control>
+        </itemlayout>
+        <focusedlayout width="298" height="352">
+          <control type="group">
+            <left>8</left>
+            <top>6</top>
+            <width>282</width>
+            <height>340</height>
+            <control type="image">
+              <left>0</left>
+              <top>0</top>
+              <width>282</width>
+              <height>340</height>
+              <texture border="6" colordiffuse="surface">solid-rounded.png</texture>
+            </control>
+            <control type="image">
+              <left>2</left>
+              <top>2</top>
+              <width>278</width>
+              <height>28</height>
+              <texture colordiffuse="primary">white.png</texture>
+            </control>
+            <control type="label">
+              <left>10</left>
+              <top>2</top>
+              <width>110</width>
+              <height>28</height>
+              <font>font_xs_bold</font>
+              <textcolor>text_ink</textcolor>
+              <label>▶ SELECT</label>
+            </control>
+            <control type="label">
+              <right>10</right>
+              <top>2</top>
+              <width>156</width>
+              <height>28</height>
+              <font>font_xs_bold</font>
+              <textcolor>text_ink</textcolor>
+              <align>right</align>
+              <label>$VAR[ItemBadgeVar]</label>
+            </control>
+            <control type="image">
+              <left>4</left>
+              <top>30</top>
+              <width>274</width>
+              <height>246</height>
+              <aspectratio>keep</aspectratio>
+              <texture fallback="icons/default-art.png" background="true">$VAR[PosterArtVar]</texture>
+            </control>
+            <control type="label">
+              <left>10</left>
+              <top>280</top>
+              <width>262</width>
+              <height>28</height>
+              <font>font_xs_bold</font>
+              <textcolor>primary</textcolor>
+              <scroll>true</scroll>
+              <label>$INFO[ListItem.Label]</label>
+            </control>
+            <control type="label">
+              <left>10</left>
+              <top>308</top>
+              <width>262</width>
+              <height>24</height>
+              <font>font_xs</font>
+              <textcolor>secondary</textcolor>
+              <label>$VAR[ItemSubtitleVar]</label>
+            </control>
+            <control type="image">
+              <left>-6</left>
+              <top>-6</top>
+              <width>294</width>
+              <height>352</height>
+              <texture border="12" colordiffuse="primary">frame-focus.png</texture>
+            </control>
+          </control>
+        </focusedlayout>
+      </control>
+
+      <control type="scrollbar" id="61">
+        <right>2</right>
+        <top>6</top>
+        <width>10</width>
+        <height>700</height>
+        <onleft>51</onleft>
+        <onright>51</onright>
+      </control>
+
+      <!-- Bottom readout strip -->
+      <control type="group">
+        <left>0</left>
+        <top>726</top>
+        <width>1824</width>
+        <height>126</height>
+        <include content="AsciiPanelBox">
+          <param name="width" value="1824" />
+          <param name="height" value="126" />
+        </include>
+        <control type="label">
+          <left>22</left>
+          <top>10</top>
+          <width>1400</width>
+          <height>34</height>
+          <font>font_md_bold</font>
+          <textcolor>primary</textcolor>
+          <label>[COLOR secondary]> [/COLOR]$INFO[ListItem.Label]</label>
+        </control>
+        <control type="label">
+          <right>22</right>
+          <top>10</top>
+          <width>360</width>
+          <height>34</height>
+          <font>font_sm_bold</font>
+          <textcolor>accent</textcolor>
+          <align>right</align>
+          <label>$VAR[ItemRatingVar]  $VAR[ItemBadgeVar]</label>
+        </control>
+        <control type="textbox">
+          <left>22</left>
+          <top>48</top>
+          <width>1780</width>
+          <height>68</height>
+          <font>font_sm</font>
+          <textcolor>text_dim</textcolor>
+          <label>$INFO[ListItem.Plot]$INFO[ListItem.AddonDescription]$VAR[ItemSubtitleVar]</label>
+        </control>
+      </control>
+    </control>
+  </include>
+
+  <!-- ======================================================================
+       VIEW 52 : WIDE BANNER / LANDSCAPE WALL (4 COLUMNS)
+       ====================================================================== -->
+  <include name="View_52_WideBanner">
+    <control type="group">
+      <left>48</left>
+      <top>152</top>
+      <width>1824</width>
+      <height>854</height>
+      <visible>Control.IsVisible(52)</visible>
+
+      <control type="panel" id="52">
+        <viewtype label="31014">wide</viewtype>
+        <left>0</left>
+        <top>0</top>
+        <width>1796</width>
+        <height>714</height>
+        <onleft>9000</onleft>
+        <onright>62</onright>
+        <onup>52</onup>
+        <ondown>52</ondown>
+        <pagecontrol>62</pagecontrol>
+        <orientation>vertical</orientation>
+        <scrolltime tween="cubic" easing="out">180</scrolltime>
+        <itemlayout width="448" height="238">
+          <control type="group">
+            <left>8</left>
+            <top>6</top>
+            <width>432</width>
+            <height>224</height>
+            <control type="image">
+              <left>0</left>
+              <top>0</top>
+              <width>432</width>
+              <height>224</height>
+              <texture border="6" colordiffuse="panel">solid-rounded.png</texture>
+            </control>
+            <control type="image">
+              <left>0</left>
+              <top>0</top>
+              <width>432</width>
+              <height>224</height>
+              <texture border="6" colordiffuse="border">frame-border.png</texture>
+            </control>
+            <control type="image">
+              <left>4</left>
+              <top>4</top>
+              <width>424</width>
+              <height>156</height>
+              <aspectratio>keep</aspectratio>
+              <texture fallback="icons/default-art.png" background="true">$VAR[LandscapeArtVar]</texture>
+            </control>
+            <control type="label">
+              <left>12</left>
+              <top>164</top>
+              <width>300</width>
+              <height>28</height>
+              <font>font_sm_bold</font>
+              <textcolor>text</textcolor>
+              <label>$INFO[ListItem.Label]</label>
+            </control>
+            <control type="label">
+              <right>12</right>
+              <top>164</top>
+              <width>110</width>
+              <height>28</height>
+              <font>font_xs_bold</font>
+              <textcolor>secondary</textcolor>
+              <align>right</align>
+              <label>$VAR[ItemBadgeVar]</label>
+            </control>
+            <control type="label">
+              <left>12</left>
+              <top>192</top>
+              <width>408</width>
+              <height>24</height>
+              <font>font_xs</font>
+              <textcolor>text_dim</textcolor>
+              <label>$VAR[ItemSubtitleVar]</label>
+            </control>
+          </control>
+        </itemlayout>
+        <focusedlayout width="448" height="238">
+          <control type="group">
+            <left>8</left>
+            <top>6</top>
+            <width>432</width>
+            <height>224</height>
+            <control type="image">
+              <left>0</left>
+              <top>0</top>
+              <width>432</width>
+              <height>224</height>
+              <texture border="6" colordiffuse="surface">solid-rounded.png</texture>
+            </control>
+            <control type="image">
+              <left>4</left>
+              <top>4</top>
+              <width>424</width>
+              <height>156</height>
+              <aspectratio>keep</aspectratio>
+              <texture fallback="icons/default-art.png" background="true">$VAR[LandscapeArtVar]</texture>
+            </control>
+            <control type="image">
+              <left>2</left>
+              <top>162</top>
+              <width>428</width>
+              <height>60</height>
+              <texture colordiffuse="primary">white.png</texture>
+            </control>
+            <control type="label">
+              <left>12</left>
+              <top>164</top>
+              <width>300</width>
+              <height>28</height>
+              <font>font_sm_bold</font>
+              <textcolor>text_ink</textcolor>
+              <scroll>true</scroll>
+              <label>▶ $INFO[ListItem.Label]</label>
+            </control>
+            <control type="label">
+              <right>12</right>
+              <top>164</top>
+              <width>110</width>
+              <height>28</height>
+              <font>font_xs_bold</font>
+              <textcolor>text_ink</textcolor>
+              <align>right</align>
+              <label>$VAR[ItemBadgeVar]</label>
+            </control>
+            <control type="label">
+              <left>12</left>
+              <top>192</top>
+              <width>408</width>
+              <height>24</height>
+              <font>font_xs_bold</font>
+              <textcolor>text_ink</textcolor>
+              <label>$VAR[ItemSubtitleVar]</label>
+            </control>
+            <control type="image">
+              <left>-6</left>
+              <top>-6</top>
+              <width>444</width>
+              <height>236</height>
+              <texture border="12" colordiffuse="primary">frame-focus.png</texture>
+            </control>
+          </control>
+        </focusedlayout>
+      </control>
+
+      <control type="scrollbar" id="62">
+        <right>2</right>
+        <top>6</top>
+        <width>10</width>
+        <height>704</height>
+        <onleft>52</onleft>
+        <onright>52</onright>
+      </control>
+
+      <!-- Bottom readout strip -->
+      <control type="group">
+        <left>0</left>
+        <top>726</top>
+        <width>1824</width>
+        <height>126</height>
+        <include content="AsciiPanelBox">
+          <param name="width" value="1824" />
+          <param name="height" value="126" />
+        </include>
+        <control type="label">
+          <left>22</left>
+          <top>10</top>
+          <width>1400</width>
+          <height>34</height>
+          <font>font_md_bold</font>
+          <textcolor>primary</textcolor>
+          <label>[COLOR secondary]> [/COLOR]$INFO[ListItem.Label]</label>
+        </control>
+        <control type="label">
+          <right>22</right>
+          <top>10</top>
+          <width>360</width>
+          <height>34</height>
+          <font>font_sm_bold</font>
+          <textcolor>accent</textcolor>
+          <align>right</align>
+          <label>$VAR[ItemRatingVar]  $VAR[ItemBadgeVar]</label>
+        </control>
+        <control type="textbox">
+          <left>22</left>
+          <top>48</top>
+          <width>1780</width>
+          <height>68</height>
+          <font>font_sm</font>
+          <textcolor>text_dim</textcolor>
+          <label>$INFO[ListItem.Plot]$INFO[ListItem.AddonDescription]$VAR[ItemSubtitleVar]</label>
+        </control>
+      </control>
+    </control>
+  </include>
+</includes>

@@ -1,0 +1,388 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<window>
+  <defaultcontrol always="true">999</defaultcontrol>
+  <include>AsciiAnimFade</include>
+  <controls>
+    <!-- Full-screen translucent CRT scrim -->
+    <include>AsciiDialogScrim</include>
+
+    <!-- Full-screen close / dismiss button -->
+    <control type="button" id="999">
+      <left>0</left>
+      <top>0</top>
+      <width>100%</width>
+      <height>100%</height>
+      <texturefocus></texturefocus>
+      <texturenofocus></texturenofocus>
+      <onright>StepForward</onright>
+      <onleft>StepBack</onleft>
+      <onup>ChapterOrBigStepForward</onup>
+      <ondown>ChapterOrBigStepBack</ondown>
+      <onclick>OSD</onclick>
+    </control>
+
+    <!-- Terminal info panel -->
+    <control type="group">
+      <left>80</left>
+      <top>70</top>
+      <width>1760</width>
+      <height>940</height>
+
+      <!-- Panel surface + glowing phosphor border -->
+      <control type="image">
+        <left>0</left>
+        <top>0</top>
+        <width>1760</width>
+        <height>940</height>
+        <texture border="6" colordiffuse="dialog_bg">solid-rounded.png</texture>
+      </control>
+      <control type="image">
+        <left>-6</left>
+        <top>-6</top>
+        <width>1760</width>
+        <height>940</height>
+        <bordersize>-6</bordersize>
+        <texture border="12" colordiffuse="primary">frame-focus.png</texture>
+      </control>
+
+      <!-- Header bar -->
+      <control type="image">
+        <left>2</left>
+        <top>2</top>
+        <width>1756</width>
+        <height>68</height>
+        <texture colordiffuse="surface">white.png</texture>
+      </control>
+      <control type="image">
+        <left>0</left>
+        <top>0</top>
+        <width>1760</width>
+        <height>4</height>
+        <texture colordiffuse="primary">white.png</texture>
+      </control>
+      <control type="image">
+        <left>0</left>
+        <top>70</top>
+        <width>1760</width>
+        <height>2</height>
+        <texture colordiffuse="border">white.png</texture>
+      </control>
+      <control type="label">
+        <left>28</left>
+        <top>4</top>
+        <width>1150</width>
+        <height>64</height>
+        <font>font_md_bold</font>
+        <textcolor>secondary</textcolor>
+        <aligny>center</aligny>
+        <label>[COLOR primary]> [/COLOR]VIDEO INFO [COLOR border]//[/COLOR] NOW PLAYING</label>
+      </control>
+      <control type="label">
+        <right>28</right>
+        <top>4</top>
+        <width>420</width>
+        <height>64</height>
+        <font>font_lg_bold</font>
+        <textcolor>primary</textcolor>
+        <align>right</align>
+        <aligny>center</aligny>
+        <label>$INFO[System.Time]</label>
+      </control>
+
+      <!-- ================= POSTER ================= -->
+      <control type="image">
+        <left>40</left>
+        <top>100</top>
+        <width>380</width>
+        <height>570</height>
+        <texture border="6" colordiffuse="panel">solid-rounded.png</texture>
+      </control>
+      <control type="image">
+        <left>40</left>
+        <top>100</top>
+        <width>380</width>
+        <height>570</height>
+        <texture border="6" colordiffuse="border">frame-border.png</texture>
+      </control>
+      <control type="image">
+        <left>50</left>
+        <top>110</top>
+        <width>360</width>
+        <height>550</height>
+        <aspectratio>keep</aspectratio>
+        <texture fallback="icons/default-art.png" background="true">$INFO[Player.Art(poster)]</texture>
+      </control>
+
+      <!-- Compact stream technical readout under poster -->
+      <control type="image">
+        <left>40</left>
+        <top>690</top>
+        <width>380</width>
+        <height>170</height>
+        <texture colordiffuse="surface">white.png</texture>
+      </control>
+      <control type="image">
+        <left>40</left>
+        <top>690</top>
+        <width>380</width>
+        <height>170</height>
+        <texture border="4" colordiffuse="border">frame-thin.png</texture>
+      </control>
+      <control type="label">
+        <left>56</left>
+        <top>700</top>
+        <width>350</width>
+        <height>26</height>
+        <font>font_xs_bold</font>
+        <textcolor>primary</textcolor>
+        <label>[COLOR text_dim]> [/COLOR]STREAM // TECHNICAL</label>
+      </control>
+      <control type="label">
+        <left>56</left>
+        <top>730</top>
+        <width>350</width>
+        <height>24</height>
+        <font>font_xs</font>
+        <textcolor>text_dim</textcolor>
+        <label>[COLOR secondary]VIDEO[/COLOR]  $INFO[VideoPlayer.VideoCodec] $INFO[VideoPlayer.VideoResolution]</label>
+        <visible>!String.IsEmpty(VideoPlayer.VideoCodec) | !String.IsEmpty(VideoPlayer.VideoResolution)</visible>
+      </control>
+      <control type="label">
+        <left>56</left>
+        <top>754</top>
+        <width>350</width>
+        <height>24</height>
+        <font>font_xs</font>
+        <textcolor>text_dim</textcolor>
+        <label>[COLOR secondary]AUDIO[/COLOR]  $INFO[VideoPlayer.AudioCodec] $INFO[VideoPlayer.AudioChannels]CH</label>
+        <visible>!String.IsEmpty(VideoPlayer.AudioCodec) | !String.IsEmpty(VideoPlayer.AudioChannels)</visible>
+      </control>
+      <control type="label">
+        <left>56</left>
+        <top>778</top>
+        <width>350</width>
+        <height>24</height>
+        <font>font_xs</font>
+        <textcolor>text_dim</textcolor>
+        <label>[COLOR secondary]LANG [/COLOR]  $INFO[VideoPlayer.AudioLanguage]</label>
+        <visible>!String.IsEmpty(VideoPlayer.AudioLanguage)</visible>
+      </control>
+      <control type="label">
+        <left>56</left>
+        <top>802</top>
+        <width>350</width>
+        <height>24</height>
+        <font>font_xs</font>
+        <textcolor>text_dim</textcolor>
+        <label>[COLOR secondary]SUB  [/COLOR]  $INFO[VideoPlayer.SubtitlesLanguage]</label>
+        <visible>!String.IsEmpty(VideoPlayer.SubtitlesLanguage)</visible>
+      </control>
+      <control type="label">
+        <left>56</left>
+        <top>826</top>
+        <width>350</width>
+        <height>24</height>
+        <font>font_xs</font>
+        <textcolor>text_dim</textcolor>
+        <label>[COLOR secondary]HDR  [/COLOR]  $INFO[VideoPlayer.HdrType]</label>
+        <visible>!String.IsEmpty(VideoPlayer.HdrType)</visible>
+      </control>
+
+      <!-- ================= TITLE & METADATA ================= -->
+      <control type="label">
+        <left>460</left>
+        <top>98</top>
+        <width>1250</width>
+        <height>38</height>
+        <font>font_md_bold</font>
+        <textcolor>secondary</textcolor>
+        <scroll>true</scroll>
+        <label>$INFO[VideoPlayer.TVShowTitle]</label>
+        <visible>!String.IsEmpty(VideoPlayer.TVShowTitle)</visible>
+      </control>
+      <control type="label">
+        <left>460</left>
+        <top>138</top>
+        <width>1250</width>
+        <height>70</height>
+        <font>font_title</font>
+        <textcolor>primary</textcolor>
+        <scroll>true</scroll>
+        <label>$INFO[VideoPlayer.Title]</label>
+      </control>
+
+      <!-- Episode / year / rating / genre chips -->
+      <control type="grouplist">
+        <left>460</left>
+        <top>220</top>
+        <width>1250</width>
+        <height>44</height>
+        <orientation>horizontal</orientation>
+        <itemgap>24</itemgap>
+        <align>left</align>
+        <control type="label">
+          <width>auto</width>
+          <height>44</height>
+          <font>font_lg_bold</font>
+          <textcolor>accent</textcolor>
+          <aligny>center</aligny>
+          <label>[ S$INFO[VideoPlayer.Season]E$INFO[VideoPlayer.Episode] ]</label>
+          <visible>!String.IsEmpty(VideoPlayer.Season) | !String.IsEmpty(VideoPlayer.Episode)</visible>
+        </control>
+        <control type="label">
+          <width>auto</width>
+          <height>44</height>
+          <font>font_lg_bold</font>
+          <textcolor>accent</textcolor>
+          <aligny>center</aligny>
+          <label>[ $INFO[VideoPlayer.Year] ]</label>
+          <visible>!String.IsEmpty(VideoPlayer.Year)</visible>
+        </control>
+        <control type="label">
+          <width>auto</width>
+          <height>44</height>
+          <font>font_lg_bold</font>
+          <textcolor>accent</textcolor>
+          <aligny>center</aligny>
+          <label>◆ $INFO[VideoPlayer.Rating]</label>
+          <visible>!String.IsEmpty(VideoPlayer.Rating)</visible>
+        </control>
+        <control type="label">
+          <width>auto</width>
+          <height>44</height>
+          <font>font_body</font>
+          <textcolor>secondary</textcolor>
+          <aligny>center</aligny>
+          <label>$INFO[VideoPlayer.Genre]</label>
+          <visible>!String.IsEmpty(VideoPlayer.Genre)</visible>
+        </control>
+      </control>
+
+      <!-- Stream technical badges -->
+      <control type="grouplist">
+        <left>460</left>
+        <top>276</top>
+        <width>1250</width>
+        <height>40</height>
+        <orientation>horizontal</orientation>
+        <itemgap>16</itemgap>
+        <align>left</align>
+        <control type="label">
+          <width>auto</width>
+          <height>40</height>
+          <font>font_md_bold</font>
+          <textcolor>secondary</textcolor>
+          <aligny>center</aligny>
+          <label>$VAR[VideoResFlagVar]</label>
+          <visible>!String.IsEmpty(VideoPlayer.VideoResolution) | !String.IsEmpty(ListItem.VideoResolution)</visible>
+        </control>
+        <control type="label">
+          <width>auto</width>
+          <height>40</height>
+          <font>font_md_bold</font>
+          <textcolor>secondary</textcolor>
+          <aligny>center</aligny>
+          <label>$VAR[AudioChannelsFlagVar]</label>
+          <visible>!String.IsEmpty(VideoPlayer.AudioChannels) | !String.IsEmpty(ListItem.AudioChannels)</visible>
+        </control>
+        <control type="label">
+          <width>auto</width>
+          <height>40</height>
+          <font>font_md_bold</font>
+          <textcolor>text</textcolor>
+          <aligny>center</aligny>
+          <label>[ $INFO[VideoPlayer.VideoCodec] ]</label>
+          <visible>!String.IsEmpty(VideoPlayer.VideoCodec)</visible>
+        </control>
+        <control type="label">
+          <width>auto</width>
+          <height>40</height>
+          <font>font_md_bold</font>
+          <textcolor>text</textcolor>
+          <aligny>center</aligny>
+          <label>[ $INFO[VideoPlayer.AudioCodec] ]</label>
+          <visible>!String.IsEmpty(VideoPlayer.AudioCodec)</visible>
+        </control>
+        <control type="label">
+          <width>auto</width>
+          <height>40</height>
+          <font>font_md_bold</font>
+          <textcolor>primary</textcolor>
+          <aligny>center</aligny>
+          <label>[ $INFO[VideoPlayer.HdrType] ]</label>
+          <visible>!String.IsEmpty(VideoPlayer.HdrType)</visible>
+        </control>
+        <control type="label">
+          <width>auto</width>
+          <height>40</height>
+          <font>font_md_bold</font>
+          <textcolor>text_dim</textcolor>
+          <aligny>center</aligny>
+          <label>[ $INFO[VideoPlayer.AudioLanguage] ]</label>
+          <visible>!String.IsEmpty(VideoPlayer.AudioLanguage)</visible>
+        </control>
+      </control>
+
+      <!-- Divider -->
+      <control type="image">
+        <left>460</left>
+        <top>332</top>
+        <width>1250</width>
+        <height>2</height>
+        <texture colordiffuse="border">white.png</texture>
+      </control>
+
+      <!-- Synopsis -->
+      <control type="label">
+        <left>460</left>
+        <top>348</top>
+        <width>1250</width>
+        <height>32</height>
+        <font>font_sm_bold</font>
+        <textcolor>secondary</textcolor>
+        <label>[COLOR primary]> [/COLOR]SYNOPSIS</label>
+      </control>
+      <control type="label">
+        <left>460</left>
+        <top>386</top>
+        <width>1250</width>
+        <height>34</height>
+        <font>font_body_bold</font>
+        <textcolor>accent</textcolor>
+        <scroll>true</scroll>
+        <label>$INFO[VideoPlayer.Tagline]</label>
+        <visible>!String.IsEmpty(VideoPlayer.Tagline)</visible>
+      </control>
+      <control type="textbox">
+        <left>460</left>
+        <top>426</top>
+        <width>1250</width>
+        <height>360</height>
+        <font>font_body</font>
+        <textcolor>text</textcolor>
+        <align>left</align>
+        <label fallback="19055">$INFO[VideoPlayer.Plot]</label>
+        <autoscroll delay="6000" repeat="9000" time="6000"></autoscroll>
+      </control>
+
+      <!-- Footer hints -->
+      <control type="image">
+        <left>20</left>
+        <top>884</top>
+        <width>1720</width>
+        <height>2</height>
+        <texture colordiffuse="border">white.png</texture>
+      </control>
+      <control type="label">
+        <left>40</left>
+        <top>892</top>
+        <width>1680</width>
+        <height>34</height>
+        <font>font_xs_bold</font>
+        <textcolor>text_faint</textcolor>
+        <aligny>center</aligny>
+        <label>[ BACK / OK ] CLOSE INFO    [ LEFT / RIGHT ] STEP    [ UP / DOWN ] JUMP CHAPTER</label>
+      </control>
+    </control>
+  </controls>
+</window>

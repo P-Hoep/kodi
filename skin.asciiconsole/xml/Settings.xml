@@ -1,0 +1,328 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<window>
+  <defaultcontrol>9000</defaultcontrol>
+  <backgroundcolor>canvas</backgroundcolor>
+  <controls>
+    <include>AsciiCanvas</include>
+    <include content="AsciiHeader">
+      <param name="section" value="SETTINGS // CONTROL CENTER" />
+      <param name="subtitle" value="SELECT A MODULE TO CONFIGURE KODI" />
+    </include>
+
+    <!-- Section title -->
+    <control type="label">
+      <left>48</left>
+      <top>152</top>
+      <width>900</width>
+      <height>38</height>
+      <font>font_md_bold</font>
+      <textcolor>secondary</textcolor>
+      <aligny>center</aligny>
+      <label>[COLOR primary]> [/COLOR]$LOCALIZE[13000] // CONTROL CENTER</label>
+    </control>
+    <control type="label">
+      <right>48</right>
+      <top>152</top>
+      <width>560</width>
+      <height>38</height>
+      <font>font_sm_bold</font>
+      <textcolor>text_dim</textcolor>
+      <align>right</align>
+      <aligny>center</aligny>
+      <label>[ $LOCALIZE[31000] // CRT CONSOLE ]</label>
+    </control>
+    <control type="image">
+      <left>48</left>
+      <top>194</top>
+      <width>1824</width>
+      <height>2</height>
+      <texture colordiffuse="border">white.png</texture>
+    </control>
+
+    <!-- CRT Control Center tile grid -->
+    <control type="panel" id="9000">
+      <orientation>vertical</orientation>
+      <left>48</left>
+      <top>206</top>
+      <width>1824</width>
+      <height>760</height>
+      <onup>9000</onup>
+      <ondown>9000</ondown>
+      <onleft>9000</onleft>
+      <onright>9000</onright>
+      <scrolltime tween="cubic" easing="out">180</scrolltime>
+
+      <itemlayout width="364" height="210">
+        <control type="image">
+          <left>6</left>
+          <top>6</top>
+          <width>346</width>
+          <height>190</height>
+          <texture border="6" colordiffuse="panel">solid-rounded.png</texture>
+        </control>
+        <control type="image">
+          <left>6</left>
+          <top>6</top>
+          <width>346</width>
+          <height>190</height>
+          <texture border="6" colordiffuse="border">frame-border.png</texture>
+        </control>
+        <control type="label">
+          <left>22</left>
+          <top>10</top>
+          <width>160</width>
+          <height>24</height>
+          <font>font_xs_bold</font>
+          <textcolor>text_faint</textcolor>
+          <aligny>center</aligny>
+          <label>[$INFO[ListItem.Property(idx)]]</label>
+        </control>
+        <control type="label">
+          <right>20</right>
+          <top>10</top>
+          <width>120</width>
+          <height>24</height>
+          <font>font_xs_bold</font>
+          <textcolor>text_faint</textcolor>
+          <align>right</align>
+          <aligny>center</aligny>
+          <label>· MODULE</label>
+        </control>
+        <control type="image">
+          <left>24</left>
+          <top>36</top>
+          <width>52</width>
+          <height>52</height>
+          <aspectratio>keep</aspectratio>
+          <texture colordiffuse="secondary">$INFO[ListItem.Icon]</texture>
+        </control>
+        <control type="label">
+          <left>90</left>
+          <top>36</top>
+          <width>242</width>
+          <height>52</height>
+          <font>font_body_bold</font>
+          <textcolor>text</textcolor>
+          <aligny>center</aligny>
+          <scroll>true</scroll>
+          <label>$INFO[ListItem.Label]</label>
+        </control>
+        <control type="image">
+          <left>20</left>
+          <top>100</top>
+          <width>318</width>
+          <height>2</height>
+          <texture colordiffuse="border">white.png</texture>
+        </control>
+        <control type="label">
+          <left>20</left>
+          <top>112</top>
+          <width>314</width>
+          <height>28</height>
+          <font>font_xs_bold</font>
+          <textcolor>text_dim</textcolor>
+          <aligny>center</aligny>
+          <scroll>true</scroll>
+          <label>$INFO[ListItem.Label2]</label>
+        </control>
+        <control type="label">
+          <right>18</right>
+          <top>144</top>
+          <width>310</width>
+          <height>34</height>
+          <font>font_body_bold</font>
+          <textcolor>primary</textcolor>
+          <align>right</align>
+          <aligny>center</aligny>
+          <label>►</label>
+        </control>
+      </itemlayout>
+
+      <focusedlayout width="364" height="210">
+        <control type="image">
+          <left>0</left>
+          <top>0</top>
+          <width>358</width>
+          <height>202</height>
+          <texture border="12" colordiffuse="primary">frame-focus.png</texture>
+        </control>
+        <control type="image">
+          <left>6</left>
+          <top>6</top>
+          <width>346</width>
+          <height>190</height>
+          <texture border="6" colordiffuse="primary">solid-rounded.png</texture>
+        </control>
+        <control type="label">
+          <left>22</left>
+          <top>10</top>
+          <width>160</width>
+          <height>24</height>
+          <font>font_xs_bold</font>
+          <textcolor>text_ink</textcolor>
+          <aligny>center</aligny>
+          <label>▶ [$INFO[ListItem.Property(idx)]]</label>
+        </control>
+        <control type="label">
+          <right>20</right>
+          <top>10</top>
+          <width>120</width>
+          <height>24</height>
+          <font>font_xs_bold</font>
+          <textcolor>text_ink</textcolor>
+          <align>right</align>
+          <aligny>center</aligny>
+          <label>[ OPEN ]</label>
+        </control>
+        <control type="image">
+          <left>24</left>
+          <top>36</top>
+          <width>52</width>
+          <height>52</height>
+          <aspectratio>keep</aspectratio>
+          <texture colordiffuse="text_ink">$INFO[ListItem.Icon]</texture>
+        </control>
+        <control type="label">
+          <left>90</left>
+          <top>36</top>
+          <width>242</width>
+          <height>52</height>
+          <font>font_body_bold</font>
+          <textcolor>text_ink</textcolor>
+          <aligny>center</aligny>
+          <scroll>true</scroll>
+          <label>$INFO[ListItem.Label]</label>
+        </control>
+        <control type="image">
+          <left>20</left>
+          <top>100</top>
+          <width>318</width>
+          <height>2</height>
+          <texture colordiffuse="canvas">white.png</texture>
+        </control>
+        <control type="label">
+          <left>20</left>
+          <top>112</top>
+          <width>314</width>
+          <height>28</height>
+          <font>font_xs_bold</font>
+          <textcolor>canvas</textcolor>
+          <aligny>center</aligny>
+          <scroll>true</scroll>
+          <label>$INFO[ListItem.Label2]</label>
+        </control>
+        <control type="label">
+          <right>18</right>
+          <top>144</top>
+          <width>310</width>
+          <height>34</height>
+          <font>font_body_bold</font>
+          <textcolor>text_ink</textcolor>
+          <align>right</align>
+          <aligny>center</aligny>
+          <label>►</label>
+        </control>
+      </focusedlayout>
+
+      <content>
+        <item id="1">
+          <label>PLAYER</label>
+          <label2>VIDEO, AUDIO &amp; SUBTITLES</label2>
+          <icon>icons/play.png</icon>
+          <onclick>ActivateWindow(PlayerSettings)</onclick>
+          <property name="idx">MOD-01</property>
+        </item>
+        <item id="2">
+          <label>MEDIA</label>
+          <label2>LIBRARIES, SOURCES &amp; SCRAPERS</label2>
+          <icon>icons/movies.png</icon>
+          <onclick>ActivateWindow(MediaSettings)</onclick>
+          <property name="idx">MOD-02</property>
+        </item>
+        <item id="3">
+          <label>PVR &amp; LIVE TV</label>
+          <label2>CHANNELS, GUIDE &amp; RECORDINGS</label2>
+          <icon>icons/tv.png</icon>
+          <onclick>ActivateWindow(PVRSettings)</onclick>
+          <property name="idx">MOD-03</property>
+        </item>
+        <item id="4">
+          <label>GAMES</label>
+          <label2>CONTROLLERS &amp; RETROPLAY</label2>
+          <icon>icons/playlist.png</icon>
+          <onclick>ActivateWindow(GameSettings)</onclick>
+          <visible>System.GetBool(gamesgeneral.enable)</visible>
+          <property name="idx">MOD-04</property>
+        </item>
+        <item id="5">
+          <label>SERVICES</label>
+          <label2>REMOTE CONTROL, SMB &amp; WEB</label2>
+          <icon>icons/settings.png</icon>
+          <onclick>ActivateWindow(ServiceSettings)</onclick>
+          <property name="idx">MOD-05</property>
+        </item>
+        <item id="6">
+          <label>INTERFACE</label>
+          <label2>SKIN, COLOURS, FONTS &amp; SAVER</label2>
+          <icon>icons/terminal.png</icon>
+          <onclick>ActivateWindow(InterfaceSettings)</onclick>
+          <property name="idx">MOD-06</property>
+        </item>
+        <item id="7">
+          <label>SKIN SETTINGS</label>
+          <label2>CRT SCANLINES, BAR &amp; HEADER</label2>
+          <icon>icons/favourites.png</icon>
+          <onclick>ActivateWindow(SkinSettings)</onclick>
+          <property name="idx">MOD-07</property>
+        </item>
+        <item id="8">
+          <label>PROFILES</label>
+          <label2>ACCOUNTS &amp; MASTER LOCKS</label2>
+          <icon>icons/bookmarks.png</icon>
+          <onclick>ActivateWindow(Profiles)</onclick>
+          <property name="idx">MOD-08</property>
+        </item>
+        <item id="9">
+          <label>SYSTEM</label>
+          <label2>DISPLAY, AUDIO, INPUT &amp; LOGS</label2>
+          <icon>icons/settings.png</icon>
+          <onclick>ActivateWindow(SystemSettings)</onclick>
+          <property name="idx">MOD-09</property>
+        </item>
+        <item id="10">
+          <label>SYSTEM INFO</label>
+          <label2>CPU, MEMORY, NETWORK &amp; BUILD</label2>
+          <icon>icons/info.png</icon>
+          <onclick>ActivateWindow(systeminfo)</onclick>
+          <property name="idx">MOD-10</property>
+        </item>
+        <item id="11">
+          <label>FILE MANAGER</label>
+          <label2>DUAL-PANE FILE &amp; REPO MANAGER</label2>
+          <icon>icons/folder.png</icon>
+          <onclick>ActivateWindow(filemanager)</onclick>
+          <property name="idx">MOD-11</property>
+        </item>
+        <item id="12">
+          <label>ADD-ONS</label>
+          <label2>INSTALL &amp; MANAGE ADD-ONS</label2>
+          <icon>icons/addons.png</icon>
+          <onclick>ActivateWindow(addonbrowser)</onclick>
+          <property name="idx">MOD-12</property>
+        </item>
+        <item id="13">
+          <label>EVENT LOG</label>
+          <label2>INSPECT SYSTEM &amp; ADD-ON LOGS</label2>
+          <icon>icons/search.png</icon>
+          <onclick>ActivateWindow(eventlog)</onclick>
+          <property name="idx">MOD-13</property>
+        </item>
+      </content>
+    </control>
+
+    <include content="AsciiFooter">
+      <param name="hints" value="[▲▼◄►] SELECT MODULE    [OK] OPEN SETTINGS    [BACK] RETURN" />
+    </include>
+    <include>AsciiOverlay</include>
+  </controls>
+</window>

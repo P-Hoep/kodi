@@ -1,0 +1,43 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<window>
+  <defaultcontrol always="true">10</defaultcontrol>
+  <controls>
+    <include>AsciiCanvas</include>
+    <control type="button" id="10">
+      <onfocus>ReplaceWindow($INFO[System.StartupWindow])</onfocus>
+      <texturenofocus />
+      <texturefocus />
+    </control>
+    <control type="group">
+      <centerleft>50%</centerleft>
+      <centertop>50%</centertop>
+      <width>760</width>
+      <height>180</height>
+      <include content="AsciiPanelBox">
+        <param name="width" value="760" />
+        <param name="height" value="180" />
+      </include>
+      <control type="label">
+        <left>30</left>
+        <top>42</top>
+        <width>700</width>
+        <height>46</height>
+        <font>font_xl</font>
+        <textcolor>primary</textcolor>
+        <align>center</align>
+        <label>ASCII://KODI</label>
+      </control>
+      <control type="label">
+        <left>30</left>
+        <top>98</top>
+        <width>700</width>
+        <height>34</height>
+        <font>font_sm_bold</font>
+        <textcolor>secondary</textcolor>
+        <align>center</align>
+        <label>[ INITIALIZING CRT CONSOLE... ]</label>
+      </control>
+    </control>
+    <include>AsciiOverlay</include>
+  </controls>
+</window>

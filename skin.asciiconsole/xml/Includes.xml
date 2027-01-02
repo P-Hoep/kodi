@@ -1,0 +1,995 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<includes>
+  <include file="Defaults.xml" />
+  <include file="Variables.xml" />
+  <include file="Views.xml" />
+
+  <!-- ================= ANIMATIONS ================= -->
+  <include name="AsciiAnimFade">
+    <animation effect="fade" start="0" end="100" time="150">WindowOpen</animation>
+    <animation effect="fade" start="100" end="0" time="120">WindowClose</animation>
+  </include>
+
+  <include name="AsciiAnimPopup">
+    <animation effect="fade" start="0" end="100" time="140">WindowOpen</animation>
+    <animation effect="zoom" start="96" end="100" center="960,540" time="140" tween="cubic" easing="out">WindowOpen</animation>
+    <animation effect="fade" start="100" end="0" time="110">WindowClose</animation>
+  </include>
+
+  <!-- ================= CRT CANVAS & OVERLAY ================= -->
+  <include name="AsciiCanvas">
+    <!-- Pitch-black CRT phosphor base -->
+    <control type="image">
+      <left>0</left>
+      <top>0</top>
+      <width>1920</width>
+      <height>1080</height>
+      <texture colordiffuse="canvas">white.png</texture>
+    </control>
+    <!-- Optional ultra-subtle fanart wash (off if user hides fanart) -->
+    <control type="image">
+      <left>0</left>
+      <top>0</top>
+      <width>1920</width>
+      <height>1080</height>
+      <aspectratio>scale</aspectratio>
+      <fadetime>350</fadetime>
+      <texture background="true" colordiffuse="1FFFFFFF">$VAR[FanartVar]</texture>
+      <visible>!Skin.HasSetting(HideFanart) + !String.IsEmpty(ListItem.Art(fanart))</visible>
+    </control>
+    <!-- Subtle CRT glass vignette -->
+    <control type="image">
+      <left>0</left>
+      <top>0</top>
+      <width>1920</width>
+      <height>1080</height>
+      <texture>crt-vignette.png</texture>
+    </control>
+  </include>
+
+  <include name="AsciiOverlay">
+    <!-- Top neon gradient accent bar (#00FF66 -> #00E5FF) -->
+    <control type="image">
+      <left>0</left>
+      <top>0</top>
+      <width>1920</width>
+      <height>5</height>
+      <texture>top-bar-gradient.png</texture>
+      <visible>!Skin.HasSetting(HideTopBar)</visible>
+    </control>
+    <!-- Subtle CRT horizontal phosphor scanlines -->
+    <control type="image">
+      <left>0</left>
+      <top>0</top>
+      <width>1920</width>
+      <height>1080</height>
+      <texture colordiffuse="scanline">crt-scanlines.png</texture>
+      <visible>!Skin.HasSetting(HideScanlines)</visible>
+    </control>
+  </include>
+
+  <!-- ================= HEADER & FOOTER ================= -->
+  <include name="AsciiHeader">
+    <param name="section" default="TERMINAL // CONSOLE" />
+    <param name="subtitle" default="" />
+    <definition>
+      <control type="group">
+        <left>48</left>
+        <top>28</top>
+        <width>1824</width>
+        <height>112</height>
+
+        <!-- Top-left terminal identity badge -->
+        <control type="group">
+          <left>0</left>
+          <top>4</top>
+          <width>880</width>
+          <height>54</height>
+          <control type="image">
+            <left>0</left>
+            <top>0</top>
+            <width>880</width>
+            <height>54</height>
+            <texture border="6" colordiffuse="panel">solid-rounded.png</texture>
+          </control>
+          <control type="image">
+            <left>0</left>
+            <top>0</top>
+            <width>880</width>
+            <height>54</height>
+            <texture border="6" colordiffuse="border">frame-border.png</texture>
+          </control>
+          <!-- Bright phosphor left accent strip -->
+          <control type="image">
+            <left>0</left>
+            <top>0</top>
+            <width>6</width>
+            <height>54</height>
+            <texture colordiffuse="primary">white.png</texture>
+          </control>
+          <control type="label">
+            <left>22</left>
+            <top>0</top>
+            <width>810</width>
+            <height>54</height>
+            <font>font_md_bold</font>
+            <textcolor>primary</textcolor>
+            <aligny>center</aligny>
+            <scroll>true</scroll>
+            <label>ASCII://KODI  [COLOR border]|[/COLOR]  [COLOR secondary][ $PARAM[section] ][/COLOR]</label>
+          </control>
+          <!-- Blinking terminal block cursor -->
+          <control type="label">
+            <right>18</right>
+            <top>0</top>
+            <width>24</width>
+            <height>54</height>
+            <font>font_md_bold</font>
+            <textcolor>primary</textcolor>
+            <align>right</align>
+            <aligny>center</aligny>
+            <label>█</label>
+            <animation effect="fade" start="100" end="15" time="550" pulse="true" condition="true">Conditional</animation>
+          </control>
+        </control>
+
+        <!-- Optional breadcrumb / item count line beneath badge -->
+        <control type="label">
+          <left>4</left>
+          <top>66</top>
+          <width>980</width>
+          <height>32</height>
+          <font>font_sm_bold</font>
+          <textcolor>text_dim</textcolor>
+          <label>$PARAM[subtitle]</label>
+        </control>
+
+        <!-- Top-right large phosphor clock + cyan date -->
+        <control type="group">
+          <right>0</right>
+          <top>-6</top>
+          <width>520</width>
+          <height>116</height>
+          <visible>!Skin.HasSetting(HideClock)</visible>
+          <control type="label">
+            <right>0</right>
+            <top>0</top>
+            <width>520</width>
+            <height>76</height>
+            <font>font_clock</font>
+            <textcolor>primary</textcolor>
+            <align>right</align>
+            <aligny>center</aligny>
+            <label>$INFO[System.Time]</label>
+          </control>
+          <control type="label">
+            <right>2</right>
+            <top>76</top>
+            <width>520</width>
+            <height>32</height>
+            <font>font_body_bold</font>
+            <textcolor>secondary</textcolor>
+            <align>right</align>
+            <aligny>center</aligny>
+            <label>[COLOR primary]> [/COLOR]$INFO[System.Date]</label>
+          </control>
+        </control>
+      </control>
+    </definition>
+  </include>
+
+  <include name="AsciiFooter">
+    <param name="hints" default="[▲▼◄►] NAVIGATE    [OK] SELECT    [BACK] RETURN    [MENU] OPTIONS" />
+    <definition>
+      <control type="group">
+        <left>48</left>
+        <bottom>20</bottom>
+        <width>1824</width>
+        <height>42</height>
+        <visible>!Skin.HasSetting(HideFooter)</visible>
+        <control type="image">
+          <left>0</left>
+          <top>0</top>
+          <width>1824</width>
+          <height>42</height>
+          <texture border="6" colordiffuse="panel">solid-rounded.png</texture>
+        </control>
+        <control type="image">
+          <left>0</left>
+          <top>0</top>
+          <width>1824</width>
+          <height>42</height>
+          <texture border="6" colordiffuse="border">frame-border.png</texture>
+        </control>
+        <control type="label">
+          <left>20</left>
+          <top>0</top>
+          <width>1320</width>
+          <height>42</height>
+          <font>font_xs_bold</font>
+          <textcolor>text_dim</textcolor>
+          <aligny>center</aligny>
+          <label>$PARAM[hints]</label>
+        </control>
+        <control type="label">
+          <right>20</right>
+          <top>0</top>
+          <width>440</width>
+          <height>42</height>
+          <font>font_xs_bold</font>
+          <textcolor>primary</textcolor>
+          <align>right</align>
+          <aligny>center</aligny>
+          <label>ASCIIFIN//KODI $INFO[System.BuildVersionShort]</label>
+        </control>
+      </control>
+    </definition>
+  </include>
+
+  <!-- ================= TERMINAL SECTION HEADER ================= -->
+  <include name="AsciiSectionHeader">
+    <param name="left" default="0" />
+    <param name="top" default="0" />
+    <param name="width" default="1360" />
+    <param name="title" default="SECTION" />
+    <definition>
+      <control type="group">
+        <left>$PARAM[left]</left>
+        <top>$PARAM[top]</top>
+        <width>$PARAM[width]</width>
+        <height>34</height>
+        <control type="label">
+          <left>0</left>
+          <top>0</top>
+          <width>$PARAM[width]</width>
+          <height>28</height>
+          <font>font_sm_bold</font>
+          <textcolor>secondary</textcolor>
+          <aligny>center</aligny>
+          <label>[COLOR primary]> [/COLOR]$PARAM[title]</label>
+        </control>
+        <control type="image">
+          <left>0</left>
+          <top>30</top>
+          <width>$PARAM[width]</width>
+          <height>2</height>
+          <texture colordiffuse="border">white.png</texture>
+        </control>
+      </control>
+    </definition>
+  </include>
+
+  <!-- ================= PANEL & DIALOG FRAMES ================= -->
+  <include name="AsciiPanelBox">
+    <param name="width" default="400" />
+    <param name="height" default="400" />
+    <definition>
+      <control type="image">
+        <left>0</left>
+        <top>0</top>
+        <width>$PARAM[width]</width>
+        <height>$PARAM[height]</height>
+        <texture border="6" colordiffuse="panel">solid-rounded.png</texture>
+      </control>
+      <control type="image">
+        <left>0</left>
+        <top>0</top>
+        <width>$PARAM[width]</width>
+        <height>$PARAM[height]</height>
+        <texture border="6" colordiffuse="border">frame-border.png</texture>
+      </control>
+    </definition>
+  </include>
+
+  <include name="AsciiDialogScrim">
+    <control type="image">
+      <left>0</left>
+      <top>0</top>
+      <width>1920</width>
+      <height>1080</height>
+      <texture colordiffuse="scrim">white.png</texture>
+    </control>
+  </include>
+
+  <include name="AsciiDialogFrame">
+    <param name="width" default="960" />
+    <param name="height" default="520" />
+    <param name="header_label" default="" />
+    <param name="header_id" default="" />
+    <definition>
+      <!-- Outer terminal modal surface -->
+      <control type="image">
+        <left>0</left>
+        <top>0</top>
+        <width>$PARAM[width]</width>
+        <height>$PARAM[height]</height>
+        <texture border="6" colordiffuse="dialog_bg">solid-rounded.png</texture>
+      </control>
+      <!-- Glowing phosphor border -->
+      <control type="image">
+        <left>-6</left>
+        <top>-6</top>
+        <width>$PARAM[width]</width>
+        <height>$PARAM[height]</height>
+        <bordersize>-6</bordersize>
+        <texture border="12" colordiffuse="primary">frame-focus.png</texture>
+      </control>
+      <!-- Header bar background -->
+      <control type="image">
+        <left>2</left>
+        <top>2</top>
+        <width>$PARAM[width]</width>
+        <height>66</height>
+        <texture colordiffuse="surface">white.png</texture>
+      </control>
+      <!-- Top bright bar -->
+      <control type="image">
+        <left>0</left>
+        <top>0</top>
+        <width>$PARAM[width]</width>
+        <height>4</height>
+        <texture colordiffuse="primary">white.png</texture>
+      </control>
+      <!-- Header divider -->
+      <control type="image">
+        <left>0</left>
+        <top>68</top>
+        <width>$PARAM[width]</width>
+        <height>2</height>
+        <texture colordiffuse="border">white.png</texture>
+      </control>
+      <!-- Header prefix -->
+      <control type="label">
+        <left>24</left>
+        <top>4</top>
+        <width>32</width>
+        <height>64</height>
+        <font>font_lg_bold</font>
+        <textcolor>primary</textcolor>
+        <aligny>center</aligny>
+        <label>></label>
+      </control>
+      <!-- Header title label -->
+      <control type="label" id="$PARAM[header_id]">
+        <left>56</left>
+        <top>4</top>
+        <width>$PARAM[width]</width>
+        <height>64</height>
+        <font>font_md_bold</font>
+        <textcolor>secondary</textcolor>
+        <aligny>center</aligny>
+        <scroll>true</scroll>
+        <label>$PARAM[header_label]</label>
+      </control>
+    </definition>
+  </include>
+
+  <!-- ================= STANDARDIZED BUTTON TEMPLATES ================= -->
+  <include name="AsciiDialogButton">
+    <param name="id" default="" />
+    <param name="label" default="" />
+    <param name="width" default="260" />
+    <param name="height" default="58" />
+    <param name="visible" default="true" />
+    <definition>
+      <control type="button" id="$PARAM[id]">
+        <width>$PARAM[width]</width>
+        <height>$PARAM[height]</height>
+        <label>$PARAM[label]</label>
+        <font>font_body_bold</font>
+        <align>center</align>
+        <aligny>center</aligny>
+        <textoffsetx>14</textoffsetx>
+        <textcolor>text</textcolor>
+        <focusedcolor>text_ink</focusedcolor>
+        <disabledcolor>text_faint</disabledcolor>
+        <texturefocus border="6" colordiffuse="primary">solid-rounded.png</texturefocus>
+        <texturenofocus border="6" colordiffuse="border">frame-border.png</texturenofocus>
+        <visible>$PARAM[visible]</visible>
+      </control>
+    </definition>
+  </include>
+
+  <include name="AsciiSettingRow">
+    <height>60</height>
+    <font>font_body_bold</font>
+    <textcolor>text</textcolor>
+    <focusedcolor>text_ink</focusedcolor>
+    <disabledcolor>text_faint</disabledcolor>
+    <textoffsetx>22</textoffsetx>
+    <aligny>center</aligny>
+    <texturefocus border="6" colordiffuse="primary">solid-rounded.png</texturefocus>
+    <texturenofocus border="6" colordiffuse="border">frame-border.png</texturenofocus>
+  </include>
+
+  <include name="AsciiSidebarButton">
+    <width>340</width>
+    <height>54</height>
+    <font>font_sm_bold</font>
+    <textcolor>text</textcolor>
+    <focusedcolor>text_ink</focusedcolor>
+    <disabledcolor>text_faint</disabledcolor>
+    <textoffsetx>18</textoffsetx>
+    <align>left</align>
+    <aligny>center</aligny>
+    <texturefocus border="6" colordiffuse="primary">solid-rounded.png</texturefocus>
+    <texturenofocus border="6" colordiffuse="border">frame-border.png</texturenofocus>
+  </include>
+
+  <!-- ================= MEDIA WINDOW SLIDE-OUT SIDEBAR ================= -->
+  <include name="AsciiMediaSidebar">
+    <param name="content_id" default="50" />
+    <definition>
+      <control type="group">
+        <left>0</left>
+        <top>0</top>
+        <width>400</width>
+        <height>1080</height>
+        <animation effect="slide" start="-410,0" end="0,0" time="180" tween="cubic" easing="out" condition="ControlGroup(9000).HasFocus()">Conditional</animation>
+        <visible>ControlGroup(9000).HasFocus()</visible>
+        <!-- Dim rest of screen -->
+        <control type="image">
+          <left>400</left>
+          <top>0</top>
+          <width>1520</width>
+          <height>1080</height>
+          <texture colordiffuse="AA020503">white.png</texture>
+        </control>
+        <!-- Sidebar surface -->
+        <control type="image">
+          <left>0</left>
+          <top>0</top>
+          <width>400</width>
+          <height>1080</height>
+          <texture colordiffuse="dialog_bg">white.png</texture>
+        </control>
+        <control type="image">
+          <left>398</left>
+          <top>0</top>
+          <width>3</width>
+          <height>1080</height>
+          <texture colordiffuse="primary">white.png</texture>
+        </control>
+        <control type="label">
+          <left>28</left>
+          <top>40</top>
+          <width>344</width>
+          <height>42</height>
+          <font>font_md_bold</font>
+          <textcolor>secondary</textcolor>
+          <label>[COLOR primary]> [/COLOR]$LOCALIZE[31016]</label>
+        </control>
+        <control type="image">
+          <left>28</left>
+          <top>88</top>
+          <width>344</width>
+          <height>2</height>
+          <texture colordiffuse="border">white.png</texture>
+        </control>
+        <control type="grouplist" id="9000">
+          <left>28</left>
+          <top>110</top>
+          <width>344</width>
+          <height>860</height>
+          <itemgap>10</itemgap>
+          <onright>$PARAM[content_id]</onright>
+          <onback>$PARAM[content_id]</onback>
+          <onup>9000</onup>
+          <ondown>9000</ondown>
+          <control type="button" id="2">
+            <description>Viewtype</description>
+            <include>AsciiSidebarButton</include>
+            <label>[ $LOCALIZE[100] ]</label>
+          </control>
+          <control type="button" id="3">
+            <description>Sort by</description>
+            <include>AsciiSidebarButton</include>
+            <label>[ $LOCALIZE[103] ]</label>
+          </control>
+          <control type="togglebutton" id="4">
+            <description>Sort direction</description>
+            <include>AsciiSidebarButton</include>
+            <label>[ $LOCALIZE[584] ]</label>
+            <altlabel>[ $LOCALIZE[585] ]</altlabel>
+          </control>
+          <control type="edit" id="19">
+            <description>Filter</description>
+            <include>AsciiSidebarButton</include>
+            <label>[ $LOCALIZE[587] ]</label>
+          </control>
+          <control type="button" id="8">
+            <description>Search</description>
+            <include>AsciiSidebarButton</include>
+            <label>[ $LOCALIZE[137] ]</label>
+          </control>
+          <control type="radiobutton" id="14">
+            <description>Hide Watched</description>
+            <include>AsciiSidebarButton</include>
+            <label>$LOCALIZE[20367]</label>
+            <visible>Window.IsActive(videos)</visible>
+          </control>
+          <control type="button" id="20">
+            <description>Update Library</description>
+            <include>AsciiSidebarButton</include>
+            <label>[ $LOCALIZE[653] ]</label>
+            <visible>Window.IsActive(videos) | Window.IsActive(music)</visible>
+          </control>
+          <control type="button" id="22">
+            <description>Now Playing</description>
+            <include>AsciiSidebarButton</include>
+            <label>[ $LOCALIZE[31017] ]</label>
+            <onclick>ActivateWindow(fullscreenvideo)</onclick>
+            <visible>Player.HasVideo</visible>
+          </control>
+          <control type="button" id="23">
+            <description>Now Playing Music</description>
+            <include>AsciiSidebarButton</include>
+            <label>[ $LOCALIZE[31017] ]</label>
+            <onclick>ActivateWindow(visualisation)</onclick>
+            <visible>Player.HasAudio</visible>
+          </control>
+          <control type="button" id="24">
+            <description>Home</description>
+            <include>AsciiSidebarButton</include>
+            <label>[ $LOCALIZE[10000] ]</label>
+            <onclick>ActivateWindow(Home)</onclick>
+          </control>
+        </control>
+      </control>
+    </definition>
+  </include>
+
+  <!-- ================= COMPACT HOME WIDGET CARD TEMPLATES ================= -->
+  <include name="AsciiPosterCardItem">
+    <control type="group">
+      <left>6</left>
+      <top>6</top>
+      <width>206</width>
+      <height>338</height>
+      <control type="image">
+        <left>0</left>
+        <top>0</top>
+        <width>206</width>
+        <height>338</height>
+        <texture border="6" colordiffuse="panel">solid-rounded.png</texture>
+      </control>
+      <control type="image">
+        <left>0</left>
+        <top>0</top>
+        <width>206</width>
+        <height>338</height>
+        <texture border="6" colordiffuse="border">frame-border.png</texture>
+      </control>
+      <!-- Mini terminal titlebar -->
+      <control type="image">
+        <left>2</left>
+        <top>2</top>
+        <width>202</width>
+        <height>26</height>
+        <texture colordiffuse="canvas">white.png</texture>
+      </control>
+      <control type="label">
+        <left>8</left>
+        <top>2</top>
+        <width>80</width>
+        <height>26</height>
+        <font>font_xs_bold</font>
+        <textcolor>text_faint</textcolor>
+        <label>·</label>
+      </control>
+      <control type="label">
+        <right>8</right>
+        <top>2</top>
+        <width>130</width>
+        <height>26</height>
+        <font>font_xs_bold</font>
+        <textcolor>secondary</textcolor>
+        <align>right</align>
+        <label>$VAR[ItemBadgeVar]</label>
+      </control>
+      <!-- Poster artwork -->
+      <control type="image">
+        <left>4</left>
+        <top>30</top>
+        <width>198</width>
+        <height>246</height>
+        <aspectratio>scale</aspectratio>
+        <texture fallback="icons/default-art.png" background="true">$VAR[PosterArtVar]</texture>
+      </control>
+      <!-- Title & subtitle -->
+      <control type="label">
+        <left>8</left>
+        <top>280</top>
+        <width>190</width>
+        <height>28</height>
+        <font>font_xs_bold</font>
+        <textcolor>text</textcolor>
+        <label>$INFO[ListItem.Label]</label>
+      </control>
+      <control type="label">
+        <left>8</left>
+        <top>308</top>
+        <width>190</width>
+        <height>24</height>
+        <font>font_xs</font>
+        <textcolor>text_dim</textcolor>
+        <label>$VAR[ItemSubtitleVar]</label>
+      </control>
+    </control>
+  </include>
+
+  <include name="AsciiPosterCardFocus">
+    <control type="group">
+      <left>6</left>
+      <top>6</top>
+      <width>206</width>
+      <height>338</height>
+      <control type="image">
+        <left>0</left>
+        <top>0</top>
+        <width>206</width>
+        <height>338</height>
+        <texture border="6" colordiffuse="panel">solid-rounded.png</texture>
+        <visible>!ControlGroup(9100).HasFocus()</visible>
+      </control>
+      <control type="image">
+        <left>0</left>
+        <top>0</top>
+        <width>206</width>
+        <height>338</height>
+        <texture border="6" colordiffuse="border">frame-border.png</texture>
+        <visible>!ControlGroup(9100).HasFocus()</visible>
+      </control>
+      <control type="image">
+        <left>0</left>
+        <top>0</top>
+        <width>206</width>
+        <height>338</height>
+        <texture border="6" colordiffuse="surface">solid-rounded.png</texture>
+        <visible>ControlGroup(9100).HasFocus()</visible>
+      </control>
+      <!-- Mini titlebar: dim when workspace unfocused, glowing inverted when focused -->
+      <control type="image">
+        <left>2</left>
+        <top>2</top>
+        <width>202</width>
+        <height>26</height>
+        <texture colordiffuse="canvas">white.png</texture>
+        <visible>!ControlGroup(9100).HasFocus()</visible>
+      </control>
+      <control type="image">
+        <left>2</left>
+        <top>2</top>
+        <width>202</width>
+        <height>28</height>
+        <texture colordiffuse="primary">white.png</texture>
+        <visible>ControlGroup(9100).HasFocus()</visible>
+      </control>
+      <control type="label">
+        <left>8</left>
+        <top>2</top>
+        <width>96</width>
+        <height>28</height>
+        <font>font_xs_bold</font>
+        <textcolor>text_ink</textcolor>
+        <label>▶ OPEN</label>
+        <visible>ControlGroup(9100).HasFocus()</visible>
+      </control>
+      <control type="label">
+        <left>8</left>
+        <top>2</top>
+        <width>80</width>
+        <height>26</height>
+        <font>font_xs_bold</font>
+        <textcolor>text_faint</textcolor>
+        <label>·</label>
+        <visible>!ControlGroup(9100).HasFocus()</visible>
+      </control>
+      <control type="label">
+        <right>8</right>
+        <top>2</top>
+        <width>112</width>
+        <height>28</height>
+        <font>font_xs_bold</font>
+        <textcolor>text_ink</textcolor>
+        <align>right</align>
+        <label>$VAR[ItemBadgeVar]</label>
+        <visible>ControlGroup(9100).HasFocus()</visible>
+      </control>
+      <control type="label">
+        <right>8</right>
+        <top>2</top>
+        <width>130</width>
+        <height>26</height>
+        <font>font_xs_bold</font>
+        <textcolor>secondary</textcolor>
+        <align>right</align>
+        <label>$VAR[ItemBadgeVar]</label>
+        <visible>!ControlGroup(9100).HasFocus()</visible>
+      </control>
+      <!-- Poster artwork -->
+      <control type="image">
+        <left>4</left>
+        <top>30</top>
+        <width>198</width>
+        <height>246</height>
+        <aspectratio>scale</aspectratio>
+        <texture fallback="icons/default-art.png" background="true">$VAR[PosterArtVar]</texture>
+      </control>
+      <!-- Focused / idle title -->
+      <control type="label">
+        <left>8</left>
+        <top>280</top>
+        <width>190</width>
+        <height>28</height>
+        <font>font_xs_bold</font>
+        <textcolor>primary</textcolor>
+        <scroll>true</scroll>
+        <label>$INFO[ListItem.Label]</label>
+        <visible>ControlGroup(9100).HasFocus()</visible>
+      </control>
+      <control type="label">
+        <left>8</left>
+        <top>280</top>
+        <width>190</width>
+        <height>28</height>
+        <font>font_xs_bold</font>
+        <textcolor>text</textcolor>
+        <label>$INFO[ListItem.Label]</label>
+        <visible>!ControlGroup(9100).HasFocus()</visible>
+      </control>
+      <control type="label">
+        <left>8</left>
+        <top>308</top>
+        <width>190</width>
+        <height>24</height>
+        <font>font_xs</font>
+        <textcolor>secondary</textcolor>
+        <label>$VAR[ItemSubtitleVar]</label>
+        <visible>ControlGroup(9100).HasFocus()</visible>
+      </control>
+      <control type="label">
+        <left>8</left>
+        <top>308</top>
+        <width>190</width>
+        <height>24</height>
+        <font>font_xs</font>
+        <textcolor>text_dim</textcolor>
+        <label>$VAR[ItemSubtitleVar]</label>
+        <visible>!ControlGroup(9100).HasFocus()</visible>
+      </control>
+      <!-- Glowing phosphor border only when workspace focused -->
+      <control type="image">
+        <left>-6</left>
+        <top>-6</top>
+        <width>218</width>
+        <height>350</height>
+        <texture border="12" colordiffuse="primary">frame-focus.png</texture>
+        <visible>ControlGroup(9100).HasFocus()</visible>
+      </control>
+    </control>
+  </include>
+
+  <include name="AsciiWideCardItem">
+    <control type="group">
+      <left>6</left>
+      <top>6</top>
+      <width>316</width>
+      <height>244</height>
+      <control type="image">
+        <left>0</left>
+        <top>0</top>
+        <width>316</width>
+        <height>244</height>
+        <texture border="6" colordiffuse="panel">solid-rounded.png</texture>
+      </control>
+      <control type="image">
+        <left>0</left>
+        <top>0</top>
+        <width>316</width>
+        <height>244</height>
+        <texture border="6" colordiffuse="border">frame-border.png</texture>
+      </control>
+      <control type="image">
+        <left>2</left>
+        <top>2</top>
+        <width>312</width>
+        <height>26</height>
+        <texture colordiffuse="canvas">white.png</texture>
+      </control>
+      <control type="label">
+        <left>10</left>
+        <top>2</top>
+        <width>90</width>
+        <height>26</height>
+        <font>font_xs_bold</font>
+        <textcolor>text_faint</textcolor>
+        <label>·</label>
+      </control>
+      <control type="label">
+        <right>10</right>
+        <top>2</top>
+        <width>200</width>
+        <height>26</height>
+        <font>font_xs_bold</font>
+        <textcolor>secondary</textcolor>
+        <align>right</align>
+        <label>$VAR[ItemBadgeVar]</label>
+      </control>
+      <control type="image">
+        <left>4</left>
+        <top>30</top>
+        <width>308</width>
+        <height>156</height>
+        <aspectratio>keep</aspectratio>
+        <texture fallback="icons/default-art.png" background="true">$VAR[LandscapeArtVar]</texture>
+      </control>
+      <control type="label">
+        <left>10</left>
+        <top>190</top>
+        <width>296</width>
+        <height>26</height>
+        <font>font_xs_bold</font>
+        <textcolor>text</textcolor>
+        <label>$INFO[ListItem.Label]</label>
+      </control>
+      <control type="label">
+        <left>10</left>
+        <top>216</top>
+        <width>296</width>
+        <height>22</height>
+        <font>font_xs</font>
+        <textcolor>text_dim</textcolor>
+        <label>$VAR[ItemSubtitleVar]</label>
+      </control>
+    </control>
+  </include>
+
+  <include name="AsciiWideCardFocus">
+    <control type="group">
+      <left>6</left>
+      <top>6</top>
+      <width>316</width>
+      <height>244</height>
+      <control type="image">
+        <left>0</left>
+        <top>0</top>
+        <width>316</width>
+        <height>244</height>
+        <texture border="6" colordiffuse="panel">solid-rounded.png</texture>
+        <visible>!ControlGroup(9100).HasFocus()</visible>
+      </control>
+      <control type="image">
+        <left>0</left>
+        <top>0</top>
+        <width>316</width>
+        <height>244</height>
+        <texture border="6" colordiffuse="border">frame-border.png</texture>
+        <visible>!ControlGroup(9100).HasFocus()</visible>
+      </control>
+      <control type="image">
+        <left>0</left>
+        <top>0</top>
+        <width>316</width>
+        <height>244</height>
+        <texture border="6" colordiffuse="surface">solid-rounded.png</texture>
+        <visible>ControlGroup(9100).HasFocus()</visible>
+      </control>
+      <control type="image">
+        <left>2</left>
+        <top>2</top>
+        <width>312</width>
+        <height>26</height>
+        <texture colordiffuse="canvas">white.png</texture>
+        <visible>!ControlGroup(9100).HasFocus()</visible>
+      </control>
+      <control type="image">
+        <left>2</left>
+        <top>2</top>
+        <width>312</width>
+        <height>28</height>
+        <texture colordiffuse="primary">white.png</texture>
+        <visible>ControlGroup(9100).HasFocus()</visible>
+      </control>
+      <control type="label">
+        <left>10</left>
+        <top>2</top>
+        <width>120</width>
+        <height>28</height>
+        <font>font_xs_bold</font>
+        <textcolor>text_ink</textcolor>
+        <label>▶ LAUNCH</label>
+        <visible>ControlGroup(9100).HasFocus()</visible>
+      </control>
+      <control type="label">
+        <left>10</left>
+        <top>2</top>
+        <width>90</width>
+        <height>26</height>
+        <font>font_xs_bold</font>
+        <textcolor>text_faint</textcolor>
+        <label>·</label>
+        <visible>!ControlGroup(9100).HasFocus()</visible>
+      </control>
+      <control type="label">
+        <right>10</right>
+        <top>2</top>
+        <width>176</width>
+        <height>28</height>
+        <font>font_xs_bold</font>
+        <textcolor>text_ink</textcolor>
+        <align>right</align>
+        <label>$VAR[ItemBadgeVar]</label>
+        <visible>ControlGroup(9100).HasFocus()</visible>
+      </control>
+      <control type="label">
+        <right>10</right>
+        <top>2</top>
+        <width>200</width>
+        <height>26</height>
+        <font>font_xs_bold</font>
+        <textcolor>secondary</textcolor>
+        <align>right</align>
+        <label>$VAR[ItemBadgeVar]</label>
+        <visible>!ControlGroup(9100).HasFocus()</visible>
+      </control>
+      <control type="image">
+        <left>4</left>
+        <top>30</top>
+        <width>308</width>
+        <height>156</height>
+        <aspectratio>keep</aspectratio>
+        <texture fallback="icons/default-art.png" background="true">$VAR[LandscapeArtVar]</texture>
+      </control>
+      <control type="label">
+        <left>10</left>
+        <top>190</top>
+        <width>296</width>
+        <height>26</height>
+        <font>font_xs_bold</font>
+        <textcolor>primary</textcolor>
+        <scroll>true</scroll>
+        <label>$INFO[ListItem.Label]</label>
+        <visible>ControlGroup(9100).HasFocus()</visible>
+      </control>
+      <control type="label">
+        <left>10</left>
+        <top>190</top>
+        <width>296</width>
+        <height>26</height>
+        <font>font_xs_bold</font>
+        <textcolor>text</textcolor>
+        <label>$INFO[ListItem.Label]</label>
+        <visible>!ControlGroup(9100).HasFocus()</visible>
+      </control>
+      <control type="label">
+        <left>10</left>
+        <top>216</top>
+        <width>296</width>
+        <height>22</height>
+        <font>font_xs</font>
+        <textcolor>secondary</textcolor>
+        <label>$VAR[ItemSubtitleVar]</label>
+        <visible>ControlGroup(9100).HasFocus()</visible>
+      </control>
+      <control type="label">
+        <left>10</left>
+        <top>216</top>
+        <width>296</width>
+        <height>22</height>
+        <font>font_xs</font>
+        <textcolor>text_dim</textcolor>
+        <label>$VAR[ItemSubtitleVar]</label>
+        <visible>!ControlGroup(9100).HasFocus()</visible>
+      </control>
+      <control type="image">
+        <left>-6</left>
+        <top>-6</top>
+        <width>328</width>
+        <height>256</height>
+        <texture border="12" colordiffuse="primary">frame-focus.png</texture>
+        <visible>ControlGroup(9100).HasFocus()</visible>
+      </control>
+    </control>
+  </include>
+</includes>

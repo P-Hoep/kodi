@@ -1,0 +1,972 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<window>
+  <defaultcontrol always="true">2</defaultcontrol>
+  <backgroundcolor>canvas</backgroundcolor>
+  <menucontrol>9000</menucontrol>
+  <controls>
+    <include>AsciiCanvas</include>
+
+    <include content="AsciiHeader">
+      <param name="section" value="WEATHER // FORECAST" />
+      <param name="subtitle" value="$INFO[Weather.Location]  •  $INFO[Weather.Temperature]  •  $INFO[Weather.Conditions]" />
+    </include>
+
+    <!-- ================= MAIN CRT WEATHER READOUT ================= -->
+    <control type="group">
+      <left>48</left>
+      <top>152</top>
+      <width>1380</width>
+      <height>854</height>
+      <include content="AsciiPanelBox">
+        <param name="width" value="1380" />
+        <param name="height" value="854" />
+      </include>
+
+      <control type="label">
+        <left>22</left>
+        <top>14</top>
+        <width>800</width>
+        <height>32</height>
+        <font>font_sm_bold</font>
+        <textcolor>secondary</textcolor>
+        <label>[COLOR primary]> [/COLOR]CURRENT CONDITIONS</label>
+      </control>
+      <control type="label" id="11">
+        <right>22</right>
+        <top>14</top>
+        <width>480</width>
+        <height>32</height>
+        <font>font_sm_bold</font>
+        <textcolor>accent</textcolor>
+        <align>right</align>
+        <label>$INFO[Window(Weather).Property(Updated)]</label>
+      </control>
+      <control type="image">
+        <left>22</left>
+        <top>50</top>
+        <width>1336</width>
+        <height>2</height>
+        <texture colordiffuse="border">white.png</texture>
+      </control>
+
+      <!-- Big temperature readout -->
+      <control type="label">
+        <left>34</left>
+        <top>72</top>
+        <width>560</width>
+        <height>132</height>
+        <font>font_clock</font>
+        <textcolor>primary</textcolor>
+        <align>left</align>
+        <aligny>center</aligny>
+        <label>$INFO[Weather.Temperature]</label>
+      </control>
+      <control type="label">
+        <left>38</left>
+        <top>204</top>
+        <width>580</width>
+        <height>48</height>
+        <font>font_lg</font>
+        <textcolor>secondary</textcolor>
+        <align>left</align>
+        <aligny>center</aligny>
+        <label>$INFO[Weather.Conditions]</label>
+      </control>
+      <control type="label">
+        <left>38</left>
+        <top>252</top>
+        <width>580</width>
+        <height>38</height>
+        <font>font_md_bold</font>
+        <textcolor>text</textcolor>
+        <align>left</align>
+        <aligny>center</aligny>
+        <label>[COLOR text_dim]LOCATION[/COLOR]  $INFO[Weather.Location]</label>
+      </control>
+
+      <!-- Vertical terminal divider -->
+      <control type="image">
+        <left>640</left>
+        <top>76</top>
+        <width>2</width>
+        <height>232</height>
+        <texture colordiffuse="border">white.png</texture>
+      </control>
+
+      <!-- Current condition metrics: column 1 -->
+      <control type="label" id="223">
+        <left>670</left>
+        <top>82</top>
+        <width>320</width>
+        <height>24</height>
+        <font>font_xs_bold</font>
+        <textcolor>text_dim</textcolor>
+        <label>$LOCALIZE[401]</label>
+      </control>
+      <control type="label">
+        <left>670</left>
+        <top>108</top>
+        <width>320</width>
+        <height>34</height>
+        <font>font_md_bold</font>
+        <textcolor>text</textcolor>
+        <label>$INFO[Weather.Temperature]</label>
+      </control>
+      <control type="label" id="225">
+        <left>670</left>
+        <top>154</top>
+        <width>320</width>
+        <height>24</height>
+        <font>font_xs_bold</font>
+        <textcolor>text_dim</textcolor>
+        <label>$LOCALIZE[403]</label>
+      </control>
+      <control type="label">
+        <left>670</left>
+        <top>180</top>
+        <width>320</width>
+        <height>34</height>
+        <font>font_md_bold</font>
+        <textcolor>text</textcolor>
+        <label>$INFO[Window(Weather).Property(Current.UVIndex)]</label>
+      </control>
+      <control type="label" id="227">
+        <left>670</left>
+        <top>226</top>
+        <width>320</width>
+        <height>24</height>
+        <font>font_xs_bold</font>
+        <textcolor>text_dim</textcolor>
+        <label>$LOCALIZE[405]</label>
+      </control>
+      <control type="label">
+        <left>670</left>
+        <top>252</top>
+        <width>320</width>
+        <height>34</height>
+        <font>font_md_bold</font>
+        <textcolor>text</textcolor>
+        <label>$INFO[Window(Weather).Property(Current.DewPoint)]$INFO[System.TemperatureUnits]</label>
+      </control>
+
+      <!-- Current condition metrics: column 2 -->
+      <control type="label" id="224">
+        <left>1030</left>
+        <top>82</top>
+        <width>306</width>
+        <height>24</height>
+        <font>font_xs_bold</font>
+        <textcolor>text_dim</textcolor>
+        <label>$LOCALIZE[402]</label>
+      </control>
+      <control type="label">
+        <left>1030</left>
+        <top>108</top>
+        <width>306</width>
+        <height>34</height>
+        <font>font_md_bold</font>
+        <textcolor>text</textcolor>
+        <label>$INFO[Window(Weather).Property(Current.FeelsLike)]$INFO[System.TemperatureUnits]</label>
+      </control>
+      <control type="label" id="226">
+        <left>1030</left>
+        <top>154</top>
+        <width>306</width>
+        <height>24</height>
+        <font>font_xs_bold</font>
+        <textcolor>text_dim</textcolor>
+        <label>$LOCALIZE[404]</label>
+      </control>
+      <control type="label">
+        <left>1030</left>
+        <top>180</top>
+        <width>306</width>
+        <height>34</height>
+        <font>font_md_bold</font>
+        <textcolor>text</textcolor>
+        <label>$INFO[Window(Weather).Property(Current.Wind)]</label>
+      </control>
+      <control type="label" id="228">
+        <left>1030</left>
+        <top>226</top>
+        <width>306</width>
+        <height>24</height>
+        <font>font_xs_bold</font>
+        <textcolor>text_dim</textcolor>
+        <label>$LOCALIZE[406]</label>
+      </control>
+      <control type="label">
+        <left>1030</left>
+        <top>252</top>
+        <width>306</width>
+        <height>34</height>
+        <font>font_md_bold</font>
+        <textcolor>text</textcolor>
+        <label>$INFO[Window(Weather).Property(Current.Humidity)]</label>
+      </control>
+
+      <control type="image">
+        <left>22</left>
+        <top>326</top>
+        <width>1336</width>
+        <height>2</height>
+        <texture colordiffuse="border">white.png</texture>
+      </control>
+
+      <!-- Forecast heading -->
+      <control type="label">
+        <left>22</left>
+        <top>340</top>
+        <width>800</width>
+        <height>32</height>
+        <font>font_sm_bold</font>
+        <textcolor>secondary</textcolor>
+        <label>[COLOR primary]> [/COLOR]5-DAY FORECAST</label>
+      </control>
+      <control type="label">
+        <right>22</right>
+        <top>340</top>
+        <width>420</width>
+        <height>32</height>
+        <font>font_sm_bold</font>
+        <textcolor>text_dim</textcolor>
+        <align>right</align>
+        <label>[ DAY 0 - DAY 4 ]</label>
+      </control>
+      <control type="image">
+        <left>22</left>
+        <top>376</top>
+        <width>1336</width>
+        <height>2</height>
+        <texture colordiffuse="border">white.png</texture>
+      </control>
+
+      <!-- DAY 0 -->
+      <control type="group">
+        <left>22</left>
+        <top>392</top>
+        <width>256</width>
+        <height>436</height>
+        <include content="AsciiPanelBox">
+          <param name="width" value="256" />
+          <param name="height" value="436" />
+        </include>
+        <control type="label">
+          <left>16</left>
+          <top>14</top>
+          <width>224</width>
+          <height>34</height>
+          <font>font_md_bold</font>
+          <textcolor>primary</textcolor>
+          <scroll>true</scroll>
+          <label>$INFO[Window(Weather).Property(Day0.Title)]</label>
+        </control>
+        <control type="label">
+          <left>16</left>
+          <top>48</top>
+          <width>224</width>
+          <height>24</height>
+          <font>font_xs_bold</font>
+          <textcolor>text_dim</textcolor>
+          <label>$INFO[Window(Weather).Property(Day0.ShortDate)]</label>
+        </control>
+        <control type="image">
+          <left>16</left>
+          <top>82</top>
+          <width>224</width>
+          <height>2</height>
+          <texture colordiffuse="border">white.png</texture>
+        </control>
+        <control type="label">
+          <left>16</left>
+          <top>94</top>
+          <width>224</width>
+          <height>22</height>
+          <font>font_xs_bold</font>
+          <textcolor>text_dim</textcolor>
+          <label>[COLOR primary]> [/COLOR]OUTLOOK</label>
+        </control>
+        <control type="textbox">
+          <left>16</left>
+          <top>120</top>
+          <width>224</width>
+          <height>160</height>
+          <font>font_sm</font>
+          <textcolor>text</textcolor>
+          <scroll>false</scroll>
+          <label>$INFO[Window(Weather).Property(Day0.Outlook)]</label>
+        </control>
+        <control type="image">
+          <left>16</left>
+          <top>292</top>
+          <width>224</width>
+          <height>2</height>
+          <texture colordiffuse="border">white.png</texture>
+        </control>
+        <control type="label">
+          <left>16</left>
+          <top>304</top>
+          <width>96</width>
+          <height>28</height>
+          <font>font_xs_bold</font>
+          <textcolor>text_dim</textcolor>
+          <aligny>center</aligny>
+          <label>HIGH</label>
+        </control>
+        <control type="label">
+          <right>16</right>
+          <top>304</top>
+          <width>144</width>
+          <height>28</height>
+          <font>font_sm_bold</font>
+          <textcolor>accent</textcolor>
+          <align>right</align>
+          <aligny>center</aligny>
+          <label>$INFO[Window(Weather).Property(Day0.HighTemp)]$INFO[System.TemperatureUnits]</label>
+        </control>
+        <control type="label">
+          <left>16</left>
+          <top>336</top>
+          <width>96</width>
+          <height>28</height>
+          <font>font_xs_bold</font>
+          <textcolor>text_dim</textcolor>
+          <aligny>center</aligny>
+          <label>LOW</label>
+        </control>
+        <control type="label">
+          <right>16</right>
+          <top>336</top>
+          <width>144</width>
+          <height>28</height>
+          <font>font_sm_bold</font>
+          <textcolor>secondary</textcolor>
+          <align>right</align>
+          <aligny>center</aligny>
+          <label>$INFO[Window(Weather).Property(Day0.LowTemp)]$INFO[System.TemperatureUnits]</label>
+        </control>
+        <control type="image">
+          <left>16</left>
+          <top>374</top>
+          <width>224</width>
+          <height>2</height>
+          <texture colordiffuse="border">white.png</texture>
+        </control>
+        <control type="label">
+          <left>16</left>
+          <top>386</top>
+          <width>224</width>
+          <height>26</height>
+          <font>font_xs_bold</font>
+          <textcolor>text_faint</textcolor>
+          <label>[ DAY 0 ]</label>
+        </control>
+      </control>
+
+      <!-- DAY 1 -->
+      <control type="group">
+        <left>292</left>
+        <top>392</top>
+        <width>256</width>
+        <height>436</height>
+        <include content="AsciiPanelBox">
+          <param name="width" value="256" />
+          <param name="height" value="436" />
+        </include>
+        <control type="label">
+          <left>16</left>
+          <top>14</top>
+          <width>224</width>
+          <height>34</height>
+          <font>font_md_bold</font>
+          <textcolor>primary</textcolor>
+          <scroll>true</scroll>
+          <label>$INFO[Window(Weather).Property(Day1.Title)]</label>
+        </control>
+        <control type="label">
+          <left>16</left>
+          <top>48</top>
+          <width>224</width>
+          <height>24</height>
+          <font>font_xs_bold</font>
+          <textcolor>text_dim</textcolor>
+          <label>$INFO[Window(Weather).Property(Day1.ShortDate)]</label>
+        </control>
+        <control type="image">
+          <left>16</left>
+          <top>82</top>
+          <width>224</width>
+          <height>2</height>
+          <texture colordiffuse="border">white.png</texture>
+        </control>
+        <control type="label">
+          <left>16</left>
+          <top>94</top>
+          <width>224</width>
+          <height>22</height>
+          <font>font_xs_bold</font>
+          <textcolor>text_dim</textcolor>
+          <label>[COLOR primary]> [/COLOR]OUTLOOK</label>
+        </control>
+        <control type="textbox">
+          <left>16</left>
+          <top>120</top>
+          <width>224</width>
+          <height>160</height>
+          <font>font_sm</font>
+          <textcolor>text</textcolor>
+          <scroll>false</scroll>
+          <label>$INFO[Window(Weather).Property(Day1.Outlook)]</label>
+        </control>
+        <control type="image">
+          <left>16</left>
+          <top>292</top>
+          <width>224</width>
+          <height>2</height>
+          <texture colordiffuse="border">white.png</texture>
+        </control>
+        <control type="label">
+          <left>16</left>
+          <top>304</top>
+          <width>96</width>
+          <height>28</height>
+          <font>font_xs_bold</font>
+          <textcolor>text_dim</textcolor>
+          <aligny>center</aligny>
+          <label>HIGH</label>
+        </control>
+        <control type="label">
+          <right>16</right>
+          <top>304</top>
+          <width>144</width>
+          <height>28</height>
+          <font>font_sm_bold</font>
+          <textcolor>accent</textcolor>
+          <align>right</align>
+          <aligny>center</aligny>
+          <label>$INFO[Window(Weather).Property(Day1.HighTemp)]$INFO[System.TemperatureUnits]</label>
+        </control>
+        <control type="label">
+          <left>16</left>
+          <top>336</top>
+          <width>96</width>
+          <height>28</height>
+          <font>font_xs_bold</font>
+          <textcolor>text_dim</textcolor>
+          <aligny>center</aligny>
+          <label>LOW</label>
+        </control>
+        <control type="label">
+          <right>16</right>
+          <top>336</top>
+          <width>144</width>
+          <height>28</height>
+          <font>font_sm_bold</font>
+          <textcolor>secondary</textcolor>
+          <align>right</align>
+          <aligny>center</aligny>
+          <label>$INFO[Window(Weather).Property(Day1.LowTemp)]$INFO[System.TemperatureUnits]</label>
+        </control>
+        <control type="image">
+          <left>16</left>
+          <top>374</top>
+          <width>224</width>
+          <height>2</height>
+          <texture colordiffuse="border">white.png</texture>
+        </control>
+        <control type="label">
+          <left>16</left>
+          <top>386</top>
+          <width>224</width>
+          <height>26</height>
+          <font>font_xs_bold</font>
+          <textcolor>text_faint</textcolor>
+          <label>[ DAY 1 ]</label>
+        </control>
+      </control>
+
+      <!-- DAY 2 -->
+      <control type="group">
+        <left>562</left>
+        <top>392</top>
+        <width>256</width>
+        <height>436</height>
+        <include content="AsciiPanelBox">
+          <param name="width" value="256" />
+          <param name="height" value="436" />
+        </include>
+        <control type="label">
+          <left>16</left>
+          <top>14</top>
+          <width>224</width>
+          <height>34</height>
+          <font>font_md_bold</font>
+          <textcolor>primary</textcolor>
+          <scroll>true</scroll>
+          <label>$INFO[Window(Weather).Property(Day2.Title)]</label>
+        </control>
+        <control type="label">
+          <left>16</left>
+          <top>48</top>
+          <width>224</width>
+          <height>24</height>
+          <font>font_xs_bold</font>
+          <textcolor>text_dim</textcolor>
+          <label>$INFO[Window(Weather).Property(Day2.ShortDate)]</label>
+        </control>
+        <control type="image">
+          <left>16</left>
+          <top>82</top>
+          <width>224</width>
+          <height>2</height>
+          <texture colordiffuse="border">white.png</texture>
+        </control>
+        <control type="label">
+          <left>16</left>
+          <top>94</top>
+          <width>224</width>
+          <height>22</height>
+          <font>font_xs_bold</font>
+          <textcolor>text_dim</textcolor>
+          <label>[COLOR primary]> [/COLOR]OUTLOOK</label>
+        </control>
+        <control type="textbox">
+          <left>16</left>
+          <top>120</top>
+          <width>224</width>
+          <height>160</height>
+          <font>font_sm</font>
+          <textcolor>text</textcolor>
+          <scroll>false</scroll>
+          <label>$INFO[Window(Weather).Property(Day2.Outlook)]</label>
+        </control>
+        <control type="image">
+          <left>16</left>
+          <top>292</top>
+          <width>224</width>
+          <height>2</height>
+          <texture colordiffuse="border">white.png</texture>
+        </control>
+        <control type="label">
+          <left>16</left>
+          <top>304</top>
+          <width>96</width>
+          <height>28</height>
+          <font>font_xs_bold</font>
+          <textcolor>text_dim</textcolor>
+          <aligny>center</aligny>
+          <label>HIGH</label>
+        </control>
+        <control type="label">
+          <right>16</right>
+          <top>304</top>
+          <width>144</width>
+          <height>28</height>
+          <font>font_sm_bold</font>
+          <textcolor>accent</textcolor>
+          <align>right</align>
+          <aligny>center</aligny>
+          <label>$INFO[Window(Weather).Property(Day2.HighTemp)]$INFO[System.TemperatureUnits]</label>
+        </control>
+        <control type="label">
+          <left>16</left>
+          <top>336</top>
+          <width>96</width>
+          <height>28</height>
+          <font>font_xs_bold</font>
+          <textcolor>text_dim</textcolor>
+          <aligny>center</aligny>
+          <label>LOW</label>
+        </control>
+        <control type="label">
+          <right>16</right>
+          <top>336</top>
+          <width>144</width>
+          <height>28</height>
+          <font>font_sm_bold</font>
+          <textcolor>secondary</textcolor>
+          <align>right</align>
+          <aligny>center</aligny>
+          <label>$INFO[Window(Weather).Property(Day2.LowTemp)]$INFO[System.TemperatureUnits]</label>
+        </control>
+        <control type="image">
+          <left>16</left>
+          <top>374</top>
+          <width>224</width>
+          <height>2</height>
+          <texture colordiffuse="border">white.png</texture>
+        </control>
+        <control type="label">
+          <left>16</left>
+          <top>386</top>
+          <width>224</width>
+          <height>26</height>
+          <font>font_xs_bold</font>
+          <textcolor>text_faint</textcolor>
+          <label>[ DAY 2 ]</label>
+        </control>
+      </control>
+
+      <!-- DAY 3 -->
+      <control type="group">
+        <left>832</left>
+        <top>392</top>
+        <width>256</width>
+        <height>436</height>
+        <include content="AsciiPanelBox">
+          <param name="width" value="256" />
+          <param name="height" value="436" />
+        </include>
+        <control type="label">
+          <left>16</left>
+          <top>14</top>
+          <width>224</width>
+          <height>34</height>
+          <font>font_md_bold</font>
+          <textcolor>primary</textcolor>
+          <scroll>true</scroll>
+          <label>$INFO[Window(Weather).Property(Day3.Title)]</label>
+        </control>
+        <control type="label">
+          <left>16</left>
+          <top>48</top>
+          <width>224</width>
+          <height>24</height>
+          <font>font_xs_bold</font>
+          <textcolor>text_dim</textcolor>
+          <label>$INFO[Window(Weather).Property(Day3.ShortDate)]</label>
+        </control>
+        <control type="image">
+          <left>16</left>
+          <top>82</top>
+          <width>224</width>
+          <height>2</height>
+          <texture colordiffuse="border">white.png</texture>
+        </control>
+        <control type="label">
+          <left>16</left>
+          <top>94</top>
+          <width>224</width>
+          <height>22</height>
+          <font>font_xs_bold</font>
+          <textcolor>text_dim</textcolor>
+          <label>[COLOR primary]> [/COLOR]OUTLOOK</label>
+        </control>
+        <control type="textbox">
+          <left>16</left>
+          <top>120</top>
+          <width>224</width>
+          <height>160</height>
+          <font>font_sm</font>
+          <textcolor>text</textcolor>
+          <scroll>false</scroll>
+          <label>$INFO[Window(Weather).Property(Day3.Outlook)]</label>
+        </control>
+        <control type="image">
+          <left>16</left>
+          <top>292</top>
+          <width>224</width>
+          <height>2</height>
+          <texture colordiffuse="border">white.png</texture>
+        </control>
+        <control type="label">
+          <left>16</left>
+          <top>304</top>
+          <width>96</width>
+          <height>28</height>
+          <font>font_xs_bold</font>
+          <textcolor>text_dim</textcolor>
+          <aligny>center</aligny>
+          <label>HIGH</label>
+        </control>
+        <control type="label">
+          <right>16</right>
+          <top>304</top>
+          <width>144</width>
+          <height>28</height>
+          <font>font_sm_bold</font>
+          <textcolor>accent</textcolor>
+          <align>right</align>
+          <aligny>center</aligny>
+          <label>$INFO[Window(Weather).Property(Day3.HighTemp)]$INFO[System.TemperatureUnits]</label>
+        </control>
+        <control type="label">
+          <left>16</left>
+          <top>336</top>
+          <width>96</width>
+          <height>28</height>
+          <font>font_xs_bold</font>
+          <textcolor>text_dim</textcolor>
+          <aligny>center</aligny>
+          <label>LOW</label>
+        </control>
+        <control type="label">
+          <right>16</right>
+          <top>336</top>
+          <width>144</width>
+          <height>28</height>
+          <font>font_sm_bold</font>
+          <textcolor>secondary</textcolor>
+          <align>right</align>
+          <aligny>center</aligny>
+          <label>$INFO[Window(Weather).Property(Day3.LowTemp)]$INFO[System.TemperatureUnits]</label>
+        </control>
+        <control type="image">
+          <left>16</left>
+          <top>374</top>
+          <width>224</width>
+          <height>2</height>
+          <texture colordiffuse="border">white.png</texture>
+        </control>
+        <control type="label">
+          <left>16</left>
+          <top>386</top>
+          <width>224</width>
+          <height>26</height>
+          <font>font_xs_bold</font>
+          <textcolor>text_faint</textcolor>
+          <label>[ DAY 3 ]</label>
+        </control>
+      </control>
+
+      <!-- DAY 4 -->
+      <control type="group">
+        <left>1102</left>
+        <top>392</top>
+        <width>256</width>
+        <height>436</height>
+        <include content="AsciiPanelBox">
+          <param name="width" value="256" />
+          <param name="height" value="436" />
+        </include>
+        <control type="label">
+          <left>16</left>
+          <top>14</top>
+          <width>224</width>
+          <height>34</height>
+          <font>font_md_bold</font>
+          <textcolor>primary</textcolor>
+          <scroll>true</scroll>
+          <label>$INFO[Window(Weather).Property(Day4.Title)]</label>
+        </control>
+        <control type="label">
+          <left>16</left>
+          <top>48</top>
+          <width>224</width>
+          <height>24</height>
+          <font>font_xs_bold</font>
+          <textcolor>text_dim</textcolor>
+          <label>$INFO[Window(Weather).Property(Day4.ShortDate)]</label>
+        </control>
+        <control type="image">
+          <left>16</left>
+          <top>82</top>
+          <width>224</width>
+          <height>2</height>
+          <texture colordiffuse="border">white.png</texture>
+        </control>
+        <control type="label">
+          <left>16</left>
+          <top>94</top>
+          <width>224</width>
+          <height>22</height>
+          <font>font_xs_bold</font>
+          <textcolor>text_dim</textcolor>
+          <label>[COLOR primary]> [/COLOR]OUTLOOK</label>
+        </control>
+        <control type="textbox">
+          <left>16</left>
+          <top>120</top>
+          <width>224</width>
+          <height>160</height>
+          <font>font_sm</font>
+          <textcolor>text</textcolor>
+          <scroll>false</scroll>
+          <label>$INFO[Window(Weather).Property(Day4.Outlook)]</label>
+        </control>
+        <control type="image">
+          <left>16</left>
+          <top>292</top>
+          <width>224</width>
+          <height>2</height>
+          <texture colordiffuse="border">white.png</texture>
+        </control>
+        <control type="label">
+          <left>16</left>
+          <top>304</top>
+          <width>96</width>
+          <height>28</height>
+          <font>font_xs_bold</font>
+          <textcolor>text_dim</textcolor>
+          <aligny>center</aligny>
+          <label>HIGH</label>
+        </control>
+        <control type="label">
+          <right>16</right>
+          <top>304</top>
+          <width>144</width>
+          <height>28</height>
+          <font>font_sm_bold</font>
+          <textcolor>accent</textcolor>
+          <align>right</align>
+          <aligny>center</aligny>
+          <label>$INFO[Window(Weather).Property(Day4.HighTemp)]$INFO[System.TemperatureUnits]</label>
+        </control>
+        <control type="label">
+          <left>16</left>
+          <top>336</top>
+          <width>96</width>
+          <height>28</height>
+          <font>font_xs_bold</font>
+          <textcolor>text_dim</textcolor>
+          <aligny>center</aligny>
+          <label>LOW</label>
+        </control>
+        <control type="label">
+          <right>16</right>
+          <top>336</top>
+          <width>144</width>
+          <height>28</height>
+          <font>font_sm_bold</font>
+          <textcolor>secondary</textcolor>
+          <align>right</align>
+          <aligny>center</aligny>
+          <label>$INFO[Window(Weather).Property(Day4.LowTemp)]$INFO[System.TemperatureUnits]</label>
+        </control>
+        <control type="image">
+          <left>16</left>
+          <top>374</top>
+          <width>224</width>
+          <height>2</height>
+          <texture colordiffuse="border">white.png</texture>
+        </control>
+        <control type="label">
+          <left>16</left>
+          <top>386</top>
+          <width>224</width>
+          <height>26</height>
+          <font>font_xs_bold</font>
+          <textcolor>text_faint</textcolor>
+          <label>[ DAY 4 ]</label>
+        </control>
+      </control>
+
+      <!-- Empty state readout -->
+      <control type="label">
+        <left>22</left>
+        <top>600</top>
+        <width>1336</width>
+        <height>52</height>
+        <font>font_lg</font>
+        <textcolor>text_faint</textcolor>
+        <align>center</align>
+        <aligny>center</aligny>
+        <label>[ AWAITING FORECAST DATA ]</label>
+        <visible>String.IsEmpty(Window(Weather).Property(Day0.Title))</visible>
+      </control>
+    </control>
+
+    <!-- ================= WEATHER CONTROL SIDEBAR ================= -->
+    <control type="group">
+      <left>1472</left>
+      <top>152</top>
+      <width>400</width>
+      <height>854</height>
+      <include content="AsciiPanelBox">
+        <param name="width" value="400" />
+        <param name="height" value="854" />
+      </include>
+
+      <control type="label">
+        <left>28</left>
+        <top>40</top>
+        <width>344</width>
+        <height>42</height>
+        <font>font_md_bold</font>
+        <textcolor>secondary</textcolor>
+        <label>[COLOR primary]> [/COLOR]WEATHER CONTROL</label>
+      </control>
+      <control type="image">
+        <left>28</left>
+        <top>88</top>
+        <width>344</width>
+        <height>2</height>
+        <texture colordiffuse="border">white.png</texture>
+      </control>
+
+      <control type="grouplist" id="9000">
+        <left>28</left>
+        <top>110</top>
+        <width>344</width>
+        <height>720</height>
+        <itemgap>10</itemgap>
+        <onup>9000</onup>
+        <ondown>9000</ondown>
+        <onleft>9000</onleft>
+        <onright>9000</onright>
+
+        <control type="spincontrolex" id="3">
+          <description>Weather location</description>
+          <include>AsciiSidebarButton</include>
+          <width>344</width>
+          <label>$INFO[Weather.Location]</label>
+          <textureup colordiffuse="text_dim">icons/arrow-up.png</textureup>
+          <texturedown colordiffuse="text_dim">icons/arrow-down.png</texturedown>
+          <textureupfocus colordiffuse="text_ink">icons/arrow-up.png</textureupfocus>
+          <texturedownfocus colordiffuse="text_ink">icons/arrow-down.png</texturedownfocus>
+          <textureupdisabled colordiffuse="text_faint">icons/arrow-up.png</textureupdisabled>
+          <texturedowndisabled colordiffuse="text_faint">icons/arrow-down.png</texturedowndisabled>
+          <spinwidth>36</spinwidth>
+          <spinheight>36</spinheight>
+          <textoffsetx>18</textoffsetx>
+          <align>left</align>
+          <aligny>center</aligny>
+          <reverse>yes</reverse>
+          <pulseonselect>false</pulseonselect>
+        </control>
+
+        <control type="button" id="2">
+          <description>Refresh weather</description>
+          <include>AsciiSidebarButton</include>
+          <width>344</width>
+          <label>[ $LOCALIZE[184] ]</label>
+        </control>
+
+        <control type="button" id="24">
+          <description>Home</description>
+          <include>AsciiSidebarButton</include>
+          <width>344</width>
+          <label>[ $LOCALIZE[10000] ]</label>
+          <onclick>ActivateWindow(Home)</onclick>
+        </control>
+
+        <control type="label">
+          <width>344</width>
+          <height>28</height>
+          <font>font_xs_bold</font>
+          <textcolor>text_dim</textcolor>
+          <label>[ SYSTEM CLOCK ]</label>
+        </control>
+        <control type="label">
+          <width>344</width>
+          <height>52</height>
+          <font>font_xl</font>
+          <textcolor>primary</textcolor>
+          <label>$INFO[System.Time]</label>
+        </control>
+        <control type="label">
+          <width>344</width>
+          <height>28</height>
+          <font>font_xs_bold</font>
+          <textcolor>secondary</textcolor>
+          <label>$INFO[System.Date]</label>
+        </control>
+      </control>
+    </control>
+
+    <include content="AsciiFooter">
+      <param name="hints" value="[▲▼◄►] NAVIGATE    [OK] SELECT    [BACK] RETURN    [MENU] OPTIONS" />
+    </include>
+    <include>AsciiOverlay</include>
+  </controls>
+</window>

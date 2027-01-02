@@ -1,0 +1,108 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<window>
+  <zorder>3</zorder>
+  <animation effect="slide" start="580,0" end="0,0" time="180" tween="cubic" easing="out">WindowOpen</animation>
+  <animation effect="fade" start="100" end="0" time="120">WindowClose</animation>
+  <controls>
+    <!-- Glowing CRT toast notification (top-right, below header clock) -->
+    <control type="group">
+      <right>32</right>
+      <top>136</top>
+      <width>540</width>
+      <height>156</height>
+
+      <control type="image">
+        <left>0</left>
+        <top>0</top>
+        <width>540</width>
+        <height>156</height>
+        <texture border="6" colordiffuse="dialog_bg">solid-rounded.png</texture>
+      </control>
+      <control type="image">
+        <left>0</left>
+        <top>0</top>
+        <width>540</width>
+        <height>156</height>
+        <texture border="6" colordiffuse="primary">frame-border.png</texture>
+      </control>
+      <control type="image">
+        <left>2</left>
+        <top>2</top>
+        <width>536</width>
+        <height>4</height>
+        <texture colordiffuse="primary">white.png</texture>
+      </control>
+      <control type="image">
+        <left>2</left>
+        <top>6</top>
+        <width>4</width>
+        <height>148</height>
+        <texture colordiffuse="primary">white.png</texture>
+      </control>
+
+      <!-- Icon well + dynamic notification icon -->
+      <control type="image">
+        <left>22</left>
+        <top>30</top>
+        <width>96</width>
+        <height>96</height>
+        <texture border="6" colordiffuse="surface">solid-rounded.png</texture>
+      </control>
+      <control type="image">
+        <left>22</left>
+        <top>30</top>
+        <width>96</width>
+        <height>96</height>
+        <texture border="6" colordiffuse="border">frame-border.png</texture>
+      </control>
+      <control type="image" id="400">
+        <description>avatar</description>
+        <left>32</left>
+        <top>40</top>
+        <width>76</width>
+        <height>76</height>
+        <aspectratio>keep</aspectratio>
+      </control>
+
+      <!-- Header line -->
+      <control type="fadelabel" id="401">
+        <description>Line 1 Label</description>
+        <left>140</left>
+        <top>26</top>
+        <width>378</width>
+        <height>38</height>
+        <font>font_md_bold</font>
+        <textcolor>primary</textcolor>
+        <aligny>center</aligny>
+        <scrollout>false</scrollout>
+        <pauseatend>2000</pauseatend>
+      </control>
+
+      <!-- Body line(s) -->
+      <control type="fadelabel" id="402">
+        <description>Line 2 Label</description>
+        <left>140</left>
+        <top>66</top>
+        <width>378</width>
+        <height>70</height>
+        <font>font_sm</font>
+        <textcolor>text</textcolor>
+        <aligny>center</aligny>
+        <scrollout>false</scrollout>
+        <pauseatend>2000</pauseatend>
+      </control>
+
+      <!-- Terminal footer tag -->
+      <control type="label">
+        <left>140</left>
+        <top>128</top>
+        <width>378</width>
+        <height>20</height>
+        <font>font_xs_bold</font>
+        <textcolor>text_faint</textcolor>
+        <aligny>center</aligny>
+        <label>· ASCIIFIN://NOTIFY</label>
+      </control>
+    </control>
+  </controls>
+</window>

@@ -1,0 +1,588 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<window>
+  <defaultcontrol always="true">95</defaultcontrol>
+  <backgroundcolor>canvas</backgroundcolor>
+  <controls>
+    <include>AsciiCanvas</include>
+    <include content="AsciiHeader">
+      <param name="section" value="SYSTEM // DIAGNOSTICS" />
+      <param name="subtitle" value="NEOFETCH // HTOP LIVE TELEMETRY" />
+    </include>
+    <include>AsciiOverlay</include>
+
+    <!-- Left diagnostics tab rail -->
+    <control type="group">
+      <left>48</left>
+      <top>152</top>
+      <width>380</width>
+      <height>848</height>
+      <include content="AsciiPanelBox">
+        <param name="width" value="380" />
+        <param name="height" value="848" />
+      </include>
+      <control type="label">
+        <left>20</left>
+        <top>14</top>
+        <width>340</width>
+        <height>34</height>
+        <font>font_sm_bold</font>
+        <textcolor>secondary</textcolor>
+        <aligny>center</aligny>
+        <label>[COLOR primary]> [/COLOR]$LOCALIZE[130]</label>
+      </control>
+      <control type="image">
+        <left>20</left>
+        <top>54</top>
+        <width>340</width>
+        <height>2</height>
+        <texture colordiffuse="border">white.png</texture>
+      </control>
+
+      <control type="grouplist" id="9000">
+        <orientation>vertical</orientation>
+        <left>14</left>
+        <top>68</top>
+        <width>352</width>
+        <height>760</height>
+        <itemgap>8</itemgap>
+        <onup>9000</onup>
+        <ondown>9000</ondown>
+        <onleft>9000</onleft>
+        <onright>60</onright>
+
+        <control type="button" id="95">
+          <description>Button Summary Values</description>
+          <include>AsciiSidebarButton</include>
+          <label>[ $LOCALIZE[20037] ]</label>
+        </control>
+        <control type="button" id="94">
+          <description>Button Storage</description>
+          <include>AsciiSidebarButton</include>
+          <label>[ $LOCALIZE[13277] ]</label>
+        </control>
+        <control type="button" id="96">
+          <description>Button Network</description>
+          <include>AsciiSidebarButton</include>
+          <label>[ $LOCALIZE[13279] ]</label>
+        </control>
+        <control type="button" id="97">
+          <description>Button Video</description>
+          <include>AsciiSidebarButton</include>
+          <label>[ $LOCALIZE[13280] ]</label>
+        </control>
+        <control type="button" id="98">
+          <description>Button Hardware</description>
+          <include>AsciiSidebarButton</include>
+          <label>[ $LOCALIZE[13281] ]</label>
+        </control>
+        <control type="button" id="99">
+          <description>Button PVR</description>
+          <include>AsciiSidebarButton</include>
+          <label>[ $LOCALIZE[19191] ]</label>
+        </control>
+        <control type="button" id="100">
+          <description>Button Privacy policy</description>
+          <include>AsciiSidebarButton</include>
+          <label>[ $LOCALIZE[12389] ]</label>
+        </control>
+      </control>
+    </control>
+
+    <!-- Right diagnostics terminal pane -->
+    <control type="group">
+      <left>452</left>
+      <top>152</top>
+      <width>1420</width>
+      <height>848</height>
+      <include content="AsciiPanelBox">
+        <param name="width" value="1420" />
+        <param name="height" value="848" />
+      </include>
+
+      <!-- Terminal prompt header -->
+      <control type="label">
+        <left>28</left>
+        <top>12</top>
+        <width>920</width>
+        <height>36</height>
+        <font>font_sm_bold</font>
+        <textcolor>primary</textcolor>
+        <aligny>center</aligny>
+        <label>root@asciifin:~$ neofetch --diagnostics</label>
+      </control>
+      <control type="label">
+        <right>28</right>
+        <top>12</top>
+        <width>380</width>
+        <height>36</height>
+        <font>font_sm_bold</font>
+        <textcolor>secondary</textcolor>
+        <align>right</align>
+        <aligny>center</aligny>
+        <label>[COLOR accent]●[/COLOR] SYSTEM // LIVE</label>
+      </control>
+      <control type="image">
+        <left>28</left>
+        <top>54</top>
+        <width>1364</width>
+        <height>2</height>
+        <texture colordiffuse="border">white.png</texture>
+      </control>
+
+      <!-- Dynamic info labels (Summary / Storage / Network / Video / Hardware / PVR) -->
+      <control type="label" id="2">
+        <left>30</left>
+        <top>72</top>
+        <width>850</width>
+        <height>38</height>
+        <font>font_sm</font>
+        <textcolor>text</textcolor>
+        <aligny>center</aligny>
+        <scroll>true</scroll>
+      </control>
+      <control type="label" id="3">
+        <left>30</left>
+        <top>114</top>
+        <width>850</width>
+        <height>38</height>
+        <font>font_sm</font>
+        <textcolor>text</textcolor>
+        <aligny>center</aligny>
+        <scroll>true</scroll>
+      </control>
+      <control type="label" id="4">
+        <left>30</left>
+        <top>156</top>
+        <width>850</width>
+        <height>38</height>
+        <font>font_sm</font>
+        <textcolor>text</textcolor>
+        <aligny>center</aligny>
+        <scroll>true</scroll>
+      </control>
+      <control type="label" id="5">
+        <left>30</left>
+        <top>198</top>
+        <width>850</width>
+        <height>38</height>
+        <font>font_sm</font>
+        <textcolor>text</textcolor>
+        <aligny>center</aligny>
+        <scroll>true</scroll>
+      </control>
+      <control type="label" id="6">
+        <left>30</left>
+        <top>240</top>
+        <width>850</width>
+        <height>38</height>
+        <font>font_sm</font>
+        <textcolor>text</textcolor>
+        <aligny>center</aligny>
+        <scroll>true</scroll>
+      </control>
+      <control type="label" id="7">
+        <left>30</left>
+        <top>282</top>
+        <width>850</width>
+        <height>38</height>
+        <font>font_sm</font>
+        <textcolor>text</textcolor>
+        <aligny>center</aligny>
+        <scroll>true</scroll>
+      </control>
+      <control type="label" id="8">
+        <left>30</left>
+        <top>324</top>
+        <width>850</width>
+        <height>38</height>
+        <font>font_sm</font>
+        <textcolor>text</textcolor>
+        <aligny>center</aligny>
+        <scroll>true</scroll>
+      </control>
+      <control type="label" id="9">
+        <left>30</left>
+        <top>366</top>
+        <width>850</width>
+        <height>38</height>
+        <font>font_sm</font>
+        <textcolor>text</textcolor>
+        <aligny>center</aligny>
+        <scroll>true</scroll>
+      </control>
+      <control type="label" id="10">
+        <left>30</left>
+        <top>408</top>
+        <width>850</width>
+        <height>38</height>
+        <font>font_sm</font>
+        <textcolor>text</textcolor>
+        <aligny>center</aligny>
+        <scroll>true</scroll>
+      </control>
+      <control type="label" id="11">
+        <left>30</left>
+        <top>450</top>
+        <width>850</width>
+        <height>38</height>
+        <font>font_sm</font>
+        <textcolor>text</textcolor>
+        <aligny>center</aligny>
+        <scroll>true</scroll>
+      </control>
+      <control type="label" id="12">
+        <left>30</left>
+        <top>492</top>
+        <width>850</width>
+        <height>38</height>
+        <font>font_sm</font>
+        <textcolor>text</textcolor>
+        <aligny>center</aligny>
+        <scroll>true</scroll>
+      </control>
+
+      <!-- Privacy policy textbox -->
+      <control type="textbox" id="30">
+        <left>28</left>
+        <top>68</top>
+        <width>1140</width>
+        <height>500</height>
+        <font>font_sm</font>
+        <textcolor>text</textcolor>
+        <align>left</align>
+        <pagecontrol>60</pagecontrol>
+        <autoscroll delay="5000" repeat="7500" time="5000">!Control.HasFocus(60)</autoscroll>
+      </control>
+
+      <control type="scrollbar" id="60">
+        <right>18</right>
+        <top>68</top>
+        <width>12</width>
+        <height>500</height>
+        <orientation>vertical</orientation>
+        <onleft>9000</onleft>
+        <onright>9000</onright>
+        <visible>Control.IsVisible(30)</visible>
+      </control>
+
+      <!-- Live neofetch / htop telemetry side panel -->
+      <control type="group">
+        <left>900</left>
+        <top>68</top>
+        <width>492</width>
+        <height>500</height>
+        <visible>!Control.IsVisible(30)</visible>
+
+        <control type="image">
+          <left>0</left>
+          <top>0</top>
+          <width>492</width>
+          <height>500</height>
+          <texture border="6" colordiffuse="surface">solid-rounded.png</texture>
+        </control>
+        <control type="image">
+          <left>0</left>
+          <top>0</top>
+          <width>492</width>
+          <height>500</height>
+          <texture border="6" colordiffuse="border">frame-border.png</texture>
+        </control>
+        <control type="image">
+          <left>2</left>
+          <top>2</top>
+          <width>488</width>
+          <height>3</height>
+          <texture colordiffuse="primary">white.png</texture>
+        </control>
+
+        <control type="label">
+          <left>18</left>
+          <top>12</top>
+          <width>300</width>
+          <height>30</height>
+          <font>font_sm_bold</font>
+          <textcolor>secondary</textcolor>
+          <aligny>center</aligny>
+          <label>[ LIVE TELEMETRY ]</label>
+        </control>
+        <control type="label">
+          <right>18</right>
+          <top>12</top>
+          <width>140</width>
+          <height>30</height>
+          <font>font_xs_bold</font>
+          <textcolor>text_faint</textcolor>
+          <align>right</align>
+          <aligny>center</aligny>
+          <label>htop://crt</label>
+        </control>
+        <control type="image">
+          <left>18</left>
+          <top>46</top>
+          <width>456</width>
+          <height>2</height>
+          <texture colordiffuse="border">white.png</texture>
+        </control>
+
+        <!-- Memory readout -->
+        <control type="label">
+          <left>18</left>
+          <top>58</top>
+          <width>456</width>
+          <height>28</height>
+          <font>font_xs_bold</font>
+          <textcolor>text</textcolor>
+          <aligny>center</aligny>
+          <scroll>true</scroll>
+          <label>$LOCALIZE[31030]: $INFO[system.memory(used)] / $INFO[system.memory(total)]  ($INFO[system.memory(used.percent)])</label>
+        </control>
+        <!-- Live ASCII-segmented Memory bar -->
+        <control type="group">
+          <left>18</left>
+          <top>90</top>
+          <width>456</width>
+          <height>22</height>
+          <control type="progress">
+            <description>Memory BAR</description>
+            <left>0</left>
+            <top>1</top>
+            <width>456</width>
+            <height>20</height>
+            <info>system.memory(used)</info>
+            <texturebg border="2" colordiffuse="border">progress-track.png</texturebg>
+            <midtexture border="2" colordiffuse="primary">progress-fill.png</midtexture>
+          </control>
+          <control type="label">
+            <left>0</left>
+            <top>0</top>
+            <width>456</width>
+            <height>22</height>
+            <font>font_xs</font>
+            <textcolor>canvas</textcolor>
+            <aligny>center</aligny>
+            <label>│  │  │  │  │  │  │  │  │  │  │  │  │  │</label>
+          </control>
+        </control>
+
+        <!-- CPU readout -->
+        <control type="label">
+          <left>18</left>
+          <top>124</top>
+          <width>456</width>
+          <height>28</height>
+          <font>font_xs_bold</font>
+          <textcolor>text</textcolor>
+          <aligny>center</aligny>
+          <visible>System.SupportsCPUUsage</visible>
+          <label>$LOCALIZE[13271] $INFO[System.CPUUsage]</label>
+        </control>
+        <!-- Live ASCII-segmented CPU bar -->
+        <control type="group">
+          <left>18</left>
+          <top>156</top>
+          <width>456</width>
+          <height>22</height>
+          <visible>System.SupportsCPUUsage</visible>
+          <control type="progress">
+            <description>CPU BAR</description>
+            <left>0</left>
+            <top>1</top>
+            <width>456</width>
+            <height>20</height>
+            <info>System.CPUUsage</info>
+            <texturebg border="2" colordiffuse="border">progress-track.png</texturebg>
+            <midtexture border="2" colordiffuse="secondary">progress-fill.png</midtexture>
+          </control>
+          <control type="label">
+            <left>0</left>
+            <top>0</top>
+            <width>456</width>
+            <height>22</height>
+            <font>font_xs</font>
+            <textcolor>canvas</textcolor>
+            <aligny>center</aligny>
+            <label>│  │  │  │  │  │  │  │  │  │  │  │  │  │</label>
+          </control>
+        </control>
+
+        <control type="image">
+          <left>18</left>
+          <top>194</top>
+          <width>456</width>
+          <height>2</height>
+          <texture colordiffuse="border">white.png</texture>
+        </control>
+
+        <control type="label">
+          <left>18</left>
+          <top>208</top>
+          <width>456</width>
+          <height>26</height>
+          <font>font_xs_bold</font>
+          <textcolor>text_dim</textcolor>
+          <aligny>center</aligny>
+          <label>█ ACTIVE  ░ IDLE  │ SEGMENT</label>
+        </control>
+        <control type="label">
+          <left>18</left>
+          <top>244</top>
+          <width>456</width>
+          <height>26</height>
+          <font>font_xs_bold</font>
+          <textcolor>text_dim</textcolor>
+          <aligny>center</aligny>
+          <scroll>true</scroll>
+          <label>FREE   $INFO[system.memory(free)]</label>
+        </control>
+        <control type="label">
+          <left>18</left>
+          <top>274</top>
+          <width>456</width>
+          <height>26</height>
+          <font>font_xs_bold</font>
+          <textcolor>text_dim</textcolor>
+          <aligny>center</aligny>
+          <scroll>true</scroll>
+          <label>SCREEN $INFO[System.ScreenResolution]</label>
+        </control>
+        <control type="label">
+          <left>18</left>
+          <top>304</top>
+          <width>456</width>
+          <height>26</height>
+          <font>font_xs_bold</font>
+          <textcolor>text_dim</textcolor>
+          <aligny>center</aligny>
+          <scroll>true</scroll>
+          <label>BUILD  $INFO[System.BuildVersionShort]</label>
+        </control>
+
+        <control type="image">
+          <left>18</left>
+          <top>346</top>
+          <width>456</width>
+          <height>2</height>
+          <texture colordiffuse="border">white.png</texture>
+        </control>
+
+        <!-- ASCII mini logo block -->
+        <control type="label">
+          <left>18</left>
+          <top>360</top>
+          <width>456</width>
+          <height>120</height>
+          <font>font_xs</font>
+          <textcolor>primary</textcolor>
+          <label>┌─────────────────────────┐[CR]│ ASCIIFIN // CRT CONSOLE │[CR]│ KODI 21 // CRT PHOSPHOR │[CR]└─────────────────────────┘</label>
+        </control>
+      </control>
+
+      <!-- Build info footer strip -->
+      <control type="image">
+        <left>28</left>
+        <top>580</top>
+        <width>1364</width>
+        <height>2</height>
+        <texture colordiffuse="border">white.png</texture>
+      </control>
+      <control type="label">
+        <left>30</left>
+        <top>592</top>
+        <width>500</width>
+        <height>30</height>
+        <font>font_sm_bold</font>
+        <textcolor>secondary</textcolor>
+        <aligny>center</aligny>
+        <label>[COLOR primary]> [/COLOR]$LOCALIZE[31031]:</label>
+      </control>
+
+      <control type="label">
+        <left>30</left>
+        <top>630</top>
+        <width>160</width>
+        <height>30</height>
+        <font>font_sm</font>
+        <textcolor>text_dim</textcolor>
+        <aligny>center</aligny>
+        <label>$LOCALIZE[144]</label>
+      </control>
+      <control type="label">
+        <left>196</left>
+        <top>630</top>
+        <width>900</width>
+        <height>30</height>
+        <font>font_sm_bold</font>
+        <textcolor>primary</textcolor>
+        <aligny>center</aligny>
+        <label>$INFO[System.BuildVersionShort]$INFO[System.BuildVersionCode, (,)]</label>
+      </control>
+
+      <control type="label">
+        <left>30</left>
+        <top>664</top>
+        <width>160</width>
+        <height>30</height>
+        <font>font_sm</font>
+        <textcolor>text_dim</textcolor>
+        <aligny>center</aligny>
+        <label>Git:</label>
+      </control>
+      <control type="label">
+        <left>196</left>
+        <top>664</top>
+        <width>900</width>
+        <height>30</height>
+        <font>font_sm_bold</font>
+        <textcolor>primary</textcolor>
+        <aligny>center</aligny>
+        <label>$INFO[System.BuildVersionGit]</label>
+      </control>
+
+      <control type="label">
+        <left>30</left>
+        <top>698</top>
+        <width>160</width>
+        <height>30</height>
+        <font>font_sm</font>
+        <textcolor>text_dim</textcolor>
+        <aligny>center</aligny>
+        <label>$LOCALIZE[174]</label>
+      </control>
+      <control type="label" id="53">
+        <description>Kodi Build Date</description>
+        <left>196</left>
+        <top>698</top>
+        <width>900</width>
+        <height>30</height>
+        <font>font_sm_bold</font>
+        <textcolor>primary</textcolor>
+        <aligny>center</aligny>
+      </control>
+
+      <control type="label">
+        <left>30</left>
+        <top>740</top>
+        <width>1360</width>
+        <height>30</height>
+        <font>font_xs_bold</font>
+        <textcolor>text_faint</textcolor>
+        <aligny>center</aligny>
+        <label>SKIN  $LOCALIZE[31000] // CRT PHOSPHOR TERMINAL // $LOCALIZE[31025]</label>
+      </control>
+      <control type="label">
+        <left>30</left>
+        <top>782</top>
+        <width>1360</width>
+        <height>32</height>
+        <font>font_sm_bold</font>
+        <textcolor>text_faint</textcolor>
+        <aligny>center</aligny>
+        <label>root@asciifin:~$ █</label>
+      </control>
+    </control>
+
+    <include content="AsciiFooter">
+      <param name="hints" value="[▲▼] SELECT DIAGNOSTIC TAB    [◄►] SCROLL PRIVACY    [BACK] RETURN" />
+    </include>
+  </controls>
+</window>

@@ -1,0 +1,339 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<window>
+  <defaultcontrol always="true">9000</defaultcontrol>
+  <backgroundcolor>canvas</backgroundcolor>
+  <controls>
+    <include>AsciiCanvas</include>
+    <include content="AsciiHeader">
+      <param name="section" value="PROFILES // ACCESS" />
+      <param name="subtitle" value="USER PROFILES &amp; ACCESS CONTROL" />
+    </include>
+    <include>AsciiOverlay</include>
+
+    <!-- Left section rail -->
+    <control type="group">
+      <left>48</left>
+      <top>152</top>
+      <width>420</width>
+      <height>848</height>
+      <include content="AsciiPanelBox">
+        <param name="width" value="420" />
+        <param name="height" value="848" />
+      </include>
+      <control type="label">
+        <left>22</left>
+        <top>14</top>
+        <width>376</width>
+        <height>34</height>
+        <font>font_sm_bold</font>
+        <textcolor>secondary</textcolor>
+        <aligny>center</aligny>
+        <label>[COLOR primary]> [/COLOR]$LOCALIZE[13200]</label>
+      </control>
+      <control type="image">
+        <left>22</left>
+        <top>54</top>
+        <width>376</width>
+        <height>2</height>
+        <texture colordiffuse="border">white.png</texture>
+      </control>
+
+      <control type="list" id="9000">
+        <left>14</left>
+        <top>68</top>
+        <width>392</width>
+        <height>740</height>
+        <onleft>9100</onleft>
+        <onright>9100</onright>
+        <onup>9000</onup>
+        <ondown>9000</ondown>
+        <scrolltime tween="cubic" easing="out">160</scrolltime>
+
+        <itemlayout width="392" height="62">
+          <control type="image">
+            <left>0</left>
+            <top>4</top>
+            <width>392</width>
+            <height>54</height>
+            <texture border="6" colordiffuse="border">frame-thin.png</texture>
+          </control>
+          <control type="label">
+            <left>18</left>
+            <top>4</top>
+            <width>356</width>
+            <height>54</height>
+            <font>font_sm_bold</font>
+            <textcolor>text_dim</textcolor>
+            <aligny>center</aligny>
+            <label>[ $INFO[ListItem.Label] ]</label>
+          </control>
+        </itemlayout>
+        <focusedlayout width="392" height="62">
+          <control type="image">
+            <left>0</left>
+            <top>4</top>
+            <width>392</width>
+            <height>54</height>
+            <texture border="6" colordiffuse="primary">solid-rounded.png</texture>
+            <visible>Control.HasFocus(9000)</visible>
+          </control>
+          <control type="image">
+            <left>0</left>
+            <top>4</top>
+            <width>392</width>
+            <height>54</height>
+            <texture border="6" colordiffuse="surface">solid-rounded.png</texture>
+            <visible>!Control.HasFocus(9000)</visible>
+          </control>
+          <control type="image">
+            <left>0</left>
+            <top>4</top>
+            <width>392</width>
+            <height>54</height>
+            <texture border="6" colordiffuse="primary">frame-border.png</texture>
+            <visible>!Control.HasFocus(9000)</visible>
+          </control>
+          <control type="label">
+            <left>18</left>
+            <top>4</top>
+            <width>356</width>
+            <height>54</height>
+            <font>font_sm_bold</font>
+            <textcolor>text_ink</textcolor>
+            <aligny>center</aligny>
+            <label>▶ $INFO[ListItem.Label]</label>
+            <visible>Control.HasFocus(9000)</visible>
+          </control>
+          <control type="label">
+            <left>18</left>
+            <top>4</top>
+            <width>356</width>
+            <height>54</height>
+            <font>font_sm_bold</font>
+            <textcolor>primary</textcolor>
+            <aligny>center</aligny>
+            <label>* $INFO[ListItem.Label]</label>
+            <visible>!Control.HasFocus(9000)</visible>
+          </control>
+        </focusedlayout>
+
+        <content>
+          <item id="1">
+            <label>$LOCALIZE[128]</label>
+            <onclick>noop</onclick>
+            <icon></icon>
+          </item>
+          <item id="2">
+            <label>$LOCALIZE[13200]</label>
+            <onclick>noop</onclick>
+            <icon></icon>
+          </item>
+        </content>
+      </control>
+    </control>
+
+    <!-- Right profile / options pane -->
+    <control type="group" id="9100">
+      <left>492</left>
+      <top>152</top>
+      <width>1380</width>
+      <height>848</height>
+      <include content="AsciiPanelBox">
+        <param name="width" value="1380" />
+        <param name="height" value="848" />
+      </include>
+      <control type="label">
+        <left>26</left>
+        <top>14</top>
+        <width>900</width>
+        <height>34</height>
+        <font>font_sm_bold</font>
+        <textcolor>secondary</textcolor>
+        <aligny>center</aligny>
+        <label>[COLOR primary]> [/COLOR]$LOCALIZE[13200] // $INFO[Container(9000).ListItem.Label]</label>
+      </control>
+      <control type="image">
+        <left>26</left>
+        <top>54</top>
+        <width>1328</width>
+        <height>2</height>
+        <texture colordiffuse="border">white.png</texture>
+      </control>
+
+      <!-- Profiles grid -->
+      <control type="panel" id="2">
+        <visible>Container(9000).HasFocus(2)</visible>
+        <left>24</left>
+        <top>72</top>
+        <width>1332</width>
+        <height>752</height>
+        <onleft>9000</onleft>
+        <onright>9000</onright>
+        <onup>2</onup>
+        <ondown>2</ondown>
+        <scrolltime>200</scrolltime>
+
+        <itemlayout width="440" height="350">
+          <control type="image">
+            <left>8</left>
+            <top>8</top>
+            <width>424</width>
+            <height>334</height>
+            <texture border="6" colordiffuse="panel">solid-rounded.png</texture>
+          </control>
+          <control type="image">
+            <left>8</left>
+            <top>8</top>
+            <width>424</width>
+            <height>334</height>
+            <texture border="6" colordiffuse="border">frame-border.png</texture>
+          </control>
+          <control type="image">
+            <left>12</left>
+            <top>10</top>
+            <width>416</width>
+            <height>3</height>
+            <texture colordiffuse="border">white.png</texture>
+          </control>
+          <control type="image">
+            <left>112</left>
+            <top>32</top>
+            <width>200</width>
+            <height>200</height>
+            <texture border="6" colordiffuse="canvas">solid-rounded.png</texture>
+          </control>
+          <control type="image">
+            <left>112</left>
+            <top>32</top>
+            <width>200</width>
+            <height>200</height>
+            <texture border="6" colordiffuse="border">frame-border.png</texture>
+          </control>
+          <control type="image">
+            <left>124</left>
+            <top>44</top>
+            <width>176</width>
+            <height>176</height>
+            <aspectratio>keep</aspectratio>
+            <texture fallback="icons/default-art.png">$INFO[ListItem.Icon]</texture>
+          </control>
+          <control type="label">
+            <left>20</left>
+            <top>246</top>
+            <width>384</width>
+            <height>42</height>
+            <font>font_md_bold</font>
+            <textcolor>text</textcolor>
+            <align>center</align>
+            <aligny>center</aligny>
+            <scroll>true</scroll>
+            <label>$INFO[ListItem.Label]</label>
+          </control>
+          <control type="label">
+            <left>20</left>
+            <top>292</top>
+            <width>384</width>
+            <height>28</height>
+            <font>font_xs_bold</font>
+            <textcolor>accent</textcolor>
+            <align>center</align>
+            <aligny>center</aligny>
+            <label>[ LOCK: $INFO[ListItem.Label2] ]</label>
+          </control>
+        </itemlayout>
+
+        <focusedlayout width="440" height="350">
+          <control type="image">
+            <left>0</left>
+            <top>0</top>
+            <width>440</width>
+            <height>350</height>
+            <texture border="12" colordiffuse="primary">frame-focus.png</texture>
+          </control>
+          <control type="image">
+            <left>8</left>
+            <top>8</top>
+            <width>424</width>
+            <height>334</height>
+            <texture border="6" colordiffuse="primary">solid-rounded.png</texture>
+          </control>
+          <control type="image">
+            <left>112</left>
+            <top>32</top>
+            <width>200</width>
+            <height>200</height>
+            <texture border="6" colordiffuse="canvas">solid-rounded.png</texture>
+          </control>
+          <control type="image">
+            <left>112</left>
+            <top>32</top>
+            <width>200</width>
+            <height>200</height>
+            <texture border="6" colordiffuse="text_ink">frame-border.png</texture>
+          </control>
+          <control type="image">
+            <left>124</left>
+            <top>44</top>
+            <width>176</width>
+            <height>176</height>
+            <aspectratio>keep</aspectratio>
+            <texture fallback="icons/default-art.png">$INFO[ListItem.Icon]</texture>
+          </control>
+          <control type="label">
+            <left>20</left>
+            <top>246</top>
+            <width>384</width>
+            <height>42</height>
+            <font>font_md_bold</font>
+            <textcolor>text_ink</textcolor>
+            <align>center</align>
+            <aligny>center</aligny>
+            <scroll>true</scroll>
+            <label>▶ $INFO[ListItem.Label]</label>
+          </control>
+          <control type="label">
+            <left>20</left>
+            <top>292</top>
+            <width>384</width>
+            <height>28</height>
+            <font>font_xs_bold</font>
+            <textcolor>canvas</textcolor>
+            <align>center</align>
+            <aligny>center</aligny>
+            <label>[ LOCK: $INFO[ListItem.Label2] ]</label>
+          </control>
+        </focusedlayout>
+      </control>
+
+      <!-- General profile options -->
+      <control type="grouplist" id="9001">
+        <visible>Container(9000).HasFocus(1)</visible>
+        <orientation>vertical</orientation>
+        <left>28</left>
+        <top>78</top>
+        <width>1320</width>
+        <height>720</height>
+        <itemgap>10</itemgap>
+        <onleft>9000</onleft>
+        <onright>9000</onright>
+        <onup>9001</onup>
+        <ondown>9001</ondown>
+
+        <control type="radiobutton" id="4">
+          <include>AsciiSettingRow</include>
+          <label>LOGIN SCREEN ON STARTUP</label>
+        </control>
+        <control type="button" id="5">
+          <include>AsciiSettingRow</include>
+          <label>MASTER LOCK</label>
+          <label2>[ $INFO[System.ProfileAutoLogin] ]</label2>
+          <enable>!Window.IsVisible(ProfileSettings) + !System.HasLoginScreen</enable>
+        </control>
+      </control>
+    </control>
+
+    <include content="AsciiFooter">
+      <param name="hints" value="[▲▼◄►] NAVIGATE    [OK] SELECT / TOGGLE    [BACK] RETURN" />
+    </include>
+  </controls>
+</window>

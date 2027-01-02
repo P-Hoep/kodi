@@ -108,6 +108,7 @@ installed version in **Add-ons → My add-ons**.
 | [Screensaver Switcher](#screensaver-switcher) | `service.screensaver.switcher` | 0.2.0 | Different screensavers at different times of day (Kodi 19+) |
 | [Audioshelf](#audioshelf) | `plugin.audio.audioshelf` | 1.1.0 | Audiobooks from an Audiobookshelf server (Kodi 19+) |
 | [OmniSearch](script.omnisearch/README.md) | `script.omnisearch` | 1.0.0 | Unified semantic search and Hermes AI recommendations/downloads across Audiobookshelf, Jellyfin and Navidrome (Kodi 20+) |
+| [AsciiFin Console](skin.asciiconsole/README.md) | `skin.asciiconsole` | 1.0.0 | CRT phosphor terminal console skin for Kodi 21 (Omega) with JetBrains Mono typography and 5 phosphor colour palettes |
 | [Sheetcards](#sheetcards) | `script.sheetcards` | 1.0.0 | The flashcard study app (Kodi 20+) |
 | [RSS Live Tiles](#rss-live-tiles) | `script.rsslivetiles` | 1.0.0 | The live-tile news reader (Kodi 20+) |
 | [OpenTrivia](#opentrivia) | `script.opentrivia` | 1.0.0 | The trivia quiz you play with the remote (Kodi 20+) |
@@ -123,7 +124,7 @@ installed version in **Add-ons → My add-ons**.
 | RSS Live Tiles library | `script.module.rsslivetiles` | 1.0.0 | Shared code for the RSS Live Tiles app and screensaver |
 | OpenTrivia library | `script.module.opentrivia` | 1.0.0 | The questions database, shared window and skin for the OpenTrivia add-ons |
 | Vintage Radar library | `script.module.vintageradar` | 1.0.1 | The scope's model, feeds, window, text renderer and textures, shared by the Vintage Radar app and screensaver |
-| P-Hoep Add-ons | `repository.phoep` | 1.0.19 | The Kodi repository that installs and updates everything |
+| P-Hoep Add-ons | `repository.phoep` | 1.0.20 | The Kodi repository that installs and updates everything |
 
 The library modules are installed automatically as dependencies; there is nothing to configure.
 

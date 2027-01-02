@@ -1,0 +1,314 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<window>
+  <defaultcontrol always="true">2</defaultcontrol>
+  <include>AsciiAnimPopup</include>
+  <controls>
+    <!-- Click outside the dock to close -->
+    <control type="button">
+      <description>background close area</description>
+      <left>0</left>
+      <top>0</top>
+      <width>100%</width>
+      <bottom>560</bottom>
+      <texturefocus></texturefocus>
+      <texturenofocus></texturenofocus>
+      <onclick>Action(close)</onclick>
+    </control>
+
+    <!-- ================= CRT TERMINAL BOOKMARKS DOCK ================= -->
+    <control type="group">
+      <bottom>0</bottom>
+      <height>570</height>
+
+      <!-- Translucent CRT bottom fade -->
+      <control type="image">
+        <left>0</left>
+        <top>0</top>
+        <width>1920</width>
+        <height>570</height>
+        <texture>osd-fade-bottom.png</texture>
+      </control>
+
+      <!-- Dock panel -->
+      <control type="image">
+        <left>40</left>
+        <top>6</top>
+        <width>1840</width>
+        <height>540</height>
+        <texture border="6" colordiffuse="dialog_bg">solid-rounded.png</texture>
+      </control>
+      <control type="image">
+        <left>40</left>
+        <top>6</top>
+        <width>1840</width>
+        <height>540</height>
+        <texture border="6" colordiffuse="border">frame-border.png</texture>
+      </control>
+      <control type="image">
+        <left>40</left>
+        <top>6</top>
+        <width>1840</width>
+        <height>4</height>
+        <texture colordiffuse="primary">white.png</texture>
+      </control>
+
+      <!-- Header -->
+      <control type="label">
+        <left>72</left>
+        <top>22</top>
+        <width>1000</width>
+        <height>38</height>
+        <font>font_md_bold</font>
+        <textcolor>secondary</textcolor>
+        <aligny>center</aligny>
+        <label>[COLOR primary]> [/COLOR]VIDEO BOOKMARKS [COLOR border]//[/COLOR] TERMINAL</label>
+      </control>
+      <control type="label">
+        <right>72</right>
+        <top>22</top>
+        <width>500</width>
+        <height>38</height>
+        <font>font_sm_bold</font>
+        <textcolor>text_dim</textcolor>
+        <align>right</align>
+        <aligny>center</aligny>
+        <label>BOOKMARKS: $INFO[Container(11).NumItems]</label>
+      </control>
+      <control type="image">
+        <left>72</left>
+        <top>66</top>
+        <width>1776</width>
+        <height>2</height>
+        <texture colordiffuse="border">white.png</texture>
+      </control>
+
+      <!-- Action buttons -->
+      <control type="grouplist" id="9001">
+        <left>72</left>
+        <top>78</top>
+        <width>1776</width>
+        <height>54</height>
+        <orientation>horizontal</orientation>
+        <itemgap>12</itemgap>
+        <align>left</align>
+        <onup>11</onup>
+        <ondown>11</ondown>
+        <control type="button" id="2">
+          <description>Create Bookmark</description>
+          <width>340</width>
+          <height>54</height>
+          <font>font_sm_bold</font>
+          <textcolor>text</textcolor>
+          <focusedcolor>text_ink</focusedcolor>
+          <disabledcolor>text_faint</disabledcolor>
+          <textoffsetx>0</textoffsetx>
+          <align>center</align>
+          <aligny>center</aligny>
+          <label>[ $LOCALIZE[294] ]</label>
+          <texturefocus border="6" colordiffuse="primary">solid-rounded.png</texturefocus>
+          <texturenofocus border="6" colordiffuse="border">frame-border.png</texturenofocus>
+        </control>
+        <control type="button" id="3">
+          <description>Clear Bookmarks</description>
+          <width>340</width>
+          <height>54</height>
+          <font>font_sm_bold</font>
+          <textcolor>text</textcolor>
+          <focusedcolor>text_ink</focusedcolor>
+          <disabledcolor>text_faint</disabledcolor>
+          <textoffsetx>0</textoffsetx>
+          <align>center</align>
+          <aligny>center</aligny>
+          <label>[ $LOCALIZE[296] ]</label>
+          <texturefocus border="6" colordiffuse="primary">solid-rounded.png</texturefocus>
+          <texturenofocus border="6" colordiffuse="border">frame-border.png</texturenofocus>
+        </control>
+        <control type="button" id="4">
+          <description>Create Episode Bookmark</description>
+          <width>520</width>
+          <height>54</height>
+          <font>font_sm_bold</font>
+          <textcolor>text</textcolor>
+          <focusedcolor>text_ink</focusedcolor>
+          <disabledcolor>text_faint</disabledcolor>
+          <textoffsetx>0</textoffsetx>
+          <align>center</align>
+          <aligny>center</aligny>
+          <label>[ $LOCALIZE[20406] ]</label>
+          <texturefocus border="6" colordiffuse="primary">solid-rounded.png</texturefocus>
+          <texturenofocus border="6" colordiffuse="border">frame-border.png</texturenofocus>
+          <visible>Control.IsEnabled(4)</visible>
+        </control>
+      </control>
+
+      <!-- Empty state -->
+      <control type="textbox">
+        <left>72</left>
+        <top>146</top>
+        <width>1776</width>
+        <height>340</height>
+        <font>font_lg</font>
+        <textcolor>text_dim</textcolor>
+        <align>center</align>
+        <aligny>center</aligny>
+        <label>$LOCALIZE[31155]</label>
+        <visible>Integer.IsEqual(Container(11).NumItems,0)</visible>
+      </control>
+
+      <!-- Bookmarks panel -->
+      <control type="panel" id="11">
+        <left>60</left>
+        <top>142</top>
+        <width>1800</width>
+        <height>356</height>
+        <onup>9001</onup>
+        <ondown>9001</ondown>
+        <preloaditems>2</preloaditems>
+        <scrolltime tween="sine">200</scrolltime>
+        <orientation>horizontal</orientation>
+        <itemlayout width="360" height="340">
+          <control type="group">
+            <left>12</left>
+            <top>6</top>
+            <width>336</width>
+            <height>328</height>
+            <control type="image">
+              <left>0</left>
+              <top>0</top>
+              <width>336</width>
+              <height>328</height>
+              <texture border="6" colordiffuse="panel">solid-rounded.png</texture>
+            </control>
+            <control type="image">
+              <left>0</left>
+              <top>0</top>
+              <width>336</width>
+              <height>328</height>
+              <texture border="6" colordiffuse="border">frame-border.png</texture>
+            </control>
+            <control type="image">
+              <left>10</left>
+              <top>10</top>
+              <width>316</width>
+              <height>196</height>
+              <aspectratio>scale</aspectratio>
+              <texture fallback="icons/default-art.png" background="true">$INFO[ListItem.Art(thumb)]</texture>
+            </control>
+            <control type="label">
+              <left>12</left>
+              <top>212</top>
+              <width>312</width>
+              <height>34</height>
+              <font>font_sm_bold</font>
+              <textcolor>text</textcolor>
+              <label>$INFO[ListItem.Label]</label>
+            </control>
+            <control type="label">
+              <left>12</left>
+              <top>246</top>
+              <width>312</width>
+              <height>28</height>
+              <font>font_xs</font>
+              <textcolor>text_dim</textcolor>
+              <label>$INFO[ListItem.Label2]</label>
+            </control>
+            <control type="label">
+              <left>12</left>
+              <top>282</top>
+              <width>312</width>
+              <height>26</height>
+              <font>font_xs_bold</font>
+              <textcolor>primary</textcolor>
+              <label>[ MARKER ]</label>
+            </control>
+          </control>
+        </itemlayout>
+        <focusedlayout width="360" height="340">
+          <control type="group">
+            <left>12</left>
+            <top>6</top>
+            <width>336</width>
+            <height>328</height>
+            <control type="image">
+              <left>0</left>
+              <top>0</top>
+              <width>336</width>
+              <height>328</height>
+              <texture border="6" colordiffuse="surface">solid-rounded.png</texture>
+            </control>
+            <control type="image">
+              <left>0</left>
+              <top>0</top>
+              <width>336</width>
+              <height>328</height>
+              <texture border="6" colordiffuse="primary">frame-border.png</texture>
+            </control>
+            <control type="image">
+              <left>2</left>
+              <top>2</top>
+              <width>332</width>
+              <height>4</height>
+              <texture colordiffuse="primary">white.png</texture>
+            </control>
+            <control type="image">
+              <left>10</left>
+              <top>10</top>
+              <width>316</width>
+              <height>196</height>
+              <aspectratio>scale</aspectratio>
+              <texture fallback="icons/default-art.png" background="true">$INFO[ListItem.Art(thumb)]</texture>
+            </control>
+            <control type="label">
+              <left>12</left>
+              <top>212</top>
+              <width>312</width>
+              <height>34</height>
+              <font>font_sm_bold</font>
+              <textcolor>primary</textcolor>
+              <scroll>true</scroll>
+              <label>$INFO[ListItem.Label]</label>
+            </control>
+            <control type="label">
+              <left>12</left>
+              <top>246</top>
+              <width>312</width>
+              <height>28</height>
+              <font>font_xs</font>
+              <textcolor>secondary</textcolor>
+              <label>$INFO[ListItem.Label2]</label>
+            </control>
+            <control type="label">
+              <left>12</left>
+              <top>282</top>
+              <width>312</width>
+              <height>26</height>
+              <font>font_xs_bold</font>
+              <textcolor>accent</textcolor>
+              <label>▶ JUMP TO MARKER</label>
+            </control>
+            <!-- Glowing phosphor focus border -->
+            <control type="image">
+              <left>-6</left>
+              <top>-6</top>
+              <width>348</width>
+              <height>340</height>
+              <texture border="12" colordiffuse="primary">frame-focus.png</texture>
+            </control>
+          </control>
+        </focusedlayout>
+      </control>
+
+      <!-- Footer hints -->
+      <control type="label">
+        <left>72</left>
+        <top>508</top>
+        <width>1776</width>
+        <height>28</height>
+        <font>font_xs_bold</font>
+        <textcolor>text_faint</textcolor>
+        <aligny>center</aligny>
+        <label>[ OK ] SELECT    [ UP / DOWN ] SWITCH    [ BACK ] CLOSE    ASCIIFIN // BOOKMARKS</label>
+      </control>
+    </control>
+  </controls>
+</window>

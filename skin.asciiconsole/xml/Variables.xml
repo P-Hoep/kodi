@@ -1,0 +1,109 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<includes>
+  <!-- Smart Poster / Thumbnail resolution -->
+  <variable name="PosterArtVar">
+    <value condition="!String.IsEmpty(ListItem.Art(poster))">$INFO[ListItem.Art(poster)]</value>
+    <value condition="!String.IsEmpty(ListItem.Art(tvshow.poster))">$INFO[ListItem.Art(tvshow.poster)]</value>
+    <value condition="!String.IsEmpty(ListItem.Art(season.poster))">$INFO[ListItem.Art(season.poster)]</value>
+    <value condition="!String.IsEmpty(ListItem.Art(thumb))">$INFO[ListItem.Art(thumb)]</value>
+    <value condition="!String.IsEmpty(ListItem.Icon)">$INFO[ListItem.Icon]</value>
+    <value>icons/default-art.png</value>
+  </variable>
+
+  <variable name="LandscapeArtVar">
+    <value condition="!String.IsEmpty(ListItem.Art(landscape))">$INFO[ListItem.Art(landscape)]</value>
+    <value condition="!String.IsEmpty(ListItem.Art(fanart))">$INFO[ListItem.Art(fanart)]</value>
+    <value condition="!String.IsEmpty(ListItem.Art(thumb))">$INFO[ListItem.Art(thumb)]</value>
+    <value condition="!String.IsEmpty(ListItem.Icon)">$INFO[ListItem.Icon]</value>
+    <value>icons/default-art.png</value>
+  </variable>
+
+  <variable name="FanartVar">
+    <value condition="!String.IsEmpty(ListItem.Art(fanart))">$INFO[ListItem.Art(fanart)]</value>
+    <value condition="!String.IsEmpty(ListItem.Art(tvshow.fanart))">$INFO[ListItem.Art(tvshow.fanart)]</value>
+    <value condition="!String.IsEmpty(Player.Art(fanart))">$INFO[Player.Art(fanart)]</value>
+    <value></value>
+  </variable>
+
+  <!-- Compact terminal status badge for media cards & rows -->
+  <variable name="ItemBadgeVar">
+    <value condition="ListItem.IsResumable">[$INFO[ListItem.PercentPlayed]%]</value>
+    <value condition="Integer.IsGreater(ListItem.Property(UnWatchedEpisodes),0)">[+$INFO[ListItem.Property(UnWatchedEpisodes)]]</value>
+    <value condition="String.IsEqual(ListItem.Overlay,OverlayWatched.png)">[DONE]</value>
+    <value condition="!String.IsEmpty(ListItem.Episode) + !String.IsEmpty(ListItem.Season)">[S$INFO[ListItem.Season]E$INFO[ListItem.Episode]]</value>
+    <value condition="!String.IsEmpty(ListItem.Year)">[$INFO[ListItem.Year]]</value>
+    <value condition="!String.IsEmpty(ListItem.AddonVersion)">[v$INFO[ListItem.AddonVersion]]</value>
+    <value condition="ListItem.IsFolder">[DIR]</value>
+    <value>[ITEM]</value>
+  </variable>
+
+  <!-- Secondary metadata line for list & card items -->
+  <variable name="ItemSubtitleVar">
+    <value condition="!String.IsEmpty(ListItem.TVShowTitle) + !String.IsEmpty(ListItem.Season)">$INFO[ListItem.TVShowTitle] • S$INFO[ListItem.Season]E$INFO[ListItem.Episode]</value>
+    <value condition="!String.IsEmpty(ListItem.Artist) + !String.IsEmpty(ListItem.Album)">$INFO[ListItem.Artist] • $INFO[ListItem.Album]</value>
+    <value condition="!String.IsEmpty(ListItem.Artist)">$INFO[ListItem.Artist]</value>
+    <value condition="!String.IsEmpty(ListItem.Genre) + !String.IsEmpty(ListItem.Duration)">$INFO[ListItem.Genre] • $INFO[ListItem.Duration]</value>
+    <value condition="!String.IsEmpty(ListItem.Genre)">$INFO[ListItem.Genre]</value>
+    <value condition="!String.IsEmpty(ListItem.AddonCreator)">BY $INFO[ListItem.AddonCreator]</value>
+    <value condition="!String.IsEmpty(ListItem.Label2)">$INFO[ListItem.Label2]</value>
+    <value>$INFO[ListItem.DBType]</value>
+  </variable>
+
+  <!-- Rating badge in amber -->
+  <variable name="ItemRatingVar">
+    <value condition="!String.IsEmpty(ListItem.Rating)">◆ $INFO[ListItem.Rating]</value>
+    <value condition="!String.IsEmpty(ListItem.UserRating)">◆ $INFO[ListItem.UserRating]</value>
+    <value></value>
+  </variable>
+
+  <!-- Stream technical flags for OSD / Video Info -->
+  <variable name="VideoResFlagVar">
+    <value condition="String.IsEqual(VideoPlayer.VideoResolution,4K) | String.IsEqual(ListItem.VideoResolution,4K)">[ 4K UHD ]</value>
+    <value condition="String.IsEqual(VideoPlayer.VideoResolution,1080) | String.IsEqual(ListItem.VideoResolution,1080)">[ 1080P ]</value>
+    <value condition="String.IsEqual(VideoPlayer.VideoResolution,720) | String.IsEqual(ListItem.VideoResolution,720)">[ 720P ]</value>
+    <value condition="!String.IsEmpty(VideoPlayer.VideoResolution)">[ $INFO[VideoPlayer.VideoResolution]P ]</value>
+    <value condition="!String.IsEmpty(ListItem.VideoResolution)">[ $INFO[ListItem.VideoResolution]P ]</value>
+    <value></value>
+  </variable>
+
+  <variable name="AudioChannelsFlagVar">
+    <value condition="String.IsEqual(VideoPlayer.AudioChannels,8) | String.IsEqual(ListItem.AudioChannels,8)">[ 7.1 ]</value>
+    <value condition="String.IsEqual(VideoPlayer.AudioChannels,6) | String.IsEqual(ListItem.AudioChannels,6)">[ 5.1 ]</value>
+    <value condition="String.IsEqual(VideoPlayer.AudioChannels,2) | String.IsEqual(ListItem.AudioChannels,2)">[ 2.0 ]</value>
+    <value condition="!String.IsEmpty(VideoPlayer.AudioChannels)">[ $INFO[VideoPlayer.AudioChannels]CH ]</value>
+    <value condition="!String.IsEmpty(ListItem.AudioChannels)">[ $INFO[ListItem.AudioChannels]CH ]</value>
+    <value></value>
+  </variable>
+
+  <!-- Active player title -->
+  <variable name="PlayerTitleVar">
+    <value condition="!String.IsEmpty(VideoPlayer.TVShowTitle)">$INFO[VideoPlayer.TVShowTitle] • S$INFO[VideoPlayer.Season]E$INFO[VideoPlayer.Episode] • $INFO[VideoPlayer.Title]</value>
+    <value condition="!String.IsEmpty(VideoPlayer.Title)">$INFO[VideoPlayer.Title]</value>
+    <value condition="!String.IsEmpty(MusicPlayer.Artist) + !String.IsEmpty(MusicPlayer.Title)">$INFO[MusicPlayer.Artist] — $INFO[MusicPlayer.Title]</value>
+    <value condition="!String.IsEmpty(Player.Title)">$INFO[Player.Title]</value>
+    <value>$INFO[Player.Filename]</value>
+  </variable>
+
+  <!-- Window breadcrumb header -->
+  <variable name="WindowSectionVar">
+    <value condition="!String.IsEmpty(Container.FolderName)">$INFO[Container.FolderName]</value>
+    <value condition="Window.IsActive(videos)">VIDEOS</value>
+    <value condition="Window.IsActive(music)">MUSIC</value>
+    <value condition="Window.IsActive(programs)">PROGRAMS</value>
+    <value condition="Window.IsActive(pictures)">PICTURES</value>
+    <value condition="Window.IsActive(addonbrowser)">ADD-ONS</value>
+    <value condition="Window.IsActive(favouritesbrowser)">FAVOURITES</value>
+    <value condition="Window.IsActive(filemanager)">FILE MANAGER</value>
+    <value condition="Window.IsActive(settings)">SETTINGS</value>
+    <value>CONSOLE</value>
+  </variable>
+
+  <!-- Playback status indicator -->
+  <variable name="PlayStatusBadgeVar">
+    <value condition="Player.Paused">[ || PAUSED ]</value>
+    <value condition="Player.Forwarding">[ ►► FFWD ]</value>
+    <value condition="Player.Rewinding">[ ◄◄ REW ]</value>
+    <value condition="Player.Caching">[ ... BUFFERING $INFO[Player.CacheLevel]% ]</value>
+    <value>[ ▶ PLAYING ]</value>
+  </variable>
+</includes>

@@ -1,0 +1,35 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Monochrome CRT Palette -->
+<colors>
+  <color name="canvas">FF040404</color>
+  <color name="panel">FF0D0D0D</color>
+  <color name="surface">FF181818</color>
+  <color name="dialog_bg">F5090909</color>
+  <color name="scrim">D9020202</color>
+
+  <color name="primary">FFF2F2F2</color>
+  <color name="primary_dim">55F2F2F2</color>
+  <color name="primary_soft">22F2F2F2</color>
+  <color name="secondary">FFC0C0C0</color>
+  <color name="accent">FFFFFFFF</color>
+  <color name="danger">FFFF6B6B</color>
+
+  <color name="text">FFEAEAEA</color>
+  <color name="text_dim">FF888888</color>
+  <color name="text_faint">FF505050</color>
+  <color name="text_ink">FF040404</color>
+  <color name="border">FF3D3D3D</color>
+  <color name="border_bright">FFF2F2F2</color>
+  <color name="scanline">FFFFFFFF</color>
+
+  <color name="background">FF040404</color>
+  <color name="dialog_tint">F5090909</color>
+  <color name="white">FFEAEAEA</color>
+  <color name="grey">FF888888</color>
+  <color name="black">FF040404</color>
+  <color name="button_focus">FFF2F2F2</color>
+  <color name="selected">FFFFFFFF</color>
+  <color name="disabled">FF505050</color>
+  <color name="invalid">FFFF6B6B</color>
+  <color name="text_shadow">66000000</color>
+</colors>

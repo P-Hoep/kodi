@@ -1,0 +1,405 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<window>
+  <onload condition="!Player.PauseEnabled">SetFocus(603)</onload>
+  <defaultcontrol always="true">602</defaultcontrol>
+  <depth>DepthOSD</depth>
+  <controls>
+    <!-- Click outside dock to close the OSD -->
+    <control type="button">
+      <description>background close area</description>
+      <left>0</left>
+      <top>0</top>
+      <width>100%</width>
+      <bottom>300</bottom>
+      <texturefocus></texturefocus>
+      <texturenofocus></texturenofocus>
+      <onclick>Action(close)</onclick>
+    </control>
+
+    <!-- ================= BOTTOM CRT TERMINAL TRANSPORT CONSOLE ================= -->
+    <control type="group" id="200">
+      <animation effect="fade" start="0" end="100" time="160">WindowOpen</animation>
+      <animation effect="slide" start="0,260" end="0,0" time="180" tween="cubic" easing="out">WindowOpen</animation>
+      <animation effect="fade" start="100" end="0" time="120">WindowClose</animation>
+      <bottom>0</bottom>
+      <height>300</height>
+      <visible>![Window.IsVisible(SliderDialog) | Window.IsVisible(1110) | Window.IsVisible(osdaudiosettings) | Window.IsVisible(osdvideosettings) | Window.IsVisible(VideoBookmarks) | Window.IsVisible(playerprocessinfo) | Window.IsVisible(osdcmssettings) | Window.IsVisible(PVROSDChannels) | Window.IsVisible(pvrchannelguide)]</visible>
+      <animation effect="fade" time="200">VisibleChange</animation>
+
+      <!-- Translucent CRT bottom fade -->
+      <control type="image">
+        <left>0</left>
+        <top>0</top>
+        <width>1920</width>
+        <height>300</height>
+        <texture>osd-fade-bottom.png</texture>
+      </control>
+
+      <!-- Title row -->
+      <control type="label">
+        <left>56</left>
+        <top>18</top>
+        <width>1200</width>
+        <height>36</height>
+        <font>font_md_bold</font>
+        <textcolor>primary</textcolor>
+        <shadowcolor>text_shadow</shadowcolor>
+        <scroll>true</scroll>
+        <label>$VAR[PlayerTitleVar]</label>
+      </control>
+      <control type="label">
+        <right>56</right>
+        <top>18</top>
+        <width>560</width>
+        <height>36</height>
+        <font>font_md_bold</font>
+        <textcolor>accent</textcolor>
+        <shadowcolor>text_shadow</shadowcolor>
+        <align>right</align>
+        <label>$VAR[PlayStatusBadgeVar]</label>
+      </control>
+
+      <!-- Flags + clock row -->
+      <control type="label">
+        <left>56</left>
+        <top>54</top>
+        <width>1100</width>
+        <height>28</height>
+        <font>font_sm_bold</font>
+        <textcolor>secondary</textcolor>
+        <shadowcolor>text_shadow</shadowcolor>
+        <label>$VAR[VideoResFlagVar] $VAR[AudioChannelsFlagVar]</label>
+      </control>
+      <control type="label">
+        <right>56</right>
+        <top>52</top>
+        <width>420</width>
+        <height>30</height>
+        <font>font_md_bold</font>
+        <textcolor>primary</textcolor>
+        <shadowcolor>text_shadow</shadowcolor>
+        <align>right</align>
+        <label>$INFO[System.Time]</label>
+      </control>
+
+      <!-- Dock panel -->
+      <control type="image">
+        <left>40</left>
+        <top>124</top>
+        <width>1840</width>
+        <height>140</height>
+        <texture border="6" colordiffuse="dialog_bg">solid-rounded.png</texture>
+      </control>
+      <control type="image">
+        <left>40</left>
+        <top>124</top>
+        <width>1840</width>
+        <height>140</height>
+        <texture border="6" colordiffuse="border">frame-border.png</texture>
+      </control>
+      <control type="image">
+        <left>40</left>
+        <top>124</top>
+        <width>1840</width>
+        <height>4</height>
+        <texture colordiffuse="primary">white.png</texture>
+      </control>
+
+      <!-- Seek progress track : cache level + current position -->
+      <control type="progress">
+        <left>64</left>
+        <top>138</top>
+        <width>1792</width>
+        <height>16</height>
+        <info>Player.ProgressCache</info>
+        <texturebg border="2" colordiffuse="border">progress-track.png</texturebg>
+        <midtexture border="2" colordiffuse="primary_dim">progress-fill.png</midtexture>
+      </control>
+      <control type="progress">
+        <left>64</left>
+        <top>138</top>
+        <width>1792</width>
+        <height>16</height>
+        <info>Player.Progress</info>
+        <texturebg border="2" colordiffuse="border">progress-track.png</texturebg>
+        <midtexture border="2" colordiffuse="primary">progress-fill.png</midtexture>
+      </control>
+      <control type="image">
+        <left>64</left>
+        <top>138</top>
+        <width>1792</width>
+        <height>16</height>
+        <texture colordiffuse="scanline">crt-scanlines.png</texture>
+      </control>
+      <control type="slider">
+        <left>64</left>
+        <top>132</top>
+        <width>1792</width>
+        <height>28</height>
+        <info>Player.Progress</info>
+        <action>seek</action>
+        <texturesliderbar colordiffuse="primary_soft">white.png</texturesliderbar>
+        <textureslidernib colordiffuse="secondary">slider-nib.png</textureslidernib>
+        <textureslidernibfocus colordiffuse="primary">slider-nib.png</textureslidernibfocus>
+        <onup>87</onup>
+        <ondown>201</ondown>
+        <onleft>StepBack</onleft>
+        <onright>StepForward</onright>
+        <visible>Player.SeekEnabled + !VideoPlayer.Content(livetv)</visible>
+      </control>
+
+      <!-- Header divider -->
+      <control type="image">
+        <left>64</left>
+        <top>164</top>
+        <width>1792</width>
+        <height>2</height>
+        <texture colordiffuse="border">white.png</texture>
+      </control>
+
+      <!-- Transport + tool console -->
+      <control type="grouplist" id="201">
+        <left>64</left>
+        <top>174</top>
+        <width>1792</width>
+        <height>58</height>
+        <orientation>horizontal</orientation>
+        <itemgap>10</itemgap>
+        <align>left</align>
+        <onup>87</onup>
+        <ondown>noop</ondown>
+
+        <control type="button" id="600">
+          <description>Previous</description>
+          <width>116</width>
+          <height>58</height>
+          <label>[ |◄ ]</label>
+          <font>font_sm_bold</font>
+          <textcolor>text</textcolor>
+          <focusedcolor>text_ink</focusedcolor>
+          <disabledcolor>text_faint</disabledcolor>
+          <textoffsetx>0</textoffsetx>
+          <align>center</align>
+          <aligny>center</aligny>
+          <texturefocus border="6" colordiffuse="primary">solid-rounded.png</texturefocus>
+          <texturenofocus border="6" colordiffuse="border">frame-border.png</texturenofocus>
+          <onclick>PlayerControl(Previous)</onclick>
+          <visible>Player.HasSceneMarkers | Player.ChapterCount | Integer.IsGreater(Playlist.Length(video),1) | [Player.SeekEnabled + VideoPlayer.Content(livetv)]</visible>
+        </control>
+
+        <control type="button" id="601">
+          <description>Rewind</description>
+          <width>116</width>
+          <height>58</height>
+          <label>[ ◄◄ ]</label>
+          <font>font_sm_bold</font>
+          <textcolor>text</textcolor>
+          <focusedcolor>text_ink</focusedcolor>
+          <disabledcolor>text_faint</disabledcolor>
+          <textoffsetx>0</textoffsetx>
+          <align>center</align>
+          <aligny>center</aligny>
+          <texturefocus border="6" colordiffuse="primary">solid-rounded.png</texturefocus>
+          <texturenofocus border="6" colordiffuse="border">frame-border.png</texturenofocus>
+          <onclick condition="Player.Paused">PlayerControl(Play)</onclick>
+          <onclick condition="!Player.Paused">PlayerControl(Rewind)</onclick>
+          <visible>Player.SeekEnabled + !VideoPlayer.Content(livetv)</visible>
+        </control>
+
+        <control type="button" id="602">
+          <description>Play / Pause</description>
+          <width>156</width>
+          <height>58</height>
+          <label>[ ▶ / || ]</label>
+          <font>font_sm_bold</font>
+          <textcolor>primary</textcolor>
+          <focusedcolor>text_ink</focusedcolor>
+          <disabledcolor>text_faint</disabledcolor>
+          <textoffsetx>0</textoffsetx>
+          <align>center</align>
+          <aligny>center</aligny>
+          <texturefocus border="6" colordiffuse="primary">solid-rounded.png</texturefocus>
+          <texturenofocus border="6" colordiffuse="border_bright">frame-border.png</texturenofocus>
+          <onclick>PlayerControl(Play)</onclick>
+          <visible>Player.PauseEnabled</visible>
+        </control>
+
+        <control type="button" id="603">
+          <description>Stop</description>
+          <width>96</width>
+          <height>58</height>
+          <label>[ ■ ]</label>
+          <font>font_sm_bold</font>
+          <textcolor>text</textcolor>
+          <focusedcolor>text_ink</focusedcolor>
+          <disabledcolor>text_faint</disabledcolor>
+          <textoffsetx>0</textoffsetx>
+          <align>center</align>
+          <aligny>center</aligny>
+          <texturefocus border="6" colordiffuse="primary">solid-rounded.png</texturefocus>
+          <texturenofocus border="6" colordiffuse="border">frame-border.png</texturenofocus>
+          <onclick>PlayerControl(Stop)</onclick>
+        </control>
+
+        <control type="button" id="606">
+          <description>Forward</description>
+          <width>116</width>
+          <height>58</height>
+          <label>[ ►► ]</label>
+          <font>font_sm_bold</font>
+          <textcolor>text</textcolor>
+          <focusedcolor>text_ink</focusedcolor>
+          <disabledcolor>text_faint</disabledcolor>
+          <textoffsetx>0</textoffsetx>
+          <align>center</align>
+          <aligny>center</aligny>
+          <texturefocus border="6" colordiffuse="primary">solid-rounded.png</texturefocus>
+          <texturenofocus border="6" colordiffuse="border">frame-border.png</texturenofocus>
+          <onclick condition="Player.Paused">PlayerControl(Play)</onclick>
+          <onclick condition="!Player.Paused">PlayerControl(Forward)</onclick>
+          <visible>Player.SeekEnabled + !VideoPlayer.Content(livetv)</visible>
+        </control>
+
+        <control type="button" id="607">
+          <description>Next</description>
+          <width>116</width>
+          <height>58</height>
+          <label>[ ►| ]</label>
+          <font>font_sm_bold</font>
+          <textcolor>text</textcolor>
+          <focusedcolor>text_ink</focusedcolor>
+          <disabledcolor>text_faint</disabledcolor>
+          <textoffsetx>0</textoffsetx>
+          <align>center</align>
+          <aligny>center</aligny>
+          <texturefocus border="6" colordiffuse="primary">solid-rounded.png</texturefocus>
+          <texturenofocus border="6" colordiffuse="border">frame-border.png</texturenofocus>
+          <onclick>PlayerControl(Next)</onclick>
+          <visible>Player.HasSceneMarkers | Player.ChapterCount | Integer.IsGreater(Playlist.Length(video),1) | PVR.IsTimeShift</visible>
+        </control>
+
+        <control type="button" id="70046">
+          <description>Subtitle settings</description>
+          <width>130</width>
+          <height>58</height>
+          <label>[ SUBS ]</label>
+          <font>font_sm_bold</font>
+          <textcolor>secondary</textcolor>
+          <focusedcolor>text_ink</focusedcolor>
+          <disabledcolor>text_faint</disabledcolor>
+          <textoffsetx>0</textoffsetx>
+          <align>center</align>
+          <aligny>center</aligny>
+          <texturefocus border="6" colordiffuse="primary">solid-rounded.png</texturefocus>
+          <texturenofocus border="6" colordiffuse="border">frame-border.png</texturenofocus>
+          <onclick>ActivateWindow(osdsubtitlesettings)</onclick>
+          <visible>!VideoPlayer.Content(livetv) | VideoPlayer.HasSubtitles</visible>
+        </control>
+
+        <control type="button" id="70049">
+          <description>Audio settings</description>
+          <width>144</width>
+          <height>58</height>
+          <label>[ AUDIO ]</label>
+          <font>font_sm_bold</font>
+          <textcolor>secondary</textcolor>
+          <focusedcolor>text_ink</focusedcolor>
+          <disabledcolor>text_faint</disabledcolor>
+          <textoffsetx>0</textoffsetx>
+          <align>center</align>
+          <aligny>center</aligny>
+          <texturefocus border="6" colordiffuse="primary">solid-rounded.png</texturefocus>
+          <texturenofocus border="6" colordiffuse="border">frame-border.png</texturenofocus>
+          <onclick>ActivateWindow(osdaudiosettings)</onclick>
+        </control>
+
+        <control type="button" id="70047">
+          <description>Video settings</description>
+          <width>144</width>
+          <height>58</height>
+          <label>[ VIDEO ]</label>
+          <font>font_sm_bold</font>
+          <textcolor>secondary</textcolor>
+          <focusedcolor>text_ink</focusedcolor>
+          <disabledcolor>text_faint</disabledcolor>
+          <textoffsetx>0</textoffsetx>
+          <align>center</align>
+          <aligny>center</aligny>
+          <texturefocus border="6" colordiffuse="primary">solid-rounded.png</texturefocus>
+          <texturenofocus border="6" colordiffuse="border">frame-border.png</texturenofocus>
+          <onclick>ActivateWindow(osdvideosettings)</onclick>
+        </control>
+
+        <control type="button" id="70044">
+          <description>Bookmarks</description>
+          <width>184</width>
+          <height>58</height>
+          <label>[ BOOKMARKS ]</label>
+          <font>font_sm_bold</font>
+          <textcolor>secondary</textcolor>
+          <focusedcolor>text_ink</focusedcolor>
+          <disabledcolor>text_faint</disabledcolor>
+          <textoffsetx>0</textoffsetx>
+          <align>center</align>
+          <aligny>center</aligny>
+          <texturefocus border="6" colordiffuse="primary">solid-rounded.png</texturefocus>
+          <texturenofocus border="6" colordiffuse="border">frame-border.png</texturenofocus>
+          <onclick>ActivateWindow(VideoBookmarks)</onclick>
+          <visible>!VideoPlayer.Content(livetv)</visible>
+        </control>
+
+        <control type="button" id="70043">
+          <description>Info</description>
+          <width>120</width>
+          <height>58</height>
+          <label>[ INFO ]</label>
+          <font>font_sm_bold</font>
+          <textcolor>accent</textcolor>
+          <focusedcolor>text_ink</focusedcolor>
+          <disabledcolor>text_faint</disabledcolor>
+          <textoffsetx>0</textoffsetx>
+          <align>center</align>
+          <aligny>center</aligny>
+          <texturefocus border="6" colordiffuse="primary">solid-rounded.png</texturefocus>
+          <texturenofocus border="6" colordiffuse="border">frame-border.png</texturenofocus>
+          <onclick>Action(Info)</onclick>
+        </control>
+
+        <control type="button" id="70042">
+          <description>Playlist</description>
+          <width>172</width>
+          <height>58</height>
+          <label>[ PLAYLIST ]</label>
+          <font>font_sm_bold</font>
+          <textcolor>secondary</textcolor>
+          <focusedcolor>text_ink</focusedcolor>
+          <disabledcolor>text_faint</disabledcolor>
+          <textoffsetx>0</textoffsetx>
+          <align>center</align>
+          <aligny>center</aligny>
+          <texturefocus border="6" colordiffuse="primary">solid-rounded.png</texturefocus>
+          <texturenofocus border="6" colordiffuse="border">frame-border.png</texturenofocus>
+          <onclick>Dialog.Close(all, true)</onclick>
+          <onclick>ActivateWindow(videoplaylist)</onclick>
+          <visible>Integer.IsGreater(Playlist.Length(video),1)</visible>
+        </control>
+      </control>
+
+      <!-- Hidden seek / step navigation anchor -->
+      <control type="button" id="87">
+        <left>-3000</left>
+        <top>-3000</top>
+        <width>1</width>
+        <height>1</height>
+        <label></label>
+        <font></font>
+        <texturefocus></texturefocus>
+        <texturenofocus></texturenofocus>
+        <onup>200</onup>
+        <ondown>200</ondown>
+        <onleft>StepBack</onleft>
+        <onright>StepForward</onright>
+      </control>
+    </control>
+  </controls>
+</window>

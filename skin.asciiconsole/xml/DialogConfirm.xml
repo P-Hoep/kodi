@@ -1,0 +1,94 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<window>
+  <include>AsciiAnimPopup</include>
+  <controls>
+    <include>AsciiDialogScrim</include>
+    <control type="group">
+      <centertop>50%</centertop>
+      <centerleft>50%</centerleft>
+      <width>860</width>
+      <height>380</height>
+      <include content="AsciiDialogFrame">
+        <param name="width" value="860" />
+        <param name="height" value="380" />
+        <param name="header_label" value="" />
+        <param name="header_id" value="1" />
+      </include>
+
+      <!-- Modal message body -->
+      <control type="textbox" id="9">
+        <left>28</left>
+        <top>88</top>
+        <width>804</width>
+        <height>148</height>
+        <font>font_body</font>
+        <textcolor>text</textcolor>
+        <align>left</align>
+        <autoscroll time="3000" delay="4000" repeat="5000">true</autoscroll>
+      </control>
+
+      <!-- ASCII progress bar (timeout / progress confirm) -->
+      <control type="label">
+        <left>28</left>
+        <top>250</top>
+        <width>28</width>
+        <height>28</height>
+        <font>font_body_bold</font>
+        <textcolor>primary</textcolor>
+        <aligny>center</aligny>
+        <label>[</label>
+        <visible>Control.IsVisible(20)</visible>
+      </control>
+      <control type="progress" id="20">
+        <left>56</left>
+        <top>254</top>
+        <width>752</width>
+        <height>20</height>
+        <info>System.Progressbar</info>
+        <texturebg border="2" colordiffuse="border">progress-track.png</texturebg>
+        <midtexture border="2" colordiffuse="primary">progress-fill.png</midtexture>
+      </control>
+      <control type="label">
+        <right>28</right>
+        <top>250</top>
+        <width>28</width>
+        <height>28</height>
+        <font>font_body_bold</font>
+        <textcolor>primary</textcolor>
+        <align>right</align>
+        <aligny>center</aligny>
+        <label>]</label>
+        <visible>Control.IsVisible(20)</visible>
+      </control>
+
+      <!-- Modal action buttons: No (11) / Yes-OK (10) / Custom (12) -->
+      <control type="grouplist" id="9000">
+        <orientation>horizontal</orientation>
+        <left>0</left>
+        <top>300</top>
+        <width>860</width>
+        <height>56</height>
+        <align>center</align>
+        <itemgap>14</itemgap>
+        <include content="AsciiDialogButton">
+          <param name="id" value="11" />
+          <param name="label" value="" />
+          <param name="width" value="226" />
+          <param name="height" value="54" />
+        </include>
+        <include content="AsciiDialogButton">
+          <param name="id" value="10" />
+          <param name="label" value="" />
+          <param name="width" value="226" />
+          <param name="height" value="54" />
+        </include>
+        <include content="AsciiDialogButton">
+          <param name="id" value="12" />
+          <param name="label" value="" />
+          <param name="width" value="226" />
+          <param name="height" value="54" />
+        </include>
+      </control>
+    </control>
+  </controls>
+</window>

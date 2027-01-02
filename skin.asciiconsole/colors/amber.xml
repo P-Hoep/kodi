@@ -1,0 +1,35 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Amber Terminal Palette -->
+<colors>
+  <color name="canvas">FF080500</color>
+  <color name="panel">FF120C02</color>
+  <color name="surface">FF1F1504</color>
+  <color name="dialog_bg">F50D0801</color>
+  <color name="scrim">D9050300</color>
+
+  <color name="primary">FFFFB000</color>
+  <color name="primary_dim">55FFB000</color>
+  <color name="primary_soft">22FFB000</color>
+  <color name="secondary">FFFFD670</color>
+  <color name="accent">FFFF8800</color>
+  <color name="danger">FFFF5252</color>
+
+  <color name="text">FFFFF0CC</color>
+  <color name="text_dim">FF9E7B38</color>
+  <color name="text_faint">FF664D1E</color>
+  <color name="text_ink">FF080500</color>
+  <color name="border">FF52390A</color>
+  <color name="border_bright">FFFFB000</color>
+  <color name="scanline">FFFFB000</color>
+
+  <color name="background">FF080500</color>
+  <color name="dialog_tint">F50D0801</color>
+  <color name="white">FFFFF0CC</color>
+  <color name="grey">FF9E7B38</color>
+  <color name="black">FF080500</color>
+  <color name="button_focus">FFFFB000</color>
+  <color name="selected">FFFF8800</color>
+  <color name="disabled">FF664D1E</color>
+  <color name="invalid">FFFF5252</color>
+  <color name="text_shadow">66000000</color>
+</colors>

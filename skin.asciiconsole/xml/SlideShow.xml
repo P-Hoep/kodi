@@ -1,0 +1,115 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<window>
+  <controls>
+    <!-- Video slideshow placeholder mark -->
+    <control type="image">
+      <centerleft>50%</centerleft>
+      <centertop>50%</centertop>
+      <width>96</width>
+      <height>96</height>
+      <texture colordiffuse="text_dim">icons/pictures.png</texture>
+      <visible>SlideShow.IsVideo</visible>
+      <visible>![Player.Playing + Player.HasVideo] | SlideShow.IsPaused</visible>
+    </control>
+
+    <!-- ================= SUBTLE CRT SLIDESHOW HUD ================= -->
+    <control type="group">
+      <bottom>0</bottom>
+      <height>140</height>
+      <visible>SlideShow.IsPaused | Player.ShowInfo</visible>
+      <animation effect="fade" time="200">VisibleChange</animation>
+
+      <!-- Translucent CRT bottom fade -->
+      <control type="image">
+        <left>0</left>
+        <top>0</top>
+        <width>1920</width>
+        <height>140</height>
+        <texture>osd-fade-bottom.png</texture>
+      </control>
+
+      <!-- Subtle HUD panel -->
+      <control type="image">
+        <left>40</left>
+        <top>32</top>
+        <width>1840</width>
+        <height>84</height>
+        <texture border="6" colordiffuse="dialog_bg">solid-rounded.png</texture>
+      </control>
+      <control type="image">
+        <left>40</left>
+        <top>32</top>
+        <width>1840</width>
+        <height>84</height>
+        <texture border="6" colordiffuse="border">frame-border.png</texture>
+      </control>
+      <control type="image">
+        <left>42</left>
+        <top>34</top>
+        <width>4</width>
+        <height>80</height>
+        <texture colordiffuse="primary">white.png</texture>
+      </control>
+
+      <!-- Filename / EXIF date -->
+      <control type="label">
+        <left>68</left>
+        <top>42</top>
+        <width>1300</width>
+        <height>34</height>
+        <font>font_md_bold</font>
+        <textcolor>text</textcolor>
+        <shadowcolor>text_shadow</shadowcolor>
+        <scroll>true</scroll>
+        <label>$INFO[SlideShow.Filename]</label>
+      </control>
+      <control type="label">
+        <right>64</right>
+        <top>42</top>
+        <width>560</width>
+        <height>34</height>
+        <font>font_body</font>
+        <textcolor>secondary</textcolor>
+        <shadowcolor>text_shadow</shadowcolor>
+        <align>right</align>
+        <label>$INFO[SlideShow.EXIFtime]</label>
+      </control>
+
+      <!-- Terminal status line -->
+      <control type="label">
+        <left>68</left>
+        <top>78</top>
+        <width>900</width>
+        <height>24</height>
+        <font>font_xs_bold</font>
+        <textcolor>text_dim</textcolor>
+        <aligny>center</aligny>
+        <label>[ SLIDESHOW ]  $INFO[System.Time]</label>
+      </control>
+      <control type="label">
+        <right>64</right>
+        <top>78</top>
+        <width>400</width>
+        <height>24</height>
+        <font>font_xs_bold</font>
+        <textcolor>accent</textcolor>
+        <align>right</align>
+        <aligny>center</aligny>
+        <label>[ || PAUSED ]</label>
+        <visible>SlideShow.IsPaused</visible>
+      </control>
+      <control type="label">
+        <right>64</right>
+        <top>78</top>
+        <width>400</width>
+        <height>24</height>
+        <font>font_xs_bold</font>
+        <textcolor>primary</textcolor>
+        <align>right</align>
+        <aligny>center</aligny>
+        <label>[ ▶ PLAYING ]</label>
+        <visible>!SlideShow.IsPaused</visible>
+      </control>
+    </control>
+  </controls>
+</window>

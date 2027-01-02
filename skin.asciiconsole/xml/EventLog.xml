@@ -1,0 +1,259 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<window>
+  <defaultcontrol always="true">50</defaultcontrol>
+  <backgroundcolor>canvas</backgroundcolor>
+  <views>50</views>
+  <menucontrol>9000</menucontrol>
+  <controls>
+    <include>AsciiCanvas</include>
+
+    <include content="AsciiHeader">
+      <param name="section" value="EVENT LOG // TERMINAL" />
+      <param name="subtitle" value="$INFO[Container.NumItems,, ITEMS  •  SORT: ]$INFO[Container.SortMethod]" />
+    </include>
+
+    <!-- ================= EVENT LOG STREAM ================= -->
+    <control type="group">
+      <left>48</left>
+      <top>152</top>
+      <width>1824</width>
+      <height>854</height>
+      <include content="AsciiPanelBox">
+        <param name="width" value="1824" />
+        <param name="height" value="854" />
+      </include>
+
+      <control type="label">
+        <left>22</left>
+        <top>14</top>
+        <width>1000</width>
+        <height>32</height>
+        <font>font_sm_bold</font>
+        <textcolor>secondary</textcolor>
+        <label>[COLOR primary]> [/COLOR]EVENT STREAM // CHRONOLOGICAL</label>
+      </control>
+      <control type="label">
+        <right>22</right>
+        <top>14</top>
+        <width>420</width>
+        <height>32</height>
+        <font>font_sm_bold</font>
+        <textcolor>accent</textcolor>
+        <align>right</align>
+        <label>$INFO[Container.NumItems,, ITEMS]</label>
+      </control>
+      <control type="image">
+        <left>22</left>
+        <top>50</top>
+        <width>1780</width>
+        <height>2</height>
+        <texture colordiffuse="border">white.png</texture>
+      </control>
+
+      <control type="fixedlist" id="50">
+        <viewtype label="31012">list</viewtype>
+        <left>14</left>
+        <top>64</top>
+        <width>1760</width>
+        <height>766</height>
+        <onleft>9000</onleft>
+        <onright>60</onright>
+        <onup>50</onup>
+        <ondown>50</ondown>
+        <movement>2</movement>
+        <focusposition>3</focusposition>
+        <pagecontrol>60</pagecontrol>
+        <scrolltime tween="cubic" easing="out">220</scrolltime>
+        <itemlayout width="1760" height="116">
+          <control type="image">
+            <left>0</left>
+            <top>114</top>
+            <width>1760</width>
+            <height>1</height>
+            <texture colordiffuse="border">white.png</texture>
+          </control>
+          <control type="label">
+            <left>14</left>
+            <top>6</top>
+            <width>1300</width>
+            <height>32</height>
+            <font>font_body_bold</font>
+            <textcolor>text</textcolor>
+            <aligny>center</aligny>
+            <scroll>true</scroll>
+            <label>$INFO[ListItem.Label]</label>
+          </control>
+          <control type="label">
+            <right>14</right>
+            <top>6</top>
+            <width>400</width>
+            <height>32</height>
+            <font>font_sm_bold</font>
+            <textcolor>secondary</textcolor>
+            <align>right</align>
+            <aligny>center</aligny>
+            <label>$INFO[ListItem.Label2]</label>
+          </control>
+          <control type="textbox">
+            <left>14</left>
+            <top>42</top>
+            <width>1730</width>
+            <height>66</height>
+            <font>font_sm</font>
+            <textcolor>text_dim</textcolor>
+            <scroll>false</scroll>
+            <label>$INFO[ListItem.Property(Event.Description)]</label>
+          </control>
+        </itemlayout>
+        <focusedlayout width="1760" height="116">
+          <control type="image">
+            <left>0</left>
+            <top>2</top>
+            <width>1760</width>
+            <height>108</height>
+            <texture border="6" colordiffuse="primary">solid-rounded.png</texture>
+          </control>
+          <control type="label">
+            <left>18</left>
+            <top>6</top>
+            <width>1296</width>
+            <height>32</height>
+            <font>font_body_bold</font>
+            <textcolor>text_ink</textcolor>
+            <aligny>center</aligny>
+            <scroll>true</scroll>
+            <label>▶ $INFO[ListItem.Label]</label>
+          </control>
+          <control type="label">
+            <right>18</right>
+            <top>6</top>
+            <width>400</width>
+            <height>32</height>
+            <font>font_sm_bold</font>
+            <textcolor>text_ink</textcolor>
+            <align>right</align>
+            <aligny>center</aligny>
+            <label>$INFO[ListItem.Label2]</label>
+          </control>
+          <control type="textbox">
+            <left>18</left>
+            <top>42</top>
+            <width>1722</width>
+            <height>62</height>
+            <font>font_sm</font>
+            <textcolor>text_ink</textcolor>
+            <scroll>false</scroll>
+            <label>$INFO[ListItem.Property(Event.Description)]</label>
+          </control>
+        </focusedlayout>
+      </control>
+
+      <control type="scrollbar" id="60">
+        <right>12</right>
+        <top>64</top>
+        <width>10</width>
+        <height>766</height>
+        <onleft>50</onleft>
+        <onright>50</onright>
+      </control>
+    </control>
+
+    <!-- ================= EVENT LOG SLIDE-OUT SIDEBAR ================= -->
+    <control type="group">
+      <left>0</left>
+      <top>0</top>
+      <width>400</width>
+      <height>1080</height>
+      <animation effect="slide" start="-410,0" end="0,0" time="180" tween="cubic" easing="out" condition="ControlGroup(9000).HasFocus()">Conditional</animation>
+      <visible>ControlGroup(9000).HasFocus()</visible>
+      <!-- Dim rest of screen -->
+      <control type="image">
+        <left>400</left>
+        <top>0</top>
+        <width>1520</width>
+        <height>1080</height>
+        <texture colordiffuse="scrim">white.png</texture>
+      </control>
+      <!-- Sidebar surface -->
+      <control type="image">
+        <left>0</left>
+        <top>0</top>
+        <width>400</width>
+        <height>1080</height>
+        <texture colordiffuse="dialog_bg">white.png</texture>
+      </control>
+      <control type="image">
+        <left>398</left>
+        <top>0</top>
+        <width>3</width>
+        <height>1080</height>
+        <texture colordiffuse="primary">white.png</texture>
+      </control>
+      <control type="label">
+        <left>28</left>
+        <top>40</top>
+        <width>344</width>
+        <height>42</height>
+        <font>font_md_bold</font>
+        <textcolor>secondary</textcolor>
+        <label>[COLOR primary]> [/COLOR]$LOCALIZE[31016]</label>
+      </control>
+      <control type="image">
+        <left>28</left>
+        <top>88</top>
+        <width>344</width>
+        <height>2</height>
+        <texture colordiffuse="border">white.png</texture>
+      </control>
+      <control type="grouplist" id="9000">
+        <left>28</left>
+        <top>110</top>
+        <width>344</width>
+        <height>860</height>
+        <itemgap>10</itemgap>
+        <onright>50</onright>
+        <onback>50</onback>
+        <onup>9000</onup>
+        <ondown>9000</ondown>
+        <control type="togglebutton" id="4">
+          <description>Sort order</description>
+          <include>AsciiSidebarButton</include>
+          <label>[ ORDER: $LOCALIZE[584] ]</label>
+          <altlabel>[ ORDER: $LOCALIZE[585] ]</altlabel>
+        </control>
+        <control type="button" id="21">
+          <description>Log level</description>
+          <include>AsciiSidebarButton</include>
+          <label>[ LEVEL ]</label>
+        </control>
+        <control type="radiobutton" id="22">
+          <description>Only show current level</description>
+          <include>AsciiSidebarButton</include>
+          <label>[ $LOCALIZE[14120] ]</label>
+        </control>
+        <control type="button" id="20">
+          <description>Clear log</description>
+          <include>AsciiSidebarButton</include>
+          <label>[ $LOCALIZE[192] ]</label>
+        </control>
+        <control type="button" id="501">
+          <description>Logging settings</description>
+          <include>AsciiSidebarButton</include>
+          <label>[ $LOCALIZE[5] ]</label>
+          <onclick>ActivateWindow(systemsettings,logging)</onclick>
+        </control>
+        <control type="button" id="24">
+          <description>Home</description>
+          <include>AsciiSidebarButton</include>
+          <label>[ $LOCALIZE[10000] ]</label>
+          <onclick>ActivateWindow(Home)</onclick>
+        </control>
+      </control>
+    </control>
+
+    <include content="AsciiFooter">
+      <param name="hints" value="[▲▼] SCROLL    [OK] DETAILS    [BACK] RETURN    [MENU] OPTIONS" />
+    </include>
+    <include>AsciiOverlay</include>
+  </controls>
+</window>

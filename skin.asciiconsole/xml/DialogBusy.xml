@@ -1,0 +1,57 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<window>
+  <include>AsciiAnimFade</include>
+  <controls>
+    <!-- Minimal CRT loading badge (bottom-right, non-obtrusive) -->
+    <control type="group">
+      <right>48</right>
+      <bottom>76</bottom>
+      <width>310</width>
+      <height>84</height>
+      <visible>!Window.IsActive(startup) + !Player.Caching</visible>
+
+      <control type="image">
+        <left>0</left>
+        <top>0</top>
+        <width>310</width>
+        <height>84</height>
+        <texture border="6" colordiffuse="dialog_bg">solid-rounded.png</texture>
+      </control>
+      <control type="image">
+        <left>0</left>
+        <top>0</top>
+        <width>310</width>
+        <height>84</height>
+        <texture border="6" colordiffuse="border">frame-border.png</texture>
+      </control>
+      <control type="image">
+        <left>2</left>
+        <top>2</top>
+        <width>306</width>
+        <height>3</height>
+        <texture colordiffuse="primary">white.png</texture>
+      </control>
+
+      <!-- Rotating busy ring -->
+      <control type="image">
+        <left>20</left>
+        <top>18</top>
+        <width>48</width>
+        <height>48</height>
+        <texture colordiffuse="primary">busy-ring.png</texture>
+        <animation effect="rotate" center="auto" start="360" end="0" time="1100" loop="true" condition="true">Conditional</animation>
+      </control>
+
+      <control type="label">
+        <left>82</left>
+        <top>0</top>
+        <width>212</width>
+        <height>84</height>
+        <font>font_body_bold</font>
+        <textcolor>primary</textcolor>
+        <aligny>center</aligny>
+        <label>[ LOADING... ]</label>
+      </control>
+    </control>
+  </controls>
+</window>

@@ -1,0 +1,35 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Cyber Cyan Palette -->
+<colors>
+  <color name="canvas">FF02070A</color>
+  <color name="panel">FF061118</color>
+  <color name="surface">FF0B1E2A</color>
+  <color name="dialog_bg">F5040D12</color>
+  <color name="scrim">D9010508</color>
+
+  <color name="primary">FF00F0FF</color>
+  <color name="primary_dim">5500F0FF</color>
+  <color name="primary_soft">2200F0FF</color>
+  <color name="secondary">FF7AF6FF</color>
+  <color name="accent">FFFF4FD8</color>
+  <color name="danger">FFFF5252</color>
+
+  <color name="text">FFE0FAFF</color>
+  <color name="text_dim">FF5C9AA8</color>
+  <color name="text_faint">FF2E5C6B</color>
+  <color name="text_ink">FF02070A</color>
+  <color name="border">FF164A5E</color>
+  <color name="border_bright">FF00F0FF</color>
+  <color name="scanline">FF00F0FF</color>
+
+  <color name="background">FF02070A</color>
+  <color name="dialog_tint">F5040D12</color>
+  <color name="white">FFE0FAFF</color>
+  <color name="grey">FF5C9AA8</color>
+  <color name="black">FF02070A</color>
+  <color name="button_focus">FF00F0FF</color>
+  <color name="selected">FFFF4FD8</color>
+  <color name="disabled">FF2E5C6B</color>
+  <color name="invalid">FFFF5252</color>
+  <color name="text_shadow">66000000</color>
+</colors>

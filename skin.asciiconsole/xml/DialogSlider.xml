@@ -1,0 +1,119 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<window>
+  <defaultcontrol>11</defaultcontrol>
+  <include>AsciiAnimPopup</include>
+  <controls>
+    <!-- Top-center CRT slider modal -->
+    <control type="group">
+      <top>64</top>
+      <centerleft>50%</centerleft>
+      <width>860</width>
+      <height>200</height>
+
+      <control type="image">
+        <left>0</left>
+        <top>0</top>
+        <width>860</width>
+        <height>200</height>
+        <texture border="6" colordiffuse="dialog_bg">solid-rounded.png</texture>
+      </control>
+      <control type="image">
+        <left>0</left>
+        <top>0</top>
+        <width>860</width>
+        <height>200</height>
+        <texture border="6" colordiffuse="primary">frame-border.png</texture>
+      </control>
+      <control type="image">
+        <left>2</left>
+        <top>2</top>
+        <width>856</width>
+        <height>4</height>
+        <texture colordiffuse="primary">white.png</texture>
+      </control>
+      <control type="image">
+        <left>24</left>
+        <top>64</top>
+        <width>812</width>
+        <height>2</height>
+        <texture colordiffuse="border">white.png</texture>
+      </control>
+
+      <!-- Dialog header -->
+      <control type="label" id="10">
+        <description>Dialog header</description>
+        <left>32</left>
+        <top>8</top>
+        <width>560</width>
+        <height>52</height>
+        <font>font_md_bold</font>
+        <textcolor>secondary</textcolor>
+        <aligny>center</aligny>
+        <scroll>true</scroll>
+      </control>
+
+      <!-- Slider value -->
+      <control type="label" id="12">
+        <description>Slider Value</description>
+        <right>32</right>
+        <top>8</top>
+        <width>224</width>
+        <height>52</height>
+        <font>font_md_bold</font>
+        <textcolor>primary</textcolor>
+        <align>right</align>
+        <aligny>center</aligny>
+      </control>
+
+      <!-- Left / right arrow glyphs -->
+      <control type="label">
+        <left>22</left>
+        <top>84</top>
+        <width>36</width>
+        <height>48</height>
+        <font>font_lg_bold</font>
+        <textcolor>primary</textcolor>
+        <align>center</align>
+        <aligny>center</aligny>
+        <label>◀</label>
+      </control>
+      <control type="label">
+        <right>22</right>
+        <top>84</top>
+        <width>36</width>
+        <height>48</height>
+        <font>font_lg_bold</font>
+        <textcolor>primary</textcolor>
+        <align>center</align>
+        <aligny>center</aligny>
+        <label>▶</label>
+      </control>
+
+      <!-- Slider -->
+      <control type="slider" id="11">
+        <description>Slider</description>
+        <left>66</left>
+        <top>90</top>
+        <width>728</width>
+        <height>36</height>
+        <orientation>horizontal</orientation>
+        <onup>11</onup>
+        <ondown>11</ondown>
+        <onleft>11</onleft>
+        <onright>11</onright>
+      </control>
+
+      <!-- Terminal scale footer -->
+      <control type="label">
+        <left>32</left>
+        <top>154</top>
+        <width>796</width>
+        <height>28</height>
+        <font>font_xs_bold</font>
+        <textcolor>text_faint</textcolor>
+        <aligny>center</aligny>
+        <label>· ADJUST VALUE WITH ◄ ►   [ OK ] ACCEPT   [ BACK ] CANCEL</label>
+      </control>
+    </control>
+  </controls>
+</window>

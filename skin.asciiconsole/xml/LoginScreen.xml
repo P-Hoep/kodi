@@ -1,0 +1,227 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<window>
+  <defaultcontrol always="true">52</defaultcontrol>
+  <backgroundcolor>canvas</backgroundcolor>
+  <controls>
+    <include>AsciiCanvas</include>
+    <include>AsciiOverlay</include>
+
+    <!-- Terminal boot header -->
+    <control type="label">
+      <left>0</left>
+      <top>120</top>
+      <width>100%</width>
+      <height>80</height>
+      <font>font_title</font>
+      <textcolor>primary</textcolor>
+      <align>center</align>
+      <aligny>center</aligny>
+      <label>ASCII://KODI</label>
+    </control>
+    <control type="label">
+      <left>0</left>
+      <top>202</top>
+      <width>100%</width>
+      <height>34</height>
+      <font>font_sm_bold</font>
+      <textcolor>secondary</textcolor>
+      <align>center</align>
+      <aligny>center</aligny>
+      <label>[ SELECT YOUR KODI PROFILE TO LOGIN ]</label>
+    </control>
+    <control type="image">
+      <left>760</left>
+      <top>244</top>
+      <width>400</width>
+      <height>2</height>
+      <texture colordiffuse="border">white.png</texture>
+    </control>
+
+    <!-- Profile selector -->
+    <control type="fixedlist" id="52">
+      <left>0</left>
+      <right>0</right>
+      <top>288</top>
+      <height>406</height>
+      <onleft>52</onleft>
+      <onright>52</onright>
+      <onup>20</onup>
+      <ondown>20</ondown>
+      <focusposition>2</focusposition>
+      <orientation>horizontal</orientation>
+      <scrolltime tween="cubic" easing="out">400</scrolltime>
+
+      <itemlayout width="420" height="400">
+        <control type="image">
+          <left>14</left>
+          <top>10</top>
+          <width>392</width>
+          <height>380</height>
+          <texture border="6" colordiffuse="panel">solid-rounded.png</texture>
+        </control>
+        <control type="image">
+          <left>14</left>
+          <top>10</top>
+          <width>392</width>
+          <height>380</height>
+          <texture border="6" colordiffuse="border">frame-border.png</texture>
+        </control>
+        <control type="image">
+          <left>18</left>
+          <top>12</top>
+          <width>384</width>
+          <height>3</height>
+          <texture colordiffuse="border">white.png</texture>
+        </control>
+        <control type="image">
+          <left>110</left>
+          <top>38</top>
+          <width>200</width>
+          <height>200</height>
+          <texture border="6" colordiffuse="canvas">solid-rounded.png</texture>
+        </control>
+        <control type="image">
+          <left>110</left>
+          <top>38</top>
+          <width>200</width>
+          <height>200</height>
+          <texture border="6" colordiffuse="border">frame-border.png</texture>
+        </control>
+        <control type="image">
+          <left>122</left>
+          <top>50</top>
+          <width>176</width>
+          <height>176</height>
+          <aspectratio>keep</aspectratio>
+          <texture fallback="icons/default-art.png">$INFO[ListItem.Icon]</texture>
+        </control>
+        <control type="label">
+          <left>24</left>
+          <top>254</top>
+          <width>372</width>
+          <height>46</height>
+          <font>font_md_bold</font>
+          <textcolor>text</textcolor>
+          <align>center</align>
+          <aligny>center</aligny>
+          <scroll>true</scroll>
+          <label>$INFO[ListItem.Label]</label>
+        </control>
+        <control type="label">
+          <left>24</left>
+          <top>306</top>
+          <width>372</width>
+          <height>28</height>
+          <font>font_xs_bold</font>
+          <textcolor>text_dim</textcolor>
+          <align>center</align>
+          <aligny>center</aligny>
+          <label>$INFO[ListItem.Label2]</label>
+        </control>
+      </itemlayout>
+
+      <focusedlayout width="420" height="400">
+        <control type="image">
+          <left>6</left>
+          <top>0</top>
+          <width>408</width>
+          <height>400</height>
+          <texture border="12" colordiffuse="primary">frame-focus.png</texture>
+        </control>
+        <control type="image">
+          <left>14</left>
+          <top>10</top>
+          <width>392</width>
+          <height>380</height>
+          <texture border="6" colordiffuse="primary">solid-rounded.png</texture>
+        </control>
+        <control type="image">
+          <left>110</left>
+          <top>38</top>
+          <width>200</width>
+          <height>200</height>
+          <texture border="6" colordiffuse="canvas">solid-rounded.png</texture>
+        </control>
+        <control type="image">
+          <left>110</left>
+          <top>38</top>
+          <width>200</width>
+          <height>200</height>
+          <texture border="6" colordiffuse="text_ink">frame-border.png</texture>
+        </control>
+        <control type="image">
+          <left>122</left>
+          <top>50</top>
+          <width>176</width>
+          <height>176</height>
+          <aspectratio>keep</aspectratio>
+          <texture fallback="icons/default-art.png">$INFO[ListItem.Icon]</texture>
+        </control>
+        <control type="label">
+          <left>24</left>
+          <top>254</top>
+          <width>372</width>
+          <height>46</height>
+          <font>font_md_bold</font>
+          <textcolor>text_ink</textcolor>
+          <align>center</align>
+          <aligny>center</aligny>
+          <scroll>true</scroll>
+          <label>▶ $INFO[ListItem.Label]</label>
+        </control>
+        <control type="label">
+          <left>24</left>
+          <top>306</top>
+          <width>372</width>
+          <height>28</height>
+          <font>font_xs_bold</font>
+          <textcolor>canvas</textcolor>
+          <align>center</align>
+          <aligny>center</aligny>
+          <label>$INFO[ListItem.Label2]</label>
+        </control>
+      </focusedlayout>
+    </control>
+
+    <!-- Selected profile status line -->
+    <control type="label">
+      <left>0</left>
+      <top>712</top>
+      <width>100%</width>
+      <height>32</height>
+      <font>font_sm</font>
+      <textcolor>text_dim</textcolor>
+      <align>center</align>
+      <aligny>center</aligny>
+      <label>$INFO[ListItem.Label2]</label>
+    </control>
+
+    <!-- Power options button -->
+    <control type="button" id="20">
+      <centerleft>50%</centerleft>
+      <bottom>88</bottom>
+      <width>480</width>
+      <height>60</height>
+      <label>[ $LOCALIZE[31026] ]</label>
+      <font>font_body_bold</font>
+      <textcolor>text</textcolor>
+      <focusedcolor>text_ink</focusedcolor>
+      <disabledcolor>text_faint</disabledcolor>
+      <align>center</align>
+      <aligny>center</aligny>
+      <textoffsetx>14</textoffsetx>
+      <texturefocus border="6" colordiffuse="primary">solid-rounded.png</texturefocus>
+      <texturenofocus border="6" colordiffuse="border">frame-border.png</texturenofocus>
+      <onclick>ActivateWindow(ShutdownMenu)</onclick>
+      <onleft>52</onleft>
+      <onright>52</onright>
+      <onup>52</onup>
+      <ondown>52</ondown>
+      <pulseonselect>false</pulseonselect>
+    </control>
+
+    <include content="AsciiFooter">
+      <param name="hints" value="[◄►] SELECT PROFILE    [OK] LOGIN    [BACK] POWER OPTIONS" />
+    </include>
+  </controls>
+</window>

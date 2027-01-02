@@ -1,0 +1,217 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<window>
+  <defaultcontrol>5</defaultcontrol>
+  <include>AsciiAnimPopup</include>
+  <controls>
+    <include>AsciiDialogScrim</include>
+
+    <!-- Populated dynamically by Kodi -->
+
+    <!-- Add-on category button template (id 10) -->
+    <control type="button" id="10">
+      <description>Default Category Button</description>
+      <height>62</height>
+      <width>398</width>
+      <font>font_body_bold</font>
+      <textcolor>text</textcolor>
+      <focusedcolor>text_ink</focusedcolor>
+      <disabledcolor>text_faint</disabledcolor>
+      <textoffsetx>18</textoffsetx>
+      <align>left</align>
+      <aligny>center</aligny>
+      <texturefocus border="6" colordiffuse="primary">solid-rounded.png</texturefocus>
+      <texturenofocus border="6" colordiffuse="border">frame-border.png</texturenofocus>
+      <pulseonselect>false</pulseonselect>
+    </control>
+
+    <!-- Setting row templates -->
+    <control type="button" id="7">
+      <description>Default Button</description>
+      <include>AsciiSettingRow</include>
+    </control>
+    <control type="radiobutton" id="8">
+      <description>Default RadioButton</description>
+      <include>AsciiSettingRow</include>
+    </control>
+    <control type="spincontrolex" id="9">
+      <description>Default SpinControlex</description>
+      <include>AsciiSettingRow</include>
+    </control>
+    <control type="image" id="11">
+      <description>separator image</description>
+      <height>2</height>
+      <texture colordiffuse="border">white.png</texture>
+    </control>
+    <control type="edit" id="12">
+      <description>Default Edit</description>
+      <include>AsciiSettingRow</include>
+    </control>
+    <control type="sliderex" id="13">
+      <description>Default Slider</description>
+      <include>AsciiSettingRow</include>
+      <textwidth>700</textwidth>
+    </control>
+    <control type="label" id="14">
+      <description>Default Label</description>
+      <include>AsciiSettingRow</include>
+    </control>
+    <control type="colorbutton" id="15">
+      <description>Default ColorButton</description>
+      <include>AsciiSettingRow</include>
+    </control>
+
+    <control type="group">
+      <top>56</top>
+      <centerleft>50%</centerleft>
+      <width>1860</width>
+      <height>968</height>
+
+      <include content="AsciiDialogFrame">
+        <param name="width" value="1860" />
+        <param name="height" value="968" />
+        <param name="header_label" value="" />
+        <param name="header_id" value="2" />
+      </include>
+
+      <!-- Left category rail panel -->
+      <control type="image">
+        <left>18</left>
+        <top>82</top>
+        <width>418</width>
+        <height>760</height>
+        <texture border="6" colordiffuse="panel">solid-rounded.png</texture>
+      </control>
+      <control type="image">
+        <left>18</left>
+        <top>82</top>
+        <width>418</width>
+        <height>760</height>
+        <texture border="6" colordiffuse="border">frame-border.png</texture>
+      </control>
+
+      <!-- Category rail -->
+      <control type="grouplist" id="3">
+        <description>Categories Area</description>
+        <orientation>vertical</orientation>
+        <left>28</left>
+        <top>96</top>
+        <width>398</width>
+        <height>656</height>
+        <itemgap>6</itemgap>
+        <onleft>9000</onleft>
+        <onright>5</onright>
+        <onup>20</onup>
+        <ondown>20</ondown>
+      </control>
+
+      <!-- Settings level toggle -->
+      <control type="radiobutton" id="20">
+        <left>28</left>
+        <top>764</top>
+        <width>398</width>
+        <height>58</height>
+        <font>font_sm_bold</font>
+        <textcolor>text</textcolor>
+        <focusedcolor>text_ink</focusedcolor>
+        <disabledcolor>text_faint</disabledcolor>
+        <textoffsetx>20</textoffsetx>
+        <align>left</align>
+        <aligny>center</aligny>
+        <texturefocus border="6" colordiffuse="primary">solid-rounded.png</texturefocus>
+        <texturenofocus border="6" colordiffuse="border">frame-border.png</texturenofocus>
+        <onclick>SettingsLevelChange</onclick>
+        <onleft>9000</onleft>
+        <onright>5</onright>
+        <onup>3</onup>
+        <ondown>3</ondown>
+        <pulseonselect>false</pulseonselect>
+      </control>
+
+      <!-- Right settings surface -->
+      <control type="image">
+        <left>452</left>
+        <top>82</top>
+        <width>1088</width>
+        <height>760</height>
+        <texture border="6" colordiffuse="canvas">solid-rounded.png</texture>
+      </control>
+      <control type="image">
+        <left>452</left>
+        <top>82</top>
+        <width>1088</width>
+        <height>760</height>
+        <texture border="6" colordiffuse="border">frame-border.png</texture>
+      </control>
+
+      <!-- Dynamic settings list -->
+      <control type="grouplist" id="5">
+        <description>control area</description>
+        <orientation>vertical</orientation>
+        <left>468</left>
+        <top>96</top>
+        <width>1040</width>
+        <height>732</height>
+        <itemgap>8</itemgap>
+        <pagecontrol>60</pagecontrol>
+        <onleft>3</onleft>
+        <onright>60</onright>
+        <onup>5</onup>
+        <ondown>5</ondown>
+      </control>
+
+      <!-- Setting description -->
+      <control type="textbox" id="6">
+        <description>description area</description>
+        <left>468</left>
+        <top>852</top>
+        <width>1060</width>
+        <height>94</height>
+        <font>font_sm</font>
+        <textcolor>primary</textcolor>
+        <align>justify</align>
+        <autoscroll time="3000" delay="5000" repeat="5000">true</autoscroll>
+      </control>
+
+      <!-- Action buttons (OK / Cancel / Reset) -->
+      <control type="grouplist" id="9000">
+        <orientation>vertical</orientation>
+        <left>1560</left>
+        <top>96</top>
+        <width>280</width>
+        <height>340</height>
+        <itemgap>12</itemgap>
+        <onleft>5</onleft>
+        <onright>3</onright>
+        <include content="AsciiDialogButton">
+          <param name="id" value="28" />
+          <param name="label" value="" />
+          <param name="width" value="280" />
+          <param name="height" value="60" />
+        </include>
+        <include content="AsciiDialogButton">
+          <param name="id" value="29" />
+          <param name="label" value="" />
+          <param name="width" value="280" />
+          <param name="height" value="60" />
+        </include>
+        <include content="AsciiDialogButton">
+          <param name="id" value="30" />
+          <param name="label" value="" />
+          <param name="width" value="280" />
+          <param name="height" value="60" />
+        </include>
+      </control>
+
+      <!-- Scrollbar -->
+      <control type="scrollbar" id="60">
+        <left>1522</left>
+        <top>96</top>
+        <width>12</width>
+        <height>732</height>
+        <orientation>vertical</orientation>
+        <onleft>5</onleft>
+        <onright>9000</onright>
+      </control>
+    </control>
+  </controls>
+</window>

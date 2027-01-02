@@ -1,0 +1,113 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<window>
+  <defaultcontrol always="true">9001</defaultcontrol>
+  <include>AsciiAnimPopup</include>
+  <controls>
+    <include>AsciiDialogScrim</include>
+    <control type="group">
+      <centerleft>50%</centerleft>
+      <width>1000</width>
+      <top>290</top>
+      <height>520</height>
+
+      <include content="AsciiDialogFrame">
+        <param name="width" value="1000" />
+        <param name="height" value="520" />
+        <param name="header_label" value="$LOCALIZE[21421]" />
+        <param name="header_id" value="2" />
+      </include>
+
+      <!-- Rule match description line -->
+      <control type="label">
+        <description>Rule match label</description>
+        <left>30</left>
+        <top>82</top>
+        <width>940</width>
+        <height>32</height>
+        <font>font_sm_bold</font>
+        <textcolor>text_dim</textcolor>
+        <aligny>center</aligny>
+        <label>$LOCALIZE[21422]</label>
+      </control>
+
+      <!-- Rule editor fields -->
+      <control type="grouplist" id="9001">
+        <orientation>vertical</orientation>
+        <left>30</left>
+        <top>122</top>
+        <width>940</width>
+        <height>290</height>
+        <itemgap>10</itemgap>
+        <onup>9000</onup>
+        <ondown>9000</ondown>
+        <onleft>9001</onleft>
+        <onright>9001</onright>
+
+        <control type="button" id="15">
+          <description>Rule Field</description>
+          <include>AsciiSettingRow</include>
+          <width>940</width>
+        </control>
+        <control type="button" id="16">
+          <description>Rule operator</description>
+          <include>AsciiSettingRow</include>
+          <width>940</width>
+        </control>
+
+        <control type="grouplist" id="9002">
+          <orientation>horizontal</orientation>
+          <left>0</left>
+          <top>0</top>
+          <width>940</width>
+          <height>60</height>
+          <itemgap>10</itemgap>
+          <onleft>9002</onleft>
+          <onright>9002</onright>
+          <onup>16</onup>
+          <ondown>9000</ondown>
+
+          <control type="edit" id="17">
+            <description>Value Button</description>
+            <include>AsciiSettingRow</include>
+            <width>600</width>
+            <hinttext>VALUE</hinttext>
+          </control>
+          <control type="button" id="20">
+            <description>Browse Button</description>
+            <include>AsciiSettingRow</include>
+            <width>330</width>
+            <align>center</align>
+            <label>$LOCALIZE[1024]</label>
+          </control>
+        </control>
+      </control>
+
+      <!-- OK / Cancel buttons -->
+      <control type="grouplist" id="9000">
+        <orientation>horizontal</orientation>
+        <left>0</left>
+        <top>424</top>
+        <width>1000</width>
+        <height>64</height>
+        <align>center</align>
+        <itemgap>14</itemgap>
+        <onup>9002</onup>
+        <ondown>15</ondown>
+        <onleft>9000</onleft>
+        <onright>9000</onright>
+        <include content="AsciiDialogButton">
+          <param name="id" value="18" />
+          <param name="label" value="$LOCALIZE[186]" />
+          <param name="width" value="260" />
+          <param name="height" value="58" />
+        </include>
+        <include content="AsciiDialogButton">
+          <param name="id" value="19" />
+          <param name="label" value="$LOCALIZE[222]" />
+          <param name="width" value="260" />
+          <param name="height" value="58" />
+        </include>
+      </control>
+    </control>
+  </controls>
+</window>

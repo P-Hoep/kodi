@@ -1,0 +1,200 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<window>
+  <defaultcontrol>3</defaultcontrol>
+  <backgroundcolor>canvas</backgroundcolor>
+  <controls>
+    <include>AsciiCanvas</include>
+    <include content="AsciiHeader">
+      <param name="section" value="SETTINGS // CATEGORY" />
+      <param name="subtitle" value="CONFIGURE KODI SYSTEM MODULES" />
+    </include>
+    <include>AsciiOverlay</include>
+
+    <!-- Hidden breadcrumb label (read by Kodi) -->
+    <control type="label" id="2">
+      <description>breadcrumbs label</description>
+      <visible>False</visible>
+    </control>
+
+    <!-- Visible section title -->
+    <control type="label">
+      <left>492</left>
+      <top>152</top>
+      <width>1356</width>
+      <height>38</height>
+      <font>font_md_bold</font>
+      <textcolor>secondary</textcolor>
+      <aligny>center</aligny>
+      <scroll>true</scroll>
+      <label>[COLOR primary]> [/COLOR]$INFO[Control.GetLabel(2)]</label>
+    </control>
+    <control type="image">
+      <left>492</left>
+      <top>194</top>
+      <width>1380</width>
+      <height>2</height>
+      <texture colordiffuse="border">white.png</texture>
+    </control>
+
+    <!-- Left category rail -->
+    <control type="group">
+      <left>48</left>
+      <top>152</top>
+      <width>420</width>
+      <height>848</height>
+      <include content="AsciiPanelBox">
+        <param name="width" value="420" />
+        <param name="height" value="848" />
+      </include>
+      <control type="label">
+        <left>22</left>
+        <top>14</top>
+        <width>376</width>
+        <height>34</height>
+        <font>font_sm_bold</font>
+        <textcolor>secondary</textcolor>
+        <aligny>center</aligny>
+        <label>[COLOR primary]> [/COLOR]$LOCALIZE[5] // MODULES</label>
+      </control>
+      <control type="image">
+        <left>22</left>
+        <top>54</top>
+        <width>376</width>
+        <height>2</height>
+        <texture colordiffuse="border">white.png</texture>
+      </control>
+      <control type="grouplist" id="3">
+        <description>button area</description>
+        <orientation>vertical</orientation>
+        <left>14</left>
+        <top>68</top>
+        <width>392</width>
+        <height>650</height>
+        <itemgap>6</itemgap>
+        <onleft>5</onleft>
+        <onright>5</onright>
+        <onup>3</onup>
+        <ondown>20</ondown>
+      </control>
+      <!-- Category button template (id 10) -->
+      <control type="button" id="10">
+        <description>Default Category Button</description>
+        <height>54</height>
+        <width>392</width>
+        <font>font_sm_bold</font>
+        <textcolor>text</textcolor>
+        <focusedcolor>text_ink</focusedcolor>
+        <disabledcolor>text_faint</disabledcolor>
+        <textoffsetx>18</textoffsetx>
+        <align>left</align>
+        <aligny>center</aligny>
+        <texturefocus border="6" colordiffuse="primary">solid-rounded.png</texturefocus>
+        <texturenofocus border="6" colordiffuse="border">frame-border.png</texturenofocus>
+        <pulseonselect>false</pulseonselect>
+      </control>
+
+      <!-- Settings level toggle -->
+      <control type="radiobutton" id="20">
+        <left>14</left>
+        <top>752</top>
+        <width>392</width>
+        <height>56</height>
+        <font>font_sm_bold</font>
+        <textcolor>text</textcolor>
+        <focusedcolor>text_ink</focusedcolor>
+        <disabledcolor>text_faint</disabledcolor>
+        <textoffsetx>20</textoffsetx>
+        <align>left</align>
+        <aligny>center</aligny>
+        <texturefocus border="6" colordiffuse="primary">solid-rounded.png</texturefocus>
+        <texturenofocus border="6" colordiffuse="border">frame-border.png</texturenofocus>
+        <onclick>SettingsLevelChange</onclick>
+        <onleft>5</onleft>
+        <onright>5</onright>
+        <onup>3</onup>
+        <ondown>3</ondown>
+        <pulseonselect>false</pulseonselect>
+      </control>
+    </control>
+
+    <!-- Setting row templates (populated dynamically by Kodi) -->
+    <control type="button" id="7">
+      <description>Default Button</description>
+      <include>AsciiSettingRow</include>
+    </control>
+    <control type="radiobutton" id="8">
+      <description>Default RadioButton</description>
+      <include>AsciiSettingRow</include>
+    </control>
+    <control type="spincontrolex" id="9">
+      <description>Default SpinControlex</description>
+      <include>AsciiSettingRow</include>
+      <aligny>center</aligny>
+    </control>
+    <control type="image" id="11">
+      <description>separator image</description>
+      <height>2</height>
+      <texture colordiffuse="border">white.png</texture>
+    </control>
+    <control type="sliderex" id="13">
+      <description>Default Slider</description>
+      <include>AsciiSettingRow</include>
+      <textwidth>760</textwidth>
+      <aligny>center</aligny>
+    </control>
+    <control type="label" id="14">
+      <description>Default Label</description>
+      <include>AsciiSettingRow</include>
+      <width>1340</width>
+      <align>left</align>
+    </control>
+    <control type="colorbutton" id="15">
+      <description>Default ColorButton</description>
+      <include>AsciiSettingRow</include>
+    </control>
+
+    <!-- Right settings list -->
+    <control type="grouplist" id="5">
+      <description>control area</description>
+      <orientation>vertical</orientation>
+      <left>492</left>
+      <top>204</top>
+      <width>1352</width>
+      <height>706</height>
+      <itemgap>8</itemgap>
+      <pagecontrol>60</pagecontrol>
+      <onleft>3</onleft>
+      <onright>60</onright>
+      <onup>5</onup>
+      <ondown>5</ondown>
+    </control>
+
+    <!-- Scrollbar -->
+    <control type="scrollbar" id="60">
+      <left>1858</left>
+      <top>204</top>
+      <width>12</width>
+      <height>706</height>
+      <orientation>vertical</orientation>
+      <onleft>5</onleft>
+      <onright>5</onright>
+    </control>
+
+    <!-- Bottom description box -->
+    <control type="textbox" id="6">
+      <description>description area</description>
+      <left>492</left>
+      <top>920</top>
+      <width>1378</width>
+      <height>80</height>
+      <font>font_sm</font>
+      <textcolor>primary</textcolor>
+      <align>justify</align>
+      <autoscroll time="3000" delay="5000" repeat="5000">true</autoscroll>
+    </control>
+
+    <include content="AsciiFooter">
+      <param name="hints" value="[▲▼◄►] NAVIGATE    [OK] TOGGLE / EDIT    [SETTINGS] LEVEL    [BACK] RETURN" />
+    </include>
+  </controls>
+</window>

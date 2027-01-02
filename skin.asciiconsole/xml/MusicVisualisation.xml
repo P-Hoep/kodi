@@ -1,0 +1,223 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<window>
+  <defaultcontrol></defaultcontrol>
+  <backgroundcolor>background</backgroundcolor>
+  <controls>
+    <!-- Full-screen audio visualisation -->
+    <control type="visualisation" id="2">
+      <left>0</left>
+      <top>0</top>
+      <width>1920</width>
+      <height>1080</height>
+      <visible>Player.HasAudio</visible>
+    </control>
+
+    <!-- ================= CRT TERMINAL NOW-PLAYING HUD ================= -->
+    <control type="group">
+      <bottom>0</bottom>
+      <height>300</height>
+      <visible>[Player.ShowInfo | Player.Paused] + !Window.IsVisible(musicosd) + !MusicPlayer.Content(livetv) + !Window.IsVisible(playerprocessinfo)</visible>
+      <animation effect="slide" start="0,240" end="0,0" time="220" tween="cubic" easing="out">VisibleChange</animation>
+      <animation effect="fade" time="180">VisibleChange</animation>
+
+      <!-- Translucent CRT bottom fade -->
+      <control type="image">
+        <left>0</left>
+        <top>0</top>
+        <width>1920</width>
+        <height>300</height>
+        <texture>osd-fade-bottom.png</texture>
+      </control>
+
+      <!-- Dock panel -->
+      <control type="image">
+        <left>40</left>
+        <top>56</top>
+        <width>1840</width>
+        <height>220</height>
+        <texture border="6" colordiffuse="dialog_bg">solid-rounded.png</texture>
+      </control>
+      <control type="image">
+        <left>40</left>
+        <top>56</top>
+        <width>1840</width>
+        <height>220</height>
+        <texture border="6" colordiffuse="border">frame-border.png</texture>
+      </control>
+      <control type="image">
+        <left>40</left>
+        <top>56</top>
+        <width>1840</width>
+        <height>4</height>
+        <texture colordiffuse="primary">white.png</texture>
+      </control>
+
+      <!-- Album cover -->
+      <control type="image">
+        <left>60</left>
+        <top>82</top>
+        <width>168</width>
+        <height>168</height>
+        <texture border="6" colordiffuse="panel">solid-rounded.png</texture>
+      </control>
+      <control type="image">
+        <left>60</left>
+        <top>82</top>
+        <width>168</width>
+        <height>168</height>
+        <texture border="6" colordiffuse="border">frame-border.png</texture>
+      </control>
+      <control type="image">
+        <left>66</left>
+        <top>88</top>
+        <width>156</width>
+        <height>156</height>
+        <aspectratio>keep</aspectratio>
+        <texture fallback="icons/default-art.png" background="true">$INFO[MusicPlayer.Cover]</texture>
+      </control>
+
+      <!-- Artist / track / album -->
+      <control type="label">
+        <left>256</left>
+        <top>68</top>
+        <width>1000</width>
+        <height>32</height>
+        <font>font_md_bold</font>
+        <textcolor>primary</textcolor>
+        <scroll>true</scroll>
+        <label>$INFO[MusicPlayer.Artist]</label>
+      </control>
+      <control type="label">
+        <left>256</left>
+        <top>100</top>
+        <width>1000</width>
+        <height>44</height>
+        <font>font_lg</font>
+        <textcolor>text</textcolor>
+        <scroll>true</scroll>
+        <label>$INFO[MusicPlayer.TrackNumber,,. ]$INFO[MusicPlayer.Title]</label>
+      </control>
+      <control type="label">
+        <left>256</left>
+        <top>144</top>
+        <width>1000</width>
+        <height>30</height>
+        <font>font_body</font>
+        <textcolor>text_dim</textcolor>
+        <scroll>true</scroll>
+        <label>$INFO[MusicPlayer.Album]$INFO[MusicPlayer.Year, (,)]</label>
+      </control>
+
+      <!-- ASCII bracketed progress bar : cache + playback position -->
+      <control type="label">
+        <left>242</left>
+        <top>180</top>
+        <width>18</width>
+        <height>26</height>
+        <font>font_body_bold</font>
+        <textcolor>primary</textcolor>
+        <aligny>center</aligny>
+        <label>[</label>
+      </control>
+      <control type="progress">
+        <left>264</left>
+        <top>185</top>
+        <width>952</width>
+        <height>16</height>
+        <info>Player.ProgressCache</info>
+        <texturebg border="2" colordiffuse="border">progress-track.png</texturebg>
+        <midtexture border="2" colordiffuse="primary_dim">progress-fill.png</midtexture>
+      </control>
+      <control type="progress">
+        <left>264</left>
+        <top>185</top>
+        <width>952</width>
+        <height>16</height>
+        <info>Player.Progress</info>
+        <texturebg border="2" colordiffuse="border">progress-track.png</texturebg>
+        <midtexture border="2" colordiffuse="primary">progress-fill.png</midtexture>
+      </control>
+      <control type="image">
+        <left>264</left>
+        <top>185</top>
+        <width>952</width>
+        <height>16</height>
+        <texture colordiffuse="scanline">crt-scanlines.png</texture>
+      </control>
+      <control type="label">
+        <left>1220</left>
+        <top>180</top>
+        <width>18</width>
+        <height>26</height>
+        <font>font_body_bold</font>
+        <textcolor>primary</textcolor>
+        <aligny>center</aligny>
+        <label>]</label>
+      </control>
+
+      <!-- Elapsed / remaining -->
+      <control type="label">
+        <left>264</left>
+        <top>208</top>
+        <width>240</width>
+        <height>26</height>
+        <font>font_sm_bold</font>
+        <textcolor>primary</textcolor>
+        <label>$INFO[Player.Time]</label>
+      </control>
+      <control type="label">
+        <left>956</left>
+        <top>208</top>
+        <width>262</width>
+        <height>26</height>
+        <font>font_sm_bold</font>
+        <textcolor>text_dim</textcolor>
+        <align>right</align>
+        <label>-$INFO[Player.TimeRemaining]</label>
+      </control>
+
+      <!-- Codec / bitrate / sample readout -->
+      <control type="label">
+        <right>64</right>
+        <top>68</top>
+        <width>560</width>
+        <height>32</height>
+        <font>font_md_bold</font>
+        <textcolor>secondary</textcolor>
+        <align>right</align>
+        <label>[ $INFO[MusicPlayer.Codec] ]</label>
+      </control>
+      <control type="label">
+        <right>64</right>
+        <top>104</top>
+        <width>560</width>
+        <height>28</height>
+        <font>font_sm</font>
+        <textcolor>text</textcolor>
+        <align>right</align>
+        <label>[ $INFO[MusicPlayer.BitRate] kbps ] [ $INFO[MusicPlayer.SampleRate] kHz ]</label>
+      </control>
+      <control type="label">
+        <right>64</right>
+        <top>134</top>
+        <width>560</width>
+        <height>28</height>
+        <font>font_sm</font>
+        <textcolor>text_dim</textcolor>
+        <align>right</align>
+        <label>[ $INFO[MusicPlayer.BitsPerSample] bit ] [ $INFO[MusicPlayer.Channels] ch ]</label>
+      </control>
+      <control type="label">
+        <right>64</right>
+        <top>184</top>
+        <width>560</width>
+        <height>44</height>
+        <font>font_lg_bold</font>
+        <textcolor>primary</textcolor>
+        <align>right</align>
+        <aligny>center</aligny>
+        <label>$INFO[System.Time]</label>
+      </control>
+    </control>
+  </controls>
+</window>

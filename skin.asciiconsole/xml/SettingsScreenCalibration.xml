@@ -1,0 +1,190 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<window>
+  <defaultcontrol>8</defaultcontrol>
+  <backgroundcolor>canvas</backgroundcolor>
+  <controls>
+    <include>AsciiCanvas</include>
+
+    <!-- CRT corner movers (top-left / bottom-right) -->
+    <control type="mover" id="8">
+      <description>top left mover</description>
+      <left>0</left>
+      <top>0</top>
+      <width>128</width>
+      <height>128</height>
+      <texturefocus colordiffuse="primary">frame-focus.png</texturefocus>
+      <texturenofocus colordiffuse="border">frame-focus.png</texturenofocus>
+      <movingspeed acceleration="180" maxvelocity="300" resettimeout="200" delta="1">
+        <eventconfig type="up" />
+        <eventconfig type="down" />
+        <eventconfig type="left" />
+        <eventconfig type="right" />
+      </movingspeed>
+    </control>
+
+    <control type="mover" id="9">
+      <description>right bottom mover</description>
+      <left>1792</left>
+      <top>952</top>
+      <width>128</width>
+      <height>128</height>
+      <texturefocus colordiffuse="primary">frame-focus.png</texturefocus>
+      <texturenofocus colordiffuse="border">frame-focus.png</texturenofocus>
+      <movingspeed acceleration="180" maxvelocity="300" resettimeout="200" delta="1">
+        <eventconfig type="up" />
+        <eventconfig type="down" />
+        <eventconfig type="left" />
+        <eventconfig type="right" />
+      </movingspeed>
+    </control>
+
+    <!-- Pixel aspect ratio resize -->
+    <control type="resize" id="11">
+      <description>pixel aspect ratio</description>
+      <left>760</left>
+      <top>380</top>
+      <width>400</width>
+      <height>400</height>
+      <texturefocus colordiffuse="primary">frame-focus.png</texturefocus>
+      <texturenofocus colordiffuse="border">frame-border.png</texturenofocus>
+      <movingspeed acceleration="140" maxvelocity="300" resettimeout="180" delta="1">
+        <eventconfig type="left" />
+        <eventconfig type="right" />
+      </movingspeed>
+    </control>
+
+    <!-- Subtitle position mover -->
+    <control type="mover" id="10">
+      <description>subtitle position mover</description>
+      <left>770</left>
+      <top>940</top>
+      <width>380</width>
+      <height>90</height>
+      <texturefocus colordiffuse="primary">frame-focus.png</texturefocus>
+      <texturenofocus colordiffuse="border">frame-border.png</texturenofocus>
+      <movingspeed acceleration="180" maxvelocity="300" resettimeout="200" delta="1">
+        <eventconfig type="up" />
+        <eventconfig type="down" />
+      </movingspeed>
+    </control>
+
+    <!-- Reset calibration -->
+    <control type="mover" id="12">
+      <description>reset calibration</description>
+      <left>20</left>
+      <top>956</top>
+      <width>84</width>
+      <height>84</height>
+      <texturefocus colordiffuse="accent">frame-focus.png</texturefocus>
+      <texturenofocus colordiffuse="danger">frame-focus.png</texturenofocus>
+    </control>
+
+    <!-- CRT corner crosshair glyphs -->
+    <control type="label">
+      <left>2</left>
+      <top>0</top>
+      <width>84</width>
+      <height>84</height>
+      <font>font_title</font>
+      <textcolor>primary</textcolor>
+      <align>left</align>
+      <aligny>top</aligny>
+      <label>┌</label>
+    </control>
+    <control type="label">
+      <right>2</right>
+      <top>0</top>
+      <width>84</width>
+      <height>84</height>
+      <font>font_title</font>
+      <textcolor>primary</textcolor>
+      <align>right</align>
+      <aligny>top</aligny>
+      <label>┐</label>
+    </control>
+    <control type="label">
+      <left>2</left>
+      <bottom>0</bottom>
+      <width>84</width>
+      <height>84</height>
+      <font>font_title</font>
+      <textcolor>primary</textcolor>
+      <align>left</align>
+      <aligny>bottom</aligny>
+      <label>└</label>
+    </control>
+    <control type="label">
+      <right>2</right>
+      <bottom>0</bottom>
+      <width>84</width>
+      <height>84</height>
+      <font>font_title</font>
+      <textcolor>primary</textcolor>
+      <align>right</align>
+      <aligny>bottom</aligny>
+      <label>┘</label>
+    </control>
+
+    <!-- Calibration UI chrome -->
+    <control type="label">
+      <description>window title</description>
+      <left>0</left>
+      <top>8</top>
+      <width>100%</width>
+      <height>50</height>
+      <align>center</align>
+      <aligny>center</aligny>
+      <font>font_lg_bold</font>
+      <textcolor>primary</textcolor>
+      <label>[ $LOCALIZE[214] ]</label>
+    </control>
+
+    <control type="label" id="2">
+      <description>resolution info</description>
+      <left>0</left>
+      <top>62</top>
+      <width>100%</width>
+      <height>34</height>
+      <align>center</align>
+      <aligny>center</aligny>
+      <font>font_sm_bold</font>
+      <textcolor>secondary</textcolor>
+    </control>
+
+    <control type="label" id="3">
+      <description>control description and help</description>
+      <left>0</left>
+      <top>104</top>
+      <width>100%</width>
+      <height>44</height>
+      <align>center</align>
+      <aligny>center</aligny>
+      <font>font_body_bold</font>
+      <textcolor>text</textcolor>
+    </control>
+
+    <control type="label" id="4">
+      <description>calibration value</description>
+      <left>0</left>
+      <top>154</top>
+      <width>100%</width>
+      <height>38</height>
+      <align>center</align>
+      <aligny>center</aligny>
+      <font>font_body_bold</font>
+      <textcolor>accent</textcolor>
+    </control>
+
+    <control type="label">
+      <left>0</left>
+      <top>206</top>
+      <width>100%</width>
+      <height>32</height>
+      <align>center</align>
+      <aligny>center</aligny>
+      <font>font_sm_bold</font>
+      <textcolor>text_dim</textcolor>
+      <label>[ ▲▼◄► ] ADJUST   [ OK ] ACCEPT   [ BACK ] CANCEL</label>
+    </control>
+  </controls>
+</window>

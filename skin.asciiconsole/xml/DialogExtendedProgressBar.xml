@@ -1,0 +1,94 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<window>
+  <zorder>3</zorder>
+  <include>AsciiAnimFade</include>
+  <controls>
+    <!-- Non-blocking CRT terminal progress toast (top-right) -->
+    <control type="group">
+      <right>32</right>
+      <top>136</top>
+      <width>560</width>
+      <height>124</height>
+      <visible>!Window.IsActive(volumebar)</visible>
+
+      <control type="image">
+        <left>0</left>
+        <top>0</top>
+        <width>560</width>
+        <height>124</height>
+        <texture border="6" colordiffuse="dialog_bg">solid-rounded.png</texture>
+      </control>
+      <control type="image">
+        <left>0</left>
+        <top>0</top>
+        <width>560</width>
+        <height>124</height>
+        <texture border="6" colordiffuse="border">frame-border.png</texture>
+      </control>
+      <control type="image">
+        <left>2</left>
+        <top>2</top>
+        <width>556</width>
+        <height>4</height>
+        <texture colordiffuse="primary">white.png</texture>
+      </control>
+
+      <!-- Rotating CRT busy ring -->
+      <control type="image">
+        <left>20</left>
+        <top>36</top>
+        <width>48</width>
+        <height>48</height>
+        <texture colordiffuse="primary">busy-ring.png</texture>
+        <animation effect="rotate" center="auto" start="360" end="0" time="1200" loop="true" condition="true">Conditional</animation>
+      </control>
+
+      <!-- Title label -->
+      <control type="label" id="30">
+        <left>84</left>
+        <top>14</top>
+        <width>342</width>
+        <height>38</height>
+        <font>font_body_bold</font>
+        <textcolor>primary</textcolor>
+        <aligny>center</aligny>
+        <scroll>true</scroll>
+      </control>
+
+      <!-- Live percentage readout -->
+      <control type="label">
+        <right>20</right>
+        <top>14</top>
+        <width>100</width>
+        <height>38</height>
+        <font>font_body_bold</font>
+        <textcolor>accent</textcolor>
+        <align>right</align>
+        <aligny>center</aligny>
+        <label>$INFO[Control.GetLabel(32), ,%]</label>
+      </control>
+
+      <!-- Subtitle / description label -->
+      <control type="label" id="31">
+        <left>84</left>
+        <top>52</top>
+        <width>456</width>
+        <height>28</height>
+        <font>font_sm</font>
+        <textcolor>text_dim</textcolor>
+        <aligny>center</aligny>
+        <scroll>true</scroll>
+      </control>
+
+      <!-- ASCII progress bar -->
+      <control type="progress" id="32">
+        <left>20</left>
+        <top>94</top>
+        <width>520</width>
+        <height>16</height>
+        <texturebg border="2" colordiffuse="border">progress-track.png</texturebg>
+        <midtexture border="2" colordiffuse="primary">progress-fill.png</midtexture>
+      </control>
+    </control>
+  </controls>
+</window>

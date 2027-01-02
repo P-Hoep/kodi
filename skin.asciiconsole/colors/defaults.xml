@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- AsciiFin CRT Terminal Console (Default: Phosphor Green / Cyan / Amber) -->
+<colors>
+  <color name="canvas">FF030604</color>
+  <color name="panel">FF08110B</color>
+  <color name="surface">FF0D1B12</color>
+  <color name="dialog_bg">F5050B07</color>
+  <color name="scrim">D9020503</color>
+
+  <color name="primary">FF00FF66</color>
+  <color name="primary_dim">5500FF66</color>
+  <color name="primary_soft">2200FF66</color>
+  <color name="secondary">FF00E5FF</color>
+  <color name="accent">FFFFB000</color>
+  <color name="danger">FFFF5252</color>
+
+  <color name="text">FFE6F7EC</color>
+  <color name="text_dim">FF6EA882</color>
+  <color name="text_faint">FF3E6B4F</color>
+  <color name="text_ink">FF030604</color>
+  <color name="border">FF1E402B</color>
+  <color name="border_bright">FF00FF66</color>
+  <color name="scanline">FF00FF66</color>
+
+  <!-- Standard Kodi aliases for third-party add-ons -->
+  <color name="background">FF030604</color>
+  <color name="dialog_tint">F5050B07</color>
+  <color name="white">FFE6F7EC</color>
+  <color name="grey">FF6EA882</color>
+  <color name="black">FF030604</color>
+  <color name="button_focus">FF00FF66</color>
+  <color name="selected">FFFFB000</color>
+  <color name="disabled">FF3E6B4F</color>
+  <color name="invalid">FFFF5252</color>
+  <color name="text_shadow">66000000</color>
+</colors>

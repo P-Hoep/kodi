@@ -1,0 +1,302 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<window>
+  <defaultcontrol always="true">20</defaultcontrol>
+  <backgroundcolor>canvas</backgroundcolor>
+  <controls>
+    <include>AsciiCanvas</include>
+
+    <include content="AsciiHeader">
+      <param name="section" value="$VAR[WindowSectionVar]" />
+      <param name="subtitle" value="$INFO[Container(20).CurrentItem,, / ]$INFO[Container(20).NumItems] ITEMS  •  $INFO[Container(21).CurrentItem,, / ]$INFO[Container(21).NumItems] ITEMS" />
+    </include>
+
+    <!-- ================= LEFT PANE: SOURCE ================= -->
+    <control type="group">
+      <left>48</left>
+      <top>152</top>
+      <width>888</width>
+      <height>854</height>
+      <include content="AsciiPanelBox">
+        <param name="width" value="888" />
+        <param name="height" value="854" />
+      </include>
+
+      <control type="label">
+        <left>22</left>
+        <top>14</top>
+        <width>600</width>
+        <height>30</height>
+        <font>font_sm_bold</font>
+        <textcolor>secondary</textcolor>
+        <label>[COLOR primary]> [/COLOR]LEFT PANE // SOURCE</label>
+      </control>
+      <control type="image">
+        <left>22</left>
+        <top>48</top>
+        <width>844</width>
+        <height>2</height>
+        <texture colordiffuse="border">white.png</texture>
+      </control>
+
+      <control type="label" id="101">
+        <left>22</left>
+        <top>56</top>
+        <width>844</width>
+        <height>34</height>
+        <font>font_sm_bold</font>
+        <textcolor>accent</textcolor>
+        <scroll>true</scroll>
+        <haspath>true</haspath>
+        <label></label>
+      </control>
+
+      <control type="list" id="20">
+        <left>14</left>
+        <top>98</top>
+        <width>824</width>
+        <height>664</height>
+        <onleft>60</onleft>
+        <onright>21</onright>
+        <onup>20</onup>
+        <ondown>20</ondown>
+        <pagecontrol>60</pagecontrol>
+        <scrolltime tween="cubic" easing="out">180</scrolltime>
+        <itemlayout width="824" height="52">
+          <control type="image">
+            <left>0</left>
+            <top>50</top>
+            <width>824</width>
+            <height>1</height>
+            <texture colordiffuse="border">white.png</texture>
+          </control>
+          <control type="label">
+            <left>14</left>
+            <top>0</top>
+            <width>640</width>
+            <height>50</height>
+            <font>font_body</font>
+            <textcolor>text</textcolor>
+            <selectedcolor>accent</selectedcolor>
+            <aligny>center</aligny>
+            <label>$INFO[ListItem.Label]</label>
+          </control>
+          <control type="label">
+            <right>14</right>
+            <top>0</top>
+            <width>150</width>
+            <height>50</height>
+            <font>font_xs</font>
+            <textcolor>text_dim</textcolor>
+            <align>right</align>
+            <aligny>center</aligny>
+            <label>$INFO[ListItem.Label2]</label>
+          </control>
+        </itemlayout>
+        <focusedlayout width="824" height="52">
+          <control type="image">
+            <left>0</left>
+            <top>2</top>
+            <width>824</width>
+            <height>46</height>
+            <texture border="6" colordiffuse="primary">solid-rounded.png</texture>
+          </control>
+          <control type="label">
+            <left>14</left>
+            <top>2</top>
+            <width>640</width>
+            <height>46</height>
+            <font>font_body_bold</font>
+            <textcolor>text_ink</textcolor>
+            <aligny>center</aligny>
+            <scroll>true</scroll>
+            <label>▶ $INFO[ListItem.Label]</label>
+          </control>
+          <control type="label">
+            <right>14</right>
+            <top>2</top>
+            <width>150</width>
+            <height>46</height>
+            <font>font_xs_bold</font>
+            <textcolor>text_ink</textcolor>
+            <align>right</align>
+            <aligny>center</aligny>
+            <label>$INFO[ListItem.Label2]</label>
+          </control>
+        </focusedlayout>
+      </control>
+
+      <control type="scrollbar" id="60">
+        <right>10</right>
+        <top>98</top>
+        <width>10</width>
+        <height>664</height>
+        <onleft>20</onleft>
+        <onright>20</onright>
+      </control>
+
+      <control type="image">
+        <left>22</left>
+        <top>776</top>
+        <width>844</width>
+        <height>2</height>
+        <texture colordiffuse="border">white.png</texture>
+      </control>
+      <control type="label">
+        <left>22</left>
+        <top>786</top>
+        <width>844</width>
+        <height>44</height>
+        <font>font_sm_bold</font>
+        <textcolor>text_dim</textcolor>
+        <label>[COLOR primary]ITEM [/COLOR]$INFO[Container(20).CurrentItem,, / ]$INFO[Container(20).NumItems]</label>
+      </control>
+    </control>
+
+    <!-- ================= RIGHT PANE: TARGET ================= -->
+    <control type="group">
+      <left>984</left>
+      <top>152</top>
+      <width>888</width>
+      <height>854</height>
+      <include content="AsciiPanelBox">
+        <param name="width" value="888" />
+        <param name="height" value="854" />
+      </include>
+
+      <control type="label">
+        <left>22</left>
+        <top>14</top>
+        <width>600</width>
+        <height>30</height>
+        <font>font_sm_bold</font>
+        <textcolor>secondary</textcolor>
+        <label>[COLOR primary]> [/COLOR]RIGHT PANE // TARGET</label>
+      </control>
+      <control type="image">
+        <left>22</left>
+        <top>48</top>
+        <width>844</width>
+        <height>2</height>
+        <texture colordiffuse="border">white.png</texture>
+      </control>
+
+      <control type="label" id="102">
+        <left>22</left>
+        <top>56</top>
+        <width>844</width>
+        <height>34</height>
+        <font>font_sm_bold</font>
+        <textcolor>accent</textcolor>
+        <scroll>true</scroll>
+        <haspath>true</haspath>
+        <label></label>
+      </control>
+
+      <control type="list" id="21">
+        <left>14</left>
+        <top>98</top>
+        <width>824</width>
+        <height>664</height>
+        <onleft>20</onleft>
+        <onright>61</onright>
+        <onup>21</onup>
+        <ondown>21</ondown>
+        <pagecontrol>61</pagecontrol>
+        <scrolltime tween="cubic" easing="out">180</scrolltime>
+        <itemlayout width="824" height="52">
+          <control type="image">
+            <left>0</left>
+            <top>50</top>
+            <width>824</width>
+            <height>1</height>
+            <texture colordiffuse="border">white.png</texture>
+          </control>
+          <control type="label">
+            <left>14</left>
+            <top>0</top>
+            <width>640</width>
+            <height>50</height>
+            <font>font_body</font>
+            <textcolor>text</textcolor>
+            <selectedcolor>accent</selectedcolor>
+            <aligny>center</aligny>
+            <label>$INFO[ListItem.Label]</label>
+          </control>
+          <control type="label">
+            <right>14</right>
+            <top>0</top>
+            <width>150</width>
+            <height>50</height>
+            <font>font_xs</font>
+            <textcolor>text_dim</textcolor>
+            <align>right</align>
+            <aligny>center</aligny>
+            <label>$INFO[ListItem.Label2]</label>
+          </control>
+        </itemlayout>
+        <focusedlayout width="824" height="52">
+          <control type="image">
+            <left>0</left>
+            <top>2</top>
+            <width>824</width>
+            <height>46</height>
+            <texture border="6" colordiffuse="primary">solid-rounded.png</texture>
+          </control>
+          <control type="label">
+            <left>14</left>
+            <top>2</top>
+            <width>640</width>
+            <height>46</height>
+            <font>font_body_bold</font>
+            <textcolor>text_ink</textcolor>
+            <aligny>center</aligny>
+            <scroll>true</scroll>
+            <label>▶ $INFO[ListItem.Label]</label>
+          </control>
+          <control type="label">
+            <right>14</right>
+            <top>2</top>
+            <width>150</width>
+            <height>46</height>
+            <font>font_xs_bold</font>
+            <textcolor>text_ink</textcolor>
+            <align>right</align>
+            <aligny>center</aligny>
+            <label>$INFO[ListItem.Label2]</label>
+          </control>
+        </focusedlayout>
+      </control>
+
+      <control type="scrollbar" id="61">
+        <right>10</right>
+        <top>98</top>
+        <width>10</width>
+        <height>664</height>
+        <onleft>21</onleft>
+        <onright>21</onright>
+      </control>
+
+      <control type="image">
+        <left>22</left>
+        <top>776</top>
+        <width>844</width>
+        <height>2</height>
+        <texture colordiffuse="border">white.png</texture>
+      </control>
+      <control type="label">
+        <left>22</left>
+        <top>786</top>
+        <width>844</width>
+        <height>44</height>
+        <font>font_sm_bold</font>
+        <textcolor>text_dim</textcolor>
+        <label>[COLOR primary]ITEM [/COLOR]$INFO[Container(21).CurrentItem,, / ]$INFO[Container(21).NumItems]</label>
+      </control>
+    </control>
+
+    <include content="AsciiFooter">
+      <param name="hints" value="[▲▼◄►] NAVIGATE    [OK] ENTER    [BACK] UP    [MENU] OPTIONS" />
+    </include>
+    <include>AsciiOverlay</include>
+  </controls>
+</window>

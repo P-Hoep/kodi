@@ -1,0 +1,142 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<window>
+  <defaultcontrol always="true">50</defaultcontrol>
+  <backgroundcolor>canvas</backgroundcolor>
+  <views>50,51,52</views>
+  <menucontrol>9000</menucontrol>
+  <controls>
+    <include>AsciiCanvas</include>
+
+    <include content="AsciiHeader">
+      <param name="section" value="$VAR[WindowSectionVar]" />
+      <param name="subtitle" value="$INFO[Container.NumItems,, ITEMS  •  SORT: ]$INFO[Container.SortMethod]" />
+    </include>
+
+    <include>View_50_TerminalList</include>
+    <include>View_51_PosterGrid</include>
+    <include>View_52_WideBanner</include>
+
+    <!-- ================= MEDIA SLIDE-OUT SIDEBAR (ADD-ONS) ================= -->
+    <control type="group">
+      <left>0</left>
+      <top>0</top>
+      <width>400</width>
+      <height>1080</height>
+      <animation effect="slide" start="-410,0" end="0,0" time="180" tween="cubic" easing="out" condition="ControlGroup(9000).HasFocus()">Conditional</animation>
+      <visible>ControlGroup(9000).HasFocus()</visible>
+      <!-- Dim rest of screen -->
+      <control type="image">
+        <left>400</left>
+        <top>0</top>
+        <width>1520</width>
+        <height>1080</height>
+        <texture colordiffuse="scrim">white.png</texture>
+      </control>
+      <!-- Sidebar surface -->
+      <control type="image">
+        <left>0</left>
+        <top>0</top>
+        <width>400</width>
+        <height>1080</height>
+        <texture colordiffuse="dialog_bg">white.png</texture>
+      </control>
+      <control type="image">
+        <left>398</left>
+        <top>0</top>
+        <width>3</width>
+        <height>1080</height>
+        <texture colordiffuse="primary">white.png</texture>
+      </control>
+      <control type="label">
+        <left>28</left>
+        <top>40</top>
+        <width>344</width>
+        <height>42</height>
+        <font>font_md_bold</font>
+        <textcolor>secondary</textcolor>
+        <label>[COLOR primary]> [/COLOR]$LOCALIZE[31016]</label>
+      </control>
+      <control type="image">
+        <left>28</left>
+        <top>88</top>
+        <width>344</width>
+        <height>2</height>
+        <texture colordiffuse="border">white.png</texture>
+      </control>
+      <control type="grouplist" id="9000">
+        <left>28</left>
+        <top>110</top>
+        <width>344</width>
+        <height>860</height>
+        <itemgap>10</itemgap>
+        <onright>50</onright>
+        <onback>50</onback>
+        <onup>9000</onup>
+        <ondown>9000</ondown>
+        <control type="button" id="2">
+          <description>Viewtype</description>
+          <include>AsciiSidebarButton</include>
+          <label>[ $LOCALIZE[100] ]</label>
+        </control>
+        <control type="button" id="3">
+          <description>Sort by</description>
+          <include>AsciiSidebarButton</include>
+          <label>[ $LOCALIZE[103] ]</label>
+        </control>
+        <control type="togglebutton" id="4">
+          <description>Sort direction</description>
+          <include>AsciiSidebarButton</include>
+          <label>[ $LOCALIZE[584] ]</label>
+          <altlabel>[ $LOCALIZE[585] ]</altlabel>
+        </control>
+        <control type="radiobutton" id="7">
+          <description>Hide foreign</description>
+          <include>AsciiSidebarButton</include>
+          <label>[ $LOCALIZE[25001] ]</label>
+          <visible>Control.IsEnabled(7)</visible>
+        </control>
+        <control type="radiobutton" id="8">
+          <description>Hide incompatible</description>
+          <include>AsciiSidebarButton</include>
+          <label>[ $LOCALIZE[24999] ]</label>
+          <visible>Control.IsEnabled(8)</visible>
+        </control>
+        <control type="button" id="9">
+          <description>Check for repository updates</description>
+          <include>AsciiSidebarButton</include>
+          <label>[ $LOCALIZE[24034] ]</label>
+        </control>
+        <control type="button" id="5">
+          <description>Add-on settings</description>
+          <include>AsciiSidebarButton</include>
+          <label>[ $LOCALIZE[10004] ]</label>
+        </control>
+        <control type="button" id="22">
+          <description>Now Playing Video</description>
+          <include>AsciiSidebarButton</include>
+          <label>[ $LOCALIZE[31017] ]</label>
+          <onclick>ActivateWindow(fullscreenvideo)</onclick>
+          <visible>Player.HasVideo</visible>
+        </control>
+        <control type="button" id="23">
+          <description>Now Playing Music</description>
+          <include>AsciiSidebarButton</include>
+          <label>[ $LOCALIZE[31017] ]</label>
+          <onclick>ActivateWindow(visualisation)</onclick>
+          <visible>Player.HasAudio</visible>
+        </control>
+        <control type="button" id="24">
+          <description>Home</description>
+          <include>AsciiSidebarButton</include>
+          <label>[ $LOCALIZE[10000] ]</label>
+          <onclick>ActivateWindow(Home)</onclick>
+        </control>
+      </control>
+    </control>
+
+    <include content="AsciiFooter">
+      <param name="hints" value="[▲▼◄►] NAVIGATE    [OK] OPEN    [BACK] RETURN    [MENU] OPTIONS" />
+    </include>
+    <include>AsciiOverlay</include>
+  </controls>
+</window>

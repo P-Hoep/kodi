@@ -1,0 +1,107 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<window>
+  <zorder>4</zorder>
+  <animation effect="fade" start="0" end="100" time="150">WindowOpen</animation>
+  <animation effect="fade" start="100" end="0" time="150">WindowClose</animation>
+  <controls>
+    <!-- Top-right CRT volume gauge -->
+    <control type="group">
+      <right>32</right>
+      <top>136</top>
+      <width>440</width>
+      <height>108</height>
+      <visible>!Window.IsActive(startup) + !Window.IsActive(GameVolume)</visible>
+
+      <control type="image">
+        <left>0</left>
+        <top>0</top>
+        <width>440</width>
+        <height>108</height>
+        <texture border="6" colordiffuse="dialog_bg">solid-rounded.png</texture>
+      </control>
+      <control type="image">
+        <left>0</left>
+        <top>0</top>
+        <width>440</width>
+        <height>108</height>
+        <texture border="6" colordiffuse="border">frame-border.png</texture>
+      </control>
+      <control type="image">
+        <left>2</left>
+        <top>2</top>
+        <width>436</width>
+        <height>4</height>
+        <texture colordiffuse="primary">white.png</texture>
+      </control>
+
+      <!-- Mute icon -->
+      <control type="image">
+        <left>18</left>
+        <top>28</top>
+        <width>52</width>
+        <height>52</height>
+        <texture colordiffuse="danger">icons/mute.png</texture>
+        <aspectratio>keep</aspectratio>
+        <visible>Player.Muted</visible>
+      </control>
+      <!-- Volume icon -->
+      <control type="image">
+        <left>18</left>
+        <top>28</top>
+        <width>52</width>
+        <height>52</height>
+        <texture colordiffuse="primary">icons/volume.png</texture>
+        <aspectratio>keep</aspectratio>
+        <visible>!Player.Muted</visible>
+      </control>
+
+      <!-- Mode label -->
+      <control type="label">
+        <left>86</left>
+        <top>12</top>
+        <width>200</width>
+        <height>30</height>
+        <font>font_sm_bold</font>
+        <textcolor>secondary</textcolor>
+        <aligny>center</aligny>
+        <label>[ VOLUME ]</label>
+        <visible>!Player.Muted</visible>
+      </control>
+      <control type="label">
+        <left>86</left>
+        <top>12</top>
+        <width>200</width>
+        <height>30</height>
+        <font>font_sm_bold</font>
+        <textcolor>danger</textcolor>
+        <aligny>center</aligny>
+        <label>[ MUTED ]</label>
+        <visible>Player.Muted</visible>
+      </control>
+
+      <!-- Percentage readout -->
+      <control type="label">
+        <right>20</right>
+        <top>12</top>
+        <width>120</width>
+        <height>30</height>
+        <font>font_body_bold</font>
+        <textcolor>accent</textcolor>
+        <align>right</align>
+        <aligny>center</aligny>
+        <label>$INFO[Player.Volume]%</label>
+      </control>
+
+      <!-- Live ASCII volume progress bar -->
+      <control type="progress" id="29999">
+        <left>86</left>
+        <top>58</top>
+        <width>334</width>
+        <height>18</height>
+        <info>Player.Volume</info>
+        <texturebg border="2" colordiffuse="border">progress-track.png</texturebg>
+        <midtexture border="2" colordiffuse="primary">progress-fill.png</midtexture>
+      </control>
+    </control>
+  </controls>
+</window>
